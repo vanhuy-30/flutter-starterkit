@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 /// Custom exceptions for rate limiting
@@ -88,10 +89,7 @@ class _RateLimiter {
   DateTime? _windowStart;
   final List<DateTime> _requestTimestamps = [];
 
-  _RateLimiter({
-    required this.maxRequests,
-    required this.timeWindow,
-  });
+  _RateLimiter({required this.maxRequests, required this.timeWindow});
 
   int get currentCount => _currentCount;
 

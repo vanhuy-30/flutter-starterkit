@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_starter_kit/core/utils/extensions.dart';
 import 'package:flutter_starter_kit/shared/assets/images.dart';
@@ -10,10 +10,7 @@ import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_butto
 class WelcomePage extends StatefulWidget {
   final VoidCallback onNext;
 
-  const WelcomePage({
-    super.key,
-    required this.onNext,
-  });
+  const WelcomePage({super.key, required this.onNext});
 
   @override
   State<WelcomePage> createState() => _WelcomePageState();
@@ -24,9 +21,7 @@ class _WelcomePageState extends State<WelcomePage> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.edgeToEdge,
-    );
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -71,12 +66,12 @@ class _WelcomePageState extends State<WelcomePage> {
           ),
           Expanded(
             child: Container(
-              decoration: const BoxDecoration(
-                color: Colors.white,
-              ),
+              decoration: const BoxDecoration(color: Colors.white),
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 10,
+                ),
                 child: Column(
                   children: [
                     const SizedBox(height: 10),

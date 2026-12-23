@@ -1,7 +1,4 @@
-enum OnboardingStepType {
-  welcome,
-  personalize,
-}
+enum OnboardingStepType { welcome, personalize }
 
 class OnboardingStep {
   final OnboardingStepType type;

@@ -15,8 +15,9 @@ class LocaleService {
   }
 
   bool isLanguageSupported(String languageCode, List<Locale> supportedLocales) {
-    return supportedLocales
-        .any((locale) => locale.languageCode == languageCode);
+    return supportedLocales.any(
+      (locale) => locale.languageCode == languageCode,
+    );
   }
 
   Locale getDefaultLocale(List<Locale> supportedLocales) {

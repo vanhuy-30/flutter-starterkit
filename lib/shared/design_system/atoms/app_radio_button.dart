@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
 
@@ -27,17 +27,17 @@ class AppRadioButton<T> extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Radio<T>(
-            value: value,
+          RadioGroup<T>(
             groupValue: groupValue,
-            onChanged: onChanged,
-            activeColor: activeColor ?? AppColors.primaryColor,
+            onChanged: (value) => onChanged?.call(value),
+            child: Radio<T>(
+              value: value,
+              enabled: onChanged != null,
+              activeColor: activeColor ?? AppColors.primaryColor,
+            ),
           ),
           if (label != null)
-            Text(
-              label!,
-              style: labelStyle ?? AppTextStyles.normal(),
-            )
+            Text(label!, style: labelStyle ?? AppTextStyles.normal())
           else
             const SizedBox.shrink(),
         ],

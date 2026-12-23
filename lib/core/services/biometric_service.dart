@@ -38,20 +38,16 @@ class BiometricService {
   }
 
   // Authenticate with biometrics
-  Future<bool> authenticate({
-    String? localizedReason,
-  }) async {
+  Future<bool> authenticate({String? localizedReason}) async {
     final reason = localizedReason ?? 'biometric_auth_message'.tr();
 
     try {
       return await _localAuth.authenticate(
         localizedReason: reason,
-        options: const AuthenticationOptions(
-          stickyAuth: true,
-          biometricOnly: true,
-        ),
+        biometricOnly: true,
+        persistAcrossBackgrounding: true,
       );
-    } on PlatformException catch (e) {
+    } on LocalAuthException catch (e) {
       debugPrint('Error authenticating: $e');
       return false;
     }

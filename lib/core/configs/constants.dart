@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppConstants {
   AppConstants._();
@@ -9,10 +9,7 @@ class AppConstants {
   static const Duration requestTimeout = Duration(seconds: 30);
 
   // Localization constants
-  static const List<Locale> supportedLocales = [
-    Locale('en'),
-    Locale('vi'),
-  ];
+  static const List<Locale> supportedLocales = [Locale('en'), Locale('vi')];
   static const String translationsPath = 'assets/translations';
   static const Locale fallbackLocale = Locale('en');
 

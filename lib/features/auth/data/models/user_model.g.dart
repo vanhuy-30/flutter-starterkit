@@ -8,19 +8,31 @@ part of 'user_model.dart';
 
 class UserModelAdapter extends TypeAdapter<UserModel> {
   @override
-  final int typeId = 0;
+  final typeId = 0;
 
   @override
   UserModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
+    dynamic field0, field1, field2, field3;
+    for (var i = 0; i < numOfFields; i++) {
+      switch (reader.readByte()) {
+        case 0:
+          field0 = reader.read();
+        case 1:
+          field1 = reader.read();
+        case 2:
+          field2 = reader.read();
+        case 3:
+          field3 = reader.read();
+        default:
+          reader.read();
+      }
+    }
     return UserModel(
-      id: fields[0] as String,
-      name: fields[1] as String,
-      email: fields[2] as String,
-      avatarUrl: fields[3] as String,
+      id: field0 as String,
+      name: field1 as String,
+      email: field2 as String,
+      avatarUrl: field3 as String,
     );
   }
 

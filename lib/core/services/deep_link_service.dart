@@ -1,6 +1,8 @@
 import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
+
 import 'dart:async';
+
 import '../configs/deep_link_config.dart';
 
 class DeepLinkService {
@@ -22,13 +24,16 @@ class DeepLinkService {
 
     try {
       // Listen to deep links when app is running
-      _subscription = AppLinks().uriLinkStream.listen((Uri? uri) {
-        if (uri != null) {
-          _handleDeepLink(uri.toString());
-        }
-      }, onError: (err) {
-        debugPrint('Deep link error: $err');
-      });
+      _subscription = AppLinks().uriLinkStream.listen(
+        (Uri? uri) {
+          if (uri != null) {
+            _handleDeepLink(uri.toString());
+          }
+        },
+        onError: (err) {
+          debugPrint('Deep link error: $err');
+        },
+      );
 
       // Check deep link when app is opened from link
       final initialLink = await AppLinks().getInitialLink();
@@ -57,10 +62,7 @@ class DeepLinkService {
     required String path,
     Map<String, String>? queryParams,
   }) {
-    return DeepLinkConfig.createDeepLink(
-      path: path,
-      queryParams: queryParams,
-    );
+    return DeepLinkConfig.createDeepLink(path: path, queryParams: queryParams);
   }
 
   // Dispose service

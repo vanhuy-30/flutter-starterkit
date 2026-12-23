@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
 
 class OnboardingProgressIndicator extends StatefulWidget {
@@ -31,13 +31,13 @@ class _OnboardingProgressIndicatorState
     );
 
     final calculatedProgress = widget.currentStepCompleted / widget.totalSteps;
-    _progressAnimation = Tween<double>(
-      begin: 0,
-      end: calculatedProgress,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeInOut,
-    ));
+    _progressAnimation = Tween<double>(begin: 0, end: calculatedProgress)
+        .animate(
+          CurvedAnimation(
+            parent: _animationController,
+            curve: Curves.easeInOut,
+          ),
+        );
 
     _animationController.forward();
   }
@@ -49,13 +49,16 @@ class _OnboardingProgressIndicatorState
         oldWidget.totalSteps != widget.totalSteps) {
       final calculatedProgress =
           widget.currentStepCompleted / widget.totalSteps;
-      _progressAnimation = Tween<double>(
-        begin: _progressAnimation.value,
-        end: calculatedProgress,
-      ).animate(CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeInOut,
-      ));
+      _progressAnimation =
+          Tween<double>(
+            begin: _progressAnimation.value,
+            end: calculatedProgress,
+          ).animate(
+            CurvedAnimation(
+              parent: _animationController,
+              curve: Curves.easeInOut,
+            ),
+          );
 
       _animationController.reset();
       _animationController.forward();
@@ -102,8 +105,9 @@ class _OnboardingProgressIndicatorState
         ),
         const SizedBox(height: 12),
         Text(
-            '${widget.currentStepCompleted}/${widget.totalSteps} step completed',
-            style: AppTextStyles.normal()),
+          '${widget.currentStepCompleted}/${widget.totalSteps} step completed',
+          style: AppTextStyles.normal(),
+        ),
       ],
     );
   }

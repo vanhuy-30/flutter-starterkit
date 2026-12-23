@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
@@ -10,10 +10,7 @@ import 'package:flutter_starter_kit/features/onboarding/presentation/widgets/int
 class OnboardingStep2 extends ConsumerStatefulWidget {
   final VoidCallback onComplete;
 
-  const OnboardingStep2({
-    super.key,
-    required this.onComplete,
-  });
+  const OnboardingStep2({super.key, required this.onComplete});
 
   @override
   ConsumerState<OnboardingStep2> createState() => _OnboardingStep2State();
@@ -45,17 +42,16 @@ class _OnboardingStep2State extends ConsumerState<OnboardingStep2> {
             children: [
               // Progress indicator
               OnboardingProgressIndicator(
-                currentStepCompleted:
-                    onboardingState.selectedGoals.isNotEmpty ? 2 : 1,
+                currentStepCompleted: onboardingState.selectedGoals.isNotEmpty
+                    ? 2
+                    : 1,
                 totalSteps: 2,
               ),
               const SizedBox(height: 20),
               // Title
               Text(
                 'What\'s your goal?',
-                style: AppTextStyles.bold(
-                  fontSize: 24,
-                ),
+                style: AppTextStyles.bold(fontSize: 24),
                 textAlign: TextAlign.start,
               ),
               const SizedBox(height: 8),
@@ -74,8 +70,9 @@ class _OnboardingStep2State extends ConsumerState<OnboardingStep2> {
                   itemCount: _goals.length,
                   itemBuilder: (context, index) {
                     final goal = _goals[index];
-                    final isSelected =
-                        onboardingState.selectedGoals.contains(goal);
+                    final isSelected = onboardingState.selectedGoals.contains(
+                      goal,
+                    );
 
                     return InterestSelectionCard(
                       title: goal,

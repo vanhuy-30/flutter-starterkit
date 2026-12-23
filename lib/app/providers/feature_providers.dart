@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/app/providers/core_providers.dart';
 import 'package:flutter_starter_kit/core/di/di_providers.dart';
 import 'package:flutter_starter_kit/features/auth/data/repositories/auth_repository_impl.dart';
@@ -42,12 +43,13 @@ final loginUseCaseProvider = Provider<LoginUseCase>((ref) {
   return LoginUseCase(authRepository);
 });
 
-final authNotifierProvider =
-    StateNotifierProvider<AuthNotifier, AuthState>((ref) {
+final authNotifierProvider = StateNotifierProvider<AuthNotifier, AuthState>((
+  ref,
+) {
   final authRepository = ref.watch(authRepositoryProvider);
   final secureStorage = ref.watch(secureStorageServiceProvider);
   final notifier = AuthNotifier(authRepository, secureStorage);
-  ref.listen(sessionExpiredProvider, (_, __) {
+  ref.listen(sessionExpiredProvider, (_, _) {
     unawaited(notifier.clearAuthenticationState());
   });
   return notifier;
@@ -74,8 +76,9 @@ final userRepositoryProvider = Provider<UserRepository>((ref) {
   return UserRepositoryImpl(hiveService);
 });
 
-final userNotifierProvider =
-    StateNotifierProvider<UserNotifier, UserState>((ref) {
+final userNotifierProvider = StateNotifierProvider<UserNotifier, UserState>((
+  ref,
+) {
   final userRepository = ref.watch(userRepositoryProvider);
   return UserNotifier(userRepository);
 });
@@ -86,14 +89,16 @@ final onboardingRepositoryProvider = Provider<OnboardingRepository>((ref) {
   return OnboardingRepositoryImpl(preferencesService);
 });
 
-final getOnboardingStatusUseCaseProvider =
-    Provider<GetOnboardingStatusUseCase>((ref) {
-  final repository = ref.watch(onboardingRepositoryProvider);
-  return GetOnboardingStatusUseCase(repository);
-});
+final getOnboardingStatusUseCaseProvider = Provider<GetOnboardingStatusUseCase>(
+  (ref) {
+    final repository = ref.watch(onboardingRepositoryProvider);
+    return GetOnboardingStatusUseCase(repository);
+  },
+);
 
-final completeOnboardingUseCaseProvider =
-    Provider<CompleteOnboardingUseCase>((ref) {
+final completeOnboardingUseCaseProvider = Provider<CompleteOnboardingUseCase>((
+  ref,
+) {
   final repository = ref.watch(onboardingRepositoryProvider);
   return CompleteOnboardingUseCase(repository);
 });
@@ -105,15 +110,15 @@ final saveInterestsUseCaseProvider = Provider<SaveInterestsUseCase>((ref) {
 
 final onboardingNotifierProvider =
     StateNotifierProvider<OnboardingNotifier, OnboardingState>((ref) {
-  final getStatusUseCase = ref.watch(getOnboardingStatusUseCaseProvider);
-  final completeUseCase = ref.watch(completeOnboardingUseCaseProvider);
-  final saveInterestsUseCase = ref.watch(saveInterestsUseCaseProvider);
-  return OnboardingNotifier(
-    getStatusUseCase,
-    completeUseCase,
-    saveInterestsUseCase,
-  );
-});
+      final getStatusUseCase = ref.watch(getOnboardingStatusUseCaseProvider);
+      final completeUseCase = ref.watch(completeOnboardingUseCaseProvider);
+      final saveInterestsUseCase = ref.watch(saveInterestsUseCaseProvider);
+      return OnboardingNotifier(
+        getStatusUseCase,
+        completeUseCase,
+        saveInterestsUseCase,
+      );
+    });
 
 /// Settings feature providers
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
@@ -144,21 +149,23 @@ final logoutUseCaseProvider = Provider<LogoutUseCase>((ref) {
 
 final settingsNotifierProvider =
     StateNotifierProvider<SettingsNotifier, SettingsState>((ref) {
-  return SettingsNotifier(
-    logoutUseCase: ref.watch(logoutUseCaseProvider),
-    changeLanguageUseCase: ref.watch(changeLanguageUseCaseProvider),
-    toggleThemeUseCase: ref.watch(toggleThemeUseCaseProvider),
-    clearAuthState: () async {
-      await ref.read(authNotifierProvider.notifier).clearAuthenticationState();
-    },
-    getIsDarkMode: () {
-      return ref.read(themeNotifierProvider).isDarkMode;
-    },
-    applyThemeMode: (isDarkMode) {
-      ref.read(themeNotifierProvider.notifier).applyThemeMode(isDarkMode);
-    },
-    applyLocale: (locale) {
-      ref.read(languageProvider.notifier).applyLocale(locale);
-    },
-  );
-});
+      return SettingsNotifier(
+        logoutUseCase: ref.watch(logoutUseCaseProvider),
+        changeLanguageUseCase: ref.watch(changeLanguageUseCaseProvider),
+        toggleThemeUseCase: ref.watch(toggleThemeUseCaseProvider),
+        clearAuthState: () async {
+          await ref
+              .read(authNotifierProvider.notifier)
+              .clearAuthenticationState();
+        },
+        getIsDarkMode: () {
+          return ref.read(themeNotifierProvider).isDarkMode;
+        },
+        applyThemeMode: (isDarkMode) {
+          ref.read(themeNotifierProvider.notifier).applyThemeMode(isDarkMode);
+        },
+        applyLocale: (locale) {
+          ref.read(languageProvider.notifier).applyLocale(locale);
+        },
+      );
+    });

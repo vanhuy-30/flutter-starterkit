@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/widgets/settings_card.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/widgets/settings_divider.dart';
@@ -26,9 +26,8 @@ class SettingsPage extends ConsumerWidget {
         elevation: 0,
         title: AppText(
           'settings'.tr(),
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(fontWeight: FontWeight.bold),
         ),
       ),
       backgroundColor: Colors.white,
@@ -46,9 +45,8 @@ class SettingsPage extends ConsumerWidget {
               );
             },
             onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('profile_tapped'.tr())),
-              );
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text('profile_tapped'.tr())));
             },
           ),
 
@@ -70,8 +68,9 @@ class SettingsPage extends ConsumerWidget {
           // Theme Card
           SettingsCard(
             title: 'theme'.tr(),
-            subtitle:
-                themeState.isLoading ? 'loading...'.tr() : currentTheme.tr(),
+            subtitle: themeState.isLoading
+                ? 'loading...'.tr()
+                : currentTheme.tr(),
             onTap: () => showDialog(
               context: context,
               builder: (context) => const ThemeDialog(),

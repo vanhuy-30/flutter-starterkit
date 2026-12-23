@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -58,10 +58,7 @@ class AppEmptyState extends StatelessWidget {
             ],
             if (onAction != null && actionText != null) ...[
               const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: onAction,
-                child: AppText(actionText!),
-              ),
+              ElevatedButton(onPressed: onAction, child: AppText(actionText!)),
             ],
           ],
         ),
@@ -117,7 +114,7 @@ class AppSectionHeader extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null) trailing!,
+            ?trailing,
             if (onSeeAllPressed != null) ...[
               const SizedBox(width: 8),
               TextButton(
@@ -172,7 +169,7 @@ class AppPageIndicator extends StatelessWidget {
             color: index == currentPage
                 ? (activeColor ?? AppColors.primaryColor)
                 : (inactiveColor ??
-                    AppColors.textSecondaryColor.withValues(alpha: 0.3)),
+                      AppColors.textSecondaryColor.withValues(alpha: 0.3)),
           ),
         ),
       ),
@@ -202,9 +199,7 @@ class AppErrorMessage extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.errorColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: AppColors.errorColor.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: AppColors.errorColor.withValues(alpha: 0.3)),
       ),
       child: Column(
         children: [

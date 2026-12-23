@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/core/utils/badge_utils.dart';
 
 class NotificationBadge extends StatelessWidget {
@@ -29,7 +29,8 @@ class NotificationBadge extends StatelessWidget {
       ),
       child: Text(
         displayCount,
-        style: textStyle ??
+        style:
+            textStyle ??
             const TextStyle(
               color: Colors.white,
               fontSize: 10,

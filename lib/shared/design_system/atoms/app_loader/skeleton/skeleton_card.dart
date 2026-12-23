@@ -1,12 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_loader/skeleton/skeleton_loader.dart';
 
 class SkeletonCard extends StatelessWidget {
   final double height;
   final double width;
 
-  const SkeletonCard(
-      {super.key, this.height = 120, this.width = double.infinity});
+  const SkeletonCard({
+    super.key,
+    this.height = 120,
+    this.width = double.infinity,
+  });
 
   @override
   Widget build(BuildContext context) {

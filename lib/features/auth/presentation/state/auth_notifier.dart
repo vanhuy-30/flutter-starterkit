@@ -1,4 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/core/error/error_handler.dart';
 import 'package:flutter_starter_kit/core/services/secure_storage_service.dart';
 import 'package:flutter_starter_kit/features/auth/domain/entities/user_entity.dart';
@@ -14,7 +14,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   final SecureStorageService _secureStorage;
 
   AuthNotifier(this._authRepository, this._secureStorage)
-      : super(const AuthState()) {
+    : super(const AuthState()) {
     _initializeAuth();
   }
 
@@ -81,10 +81,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isLoading: false,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -108,10 +105,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isLoading: false,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -134,10 +128,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isLoading: false,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -160,10 +151,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isLoading: false,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -186,10 +174,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isLoading: false,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -212,10 +197,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isLoading: false,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -234,10 +216,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isInitialized: true,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -281,9 +260,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isInitialized: true,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-      );
+      state = state.copyWith(error: _mapErrorMessage(e));
     }
   }
 

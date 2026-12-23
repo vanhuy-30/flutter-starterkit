@@ -9,11 +9,7 @@ mixin CacheMixin {
     required dynamic value,
     Duration? expiration,
   }) async {
-    await _cacheService.setData(
-      key: key,
-      value: value,
-      expiration: expiration,
-    );
+    await _cacheService.setData(key: key, value: value, expiration: expiration);
   }
 
   // Get cached data
@@ -21,10 +17,7 @@ mixin CacheMixin {
     required String key,
     T Function(Map<String, dynamic>)? fromJson,
   }) async {
-    return _cacheService.getData<T>(
-      key: key,
-      fromJson: fromJson,
-    );
+    return _cacheService.getData<T>(key: key, fromJson: fromJson);
   }
 
   // Remove cached data

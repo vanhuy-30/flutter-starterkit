@@ -1,5 +1,7 @@
 import 'package:workmanager/workmanager.dart';
+
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 class BackgroundTaskService {
@@ -20,10 +22,7 @@ class BackgroundTaskService {
   Future<void> initialize() async {
     if (_isInitialized) return;
 
-    await _workmanager.initialize(
-      callbackDispatcher,
-      isInDebugMode: kDebugMode,
-    );
+    await _workmanager.initialize(callbackDispatcher);
 
     _isInitialized = true;
   }
@@ -48,7 +47,7 @@ class BackgroundTaskService {
       constraints: Constraints(
         networkType: requiresNetworkConnectivity
             ? NetworkType.connected
-            : NetworkType.not_required,
+            : NetworkType.notRequired,
         requiresBatteryNotLow: requiresBatteryNotLow,
         requiresCharging: requiresCharging,
         requiresDeviceIdle: requiresDeviceIdle,
@@ -80,7 +79,7 @@ class BackgroundTaskService {
       constraints: Constraints(
         networkType: requiresNetworkConnectivity
             ? NetworkType.connected
-            : NetworkType.not_required,
+            : NetworkType.notRequired,
         requiresBatteryNotLow: requiresBatteryNotLow,
         requiresCharging: requiresCharging,
         requiresDeviceIdle: requiresDeviceIdle,

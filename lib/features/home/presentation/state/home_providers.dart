@@ -50,11 +50,13 @@ class HomeNotifier extends BaseAsyncNotifier<HomeData> {
     final currentData = state.value;
     if (currentData != null) {
       final updatedItems = [...currentData.items, item];
-      setData(HomeData(
-        title: currentData.title,
-        description: currentData.description,
-        items: updatedItems,
-      ));
+      setData(
+        HomeData(
+          title: currentData.title,
+          description: currentData.description,
+          items: updatedItems,
+        ),
+      );
     }
   }
 
@@ -64,11 +66,13 @@ class HomeNotifier extends BaseAsyncNotifier<HomeData> {
     if (currentData != null && index < currentData.items.length) {
       final updatedItems = List<String>.from(currentData.items);
       updatedItems.removeAt(index);
-      setData(HomeData(
-        title: currentData.title,
-        description: currentData.description,
-        items: updatedItems,
-      ));
+      setData(
+        HomeData(
+          title: currentData.title,
+          description: currentData.description,
+          items: updatedItems,
+        ),
+      );
     }
   }
 }

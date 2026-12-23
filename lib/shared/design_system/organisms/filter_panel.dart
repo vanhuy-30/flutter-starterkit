@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
@@ -52,11 +52,7 @@ class _FilterPanelState extends State<FilterPanel> {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildHeader(),
-          _buildContent(),
-          _buildActions(),
-        ],
+        children: [_buildHeader(), _buildContent(), _buildActions()],
       ),
     );
   }
@@ -143,10 +139,11 @@ class _FilterPanelState extends State<FilterPanel> {
               if (isSelected) {
                 _filters[filter.key] = [
                   ...(_filters[filter.key] ?? []),
-                  option.value
+                  option.value,
                 ];
               } else {
-                _filters[filter.key] = (_filters[filter.key] as List?)
+                _filters[filter.key] =
+                    (_filters[filter.key] as List?)
                         ?.where((e) => e != option.value)
                         .toList() ??
                     [];
@@ -160,20 +157,22 @@ class _FilterPanelState extends State<FilterPanel> {
   }
 
   Widget _buildRadioFilter(FilterItem filter) {
-    return Column(
-      children: filter.options.map((option) {
-        return RadioListTile<String>(
-          title: AppText(option.label),
-          value: option.value,
-          groupValue: _filters[filter.key],
-          onChanged: (value) {
-            setState(() {
-              _filters[filter.key] = value;
-              widget.onFiltersChanged?.call(_filters);
-            });
-          },
-        );
-      }).toList(),
+    return RadioGroup<String>(
+      groupValue: _filters[filter.key],
+      onChanged: (value) {
+        setState(() {
+          _filters[filter.key] = value;
+          widget.onFiltersChanged?.call(_filters);
+        });
+      },
+      child: Column(
+        children: filter.options.map((option) {
+          return RadioListTile<String>(
+            title: AppText(option.label),
+            value: option.value,
+          );
+        }).toList(),
+      ),
     );
   }
 
@@ -200,9 +199,11 @@ class _FilterPanelState extends State<FilterPanel> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             AppText(
-                '${_filters['${filter.key}_min']?.toInt() ?? filter.minValue.toInt()}'),
+              '${_filters['${filter.key}_min']?.toInt() ?? filter.minValue.toInt()}',
+            ),
             AppText(
-                '${_filters['${filter.key}_max']?.toInt() ?? filter.maxValue.toInt()}'),
+              '${_filters['${filter.key}_max']?.toInt() ?? filter.maxValue.toInt()}',
+            ),
           ],
         ),
       ],
@@ -223,10 +224,11 @@ class _FilterPanelState extends State<FilterPanel> {
               if (selected) {
                 _filters[filter.key] = [
                   ...(_filters[filter.key] ?? []),
-                  option.value
+                  option.value,
                 ];
               } else {
-                _filters[filter.key] = (_filters[filter.key] as List?)
+                _filters[filter.key] =
+                    (_filters[filter.key] as List?)
                         ?.where((e) => e != option.value)
                         .toList() ??
                     [];
@@ -282,10 +284,7 @@ class FilterGroup {
   final String title;
   final List<FilterItem> filters;
 
-  const FilterGroup({
-    required this.title,
-    required this.filters,
-  });
+  const FilterGroup({required this.title, required this.filters});
 }
 
 /// Filter item model
@@ -314,16 +313,8 @@ class FilterOption {
   final String value;
   final String label;
 
-  const FilterOption({
-    required this.value,
-    required this.label,
-  });
+  const FilterOption({required this.value, required this.label});
 }
 
 /// Filter types
-enum FilterType {
-  checkbox,
-  radio,
-  range,
-  chip,
-}
+enum FilterType { checkbox, radio, range, chip }

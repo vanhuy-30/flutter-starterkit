@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
@@ -28,10 +28,9 @@ class GuardCheckResult {
 
   const GuardCheckResult.allow() : this(result: GuardResult.allow);
   const GuardCheckResult.redirect(String path, {String? message})
-      : this(
-            result: GuardResult.redirect, redirectPath: path, message: message);
+    : this(result: GuardResult.redirect, redirectPath: path, message: message);
   const GuardCheckResult.block({String? message})
-      : this(result: GuardResult.block, message: message);
+    : this(result: GuardResult.block, message: message);
 }
 
 /// Base class for all guards
@@ -120,9 +119,7 @@ class RouteGuard {
   static const _fromParam = 'from';
 
   // List of all guards
-  final List<BaseGuard> _guards = [
-    AuthGuard(),
-  ];
+  final List<BaseGuard> _guards = [AuthGuard()];
 
   /// Redirect function for GoRouter (handles sync guards only)
   String? redirect(BuildContext context, GoRouterState state) {
@@ -179,9 +176,8 @@ class RouteGuard {
       context.go(result.redirectPath!, extra: extra);
     } else if (result.result == GuardResult.block) {
       if (result.message != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(result.message!)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(result.message!)));
       }
     }
   }
@@ -202,9 +198,8 @@ class RouteGuard {
       context.go(result.redirectPath!, extra: extra);
     } else if (result.result == GuardResult.block) {
       if (result.message != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(result.message!)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(result.message!)));
       }
     }
   }

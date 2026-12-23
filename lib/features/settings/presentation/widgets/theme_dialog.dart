@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/providers/app_providers.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
@@ -38,9 +38,7 @@ class ThemeDialog extends ConsumerWidget {
                 } catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Error changing theme: $e'),
-                      ),
+                      SnackBar(content: Text('Error changing theme: $e')),
                     );
                   }
                 }
@@ -66,9 +64,7 @@ class ThemeDialog extends ConsumerWidget {
                 } catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Error changing theme: $e'),
-                      ),
+                      SnackBar(content: Text('Error changing theme: $e')),
                     );
                   }
                 }

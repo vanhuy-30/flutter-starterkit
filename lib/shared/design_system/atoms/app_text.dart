@@ -1,5 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A standard text widget for consistent usage across the app.
 /// Uses Flutter's Text widget with convenient parameters.
@@ -34,7 +34,8 @@ class AppText extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       overflow: overflow,
-      style: style ??
+      style:
+          style ??
           TextStyle(
             fontWeight: fontWeight ?? FontWeight.normal,
             color: color ?? Colors.black,
@@ -84,7 +85,8 @@ class AppAutoSizeText extends StatelessWidget {
       minFontSize: minFontSize,
       maxFontSize: maxFontSize,
       overflow: overflow,
-      style: style ??
+      style:
+          style ??
           TextStyle(
             fontWeight: fontWeight ?? FontWeight.normal,
             color: color ?? Colors.black,

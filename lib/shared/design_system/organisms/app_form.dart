@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_text_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -95,10 +95,7 @@ class AppFormController {
 class GlobalErrorWidget extends StatelessWidget {
   final String? errorMessage;
 
-  const GlobalErrorWidget({
-    super.key,
-    this.errorMessage,
-  });
+  const GlobalErrorWidget({super.key, this.errorMessage});
 
   @override
   Widget build(BuildContext context) {
@@ -111,9 +108,7 @@ class GlobalErrorWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.errorColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: AppColors.errorColor.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: AppColors.errorColor.withValues(alpha: 0.3)),
       ),
       child: AppText(
         errorMessage!,
@@ -389,8 +384,9 @@ class _AppFormState extends State<AppForm> {
             // Submit button
             SubmitButtonWidget(
               submitButtonText: widget.submitButtonText,
-              onPressed:
-                  widget.enabled && !_isSubmitting ? _handleSubmit : null,
+              onPressed: widget.enabled && !_isSubmitting
+                  ? _handleSubmit
+                  : null,
               isDisabled: !widget.enabled || _isSubmitting,
               buttonStyle: widget.submitButtonStyle,
               customButton: widget.customSubmitButton,
@@ -401,8 +397,9 @@ class _AppFormState extends State<AppForm> {
               const SizedBox(height: 12),
               CancelButtonWidget(
                 cancelButtonText: widget.cancelButtonText!,
-                onPressed:
-                    widget.enabled && !_isSubmitting ? widget.onCancel : null,
+                onPressed: widget.enabled && !_isSubmitting
+                    ? widget.onCancel
+                    : null,
                 isDisabled: !widget.enabled || _isSubmitting,
                 buttonStyle: widget.cancelButtonStyle,
                 customButton: widget.customCancelButton,
@@ -462,10 +459,7 @@ class AppFormSection extends StatelessWidget {
             ),
             const SizedBox(height: 16),
           ],
-          FormFieldsWidget(
-            fieldSpacing: spacing,
-            children: children,
-          ),
+          FormFieldsWidget(fieldSpacing: spacing, children: children),
         ],
       ),
     );
@@ -500,9 +494,6 @@ class AppFormRow extends StatelessWidget {
       }
     }
 
-    return Row(
-      crossAxisAlignment: crossAxisAlignment,
-      children: widgets,
-    );
+    return Row(crossAxisAlignment: crossAxisAlignment, children: widgets);
   }
 }

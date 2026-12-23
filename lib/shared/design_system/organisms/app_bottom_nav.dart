@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/badges/counter_badge.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -67,13 +67,9 @@ class _AppBottomNavBarState extends State<AppBottomNavBar>
       duration: const Duration(milliseconds: 200),
       vsync: this,
     );
-    _scaleAnimation = Tween<double>(
-      begin: 1,
-      end: 1.2,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeInOut,
-    ));
+    _scaleAnimation = Tween<double>(begin: 1, end: 1.2).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
+    );
   }
 
   @override
@@ -89,7 +85,8 @@ class _AppBottomNavBarState extends State<AppBottomNavBar>
 
     return Container(
       decoration: BoxDecoration(
-        color: widget.backgroundColor ??
+        color:
+            widget.backgroundColor ??
             (isDark ? AppColors.darkSurface : Colors.white),
         boxShadow: [
           BoxShadow(
@@ -166,11 +163,11 @@ class _AppBottomNavBarState extends State<AppBottomNavBar>
                           size: widget.iconSize,
                           color: isSelected
                               ? (widget.selectedItemColor ??
-                                  AppColors.primaryColor)
+                                    AppColors.primaryColor)
                               : (widget.unselectedItemColor ??
-                                  (isDark
-                                      ? AppColors.darkDisabled
-                                      : AppColors.textSecondaryColor)),
+                                    (isDark
+                                        ? AppColors.darkDisabled
+                                        : AppColors.textSecondaryColor)),
                         ),
                         // Badge if showBadge is true or badgeCount is greater than 0
                         if (item.showBadge ||
@@ -201,15 +198,16 @@ class _AppBottomNavBarState extends State<AppBottomNavBar>
                         item.label,
                         style: TextStyle(
                           fontSize: widget.labelFontSize,
-                          fontWeight:
-                              isSelected ? FontWeight.w600 : FontWeight.w400,
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w400,
                           color: isSelected
                               ? (widget.selectedItemColor ??
-                                  AppColors.primaryColor)
+                                    AppColors.primaryColor)
                               : (widget.unselectedItemColor ??
-                                  (isDark
-                                      ? AppColors.darkDisabled
-                                      : AppColors.textSecondaryColor)),
+                                    (isDark
+                                        ? AppColors.darkDisabled
+                                        : AppColors.textSecondaryColor)),
                         ),
                         textAlign: TextAlign.center,
                         maxLines: 1,

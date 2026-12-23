@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -113,7 +113,8 @@ class _AppSearchBarState extends State<AppSearchBar> {
   Widget _buildDefaultSearchBar(bool isDark) {
     return Container(
       decoration: BoxDecoration(
-        color: widget.backgroundColor ??
+        color:
+            widget.backgroundColor ??
             (isDark ? AppColors.darkSurface : Colors.white),
         borderRadius: BorderRadius.circular(widget.borderRadius ?? 24),
         border: Border.all(
@@ -159,9 +160,7 @@ class _AppSearchBarState extends State<AppSearchBar> {
               onSubmitted: widget.onSubmitted,
               decoration: InputDecoration(
                 hintText: widget.hintText,
-                hintStyle: const TextStyle(
-                  color: AppColors.textSecondaryColor,
-                ),
+                hintStyle: const TextStyle(color: AppColors.textSecondaryColor),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 12,
@@ -237,9 +236,7 @@ class _AppSearchBarState extends State<AppSearchBar> {
               onSubmitted: widget.onSubmitted,
               decoration: InputDecoration(
                 hintText: widget.hintText,
-                hintStyle: const TextStyle(
-                  color: AppColors.textSecondaryColor,
-                ),
+                hintStyle: const TextStyle(color: AppColors.textSecondaryColor),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 8,
@@ -279,7 +276,8 @@ class _AppSearchBarState extends State<AppSearchBar> {
   Widget _buildFilledSearchBar(bool isDark) {
     return Container(
       decoration: BoxDecoration(
-        color: widget.backgroundColor ??
+        color:
+            widget.backgroundColor ??
             (isDark ? AppColors.darkSurface : AppColors.backgroundColor),
         borderRadius: BorderRadius.circular(widget.borderRadius ?? 8),
       ),
@@ -310,9 +308,7 @@ class _AppSearchBarState extends State<AppSearchBar> {
               onSubmitted: widget.onSubmitted,
               decoration: InputDecoration(
                 hintText: widget.hintText,
-                hintStyle: const TextStyle(
-                  color: AppColors.textSecondaryColor,
-                ),
+                hintStyle: const TextStyle(color: AppColors.textSecondaryColor),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 8,
@@ -353,7 +349,8 @@ class _AppSearchBarState extends State<AppSearchBar> {
     return Container(
       height: 36,
       decoration: BoxDecoration(
-        color: widget.backgroundColor ??
+        color:
+            widget.backgroundColor ??
             (isDark ? AppColors.darkSurface : AppColors.backgroundColor),
         borderRadius: BorderRadius.circular(widget.borderRadius ?? 18),
       ),
@@ -402,10 +399,7 @@ class _AppSearchBarState extends State<AppSearchBar> {
                 size: 16,
               ),
               padding: const EdgeInsets.all(8),
-              constraints: const BoxConstraints(
-                minWidth: 32,
-                minHeight: 32,
-              ),
+              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             ),
         ],
       ),
@@ -501,12 +495,15 @@ class _AppSearchBarWithSuggestionsState
     if (widget.showSuggestions) {
       setState(() {
         _filteredSuggestions = widget.suggestions
-            .where((suggestion) => suggestion
-                .toLowerCase()
-                .contains(widget.controller.text.toLowerCase()))
+            .where(
+              (suggestion) => suggestion.toLowerCase().contains(
+                widget.controller.text.toLowerCase(),
+              ),
+            )
             .take(widget.maxSuggestions)
             .toList();
-        _showSuggestions = widget.controller.text.isNotEmpty &&
+        _showSuggestions =
+            widget.controller.text.isNotEmpty &&
             _filteredSuggestions.isNotEmpty;
       });
     }
@@ -576,9 +573,4 @@ class _AppSearchBarWithSuggestionsState
 }
 
 /// Search bar variants
-enum AppSearchBarVariant {
-  defaultBar,
-  outlinedBar,
-  filledBar,
-  compactBar,
-}
+enum AppSearchBarVariant { defaultBar, outlinedBar, filledBar, compactBar }

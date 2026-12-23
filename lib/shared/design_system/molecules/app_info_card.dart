@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -60,7 +60,8 @@ class AppInfoCard extends StatelessWidget {
               borderRadius: borderRadius ?? BorderRadius.circular(12),
               border: showBorder
                   ? Border.all(
-                      color: borderColor ??
+                      color:
+                          borderColor ??
                           (isDark
                               ? AppColors.darkBorder
                               : AppColors.borderColor),
@@ -94,10 +95,7 @@ class AppInfoCard extends StatelessWidget {
       children: [
         Row(
           children: [
-            if (leading != null) ...[
-              leading!,
-              const SizedBox(width: 12),
-            ],
+            if (leading != null) ...[leading!, const SizedBox(width: 12)],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,15 +107,12 @@ class AppInfoCard extends StatelessWidget {
                   ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 4),
-                    AppText(
-                      subtitle!,
-                      color: AppColors.textSecondaryColor,
-                    ),
+                    AppText(subtitle!, color: AppColors.textSecondaryColor),
                   ],
                 ],
               ),
             ),
-            if (trailing != null) trailing!,
+            ?trailing,
           ],
         ),
         if (description != null) ...[
@@ -135,10 +130,7 @@ class AppInfoCard extends StatelessWidget {
   Widget _buildHorizontalCard() {
     return Row(
       children: [
-        if (leading != null) ...[
-          leading!,
-          const SizedBox(width: 16),
-        ],
+        if (leading != null) ...[leading!, const SizedBox(width: 16)],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,10 +142,7 @@ class AppInfoCard extends StatelessWidget {
               ),
               if (subtitle != null) ...[
                 const SizedBox(height: 4),
-                AppText(
-                  subtitle!,
-                  color: AppColors.textSecondaryColor,
-                ),
+                AppText(subtitle!, color: AppColors.textSecondaryColor),
               ],
               if (description != null) ...[
                 const SizedBox(height: 8),
@@ -166,10 +155,7 @@ class AppInfoCard extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) ...[
-          const SizedBox(width: 16),
-          trailing!,
-        ],
+        if (trailing != null) ...[const SizedBox(width: 16), trailing!],
       ],
     );
   }
@@ -178,10 +164,7 @@ class AppInfoCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (leading != null) ...[
-          leading!,
-          const SizedBox(height: 12),
-        ],
+        if (leading != null) ...[leading!, const SizedBox(height: 12)],
         AppText(
           title,
           fontWeight: FontWeight.w600,
@@ -205,10 +188,7 @@ class AppInfoCard extends StatelessWidget {
             maxLines: 3,
           ),
         ],
-        if (trailing != null) ...[
-          const SizedBox(height: 12),
-          trailing!,
-        ],
+        if (trailing != null) ...[const SizedBox(height: 12), trailing!],
       ],
     );
   }
@@ -216,10 +196,7 @@ class AppInfoCard extends StatelessWidget {
   Widget _buildCompactCard() {
     return Row(
       children: [
-        if (leading != null) ...[
-          leading!,
-          const SizedBox(width: 12),
-        ],
+        if (leading != null) ...[leading!, const SizedBox(width: 12)],
         Expanded(
           child: AppText(
             title,
@@ -227,7 +204,7 @@ class AppInfoCard extends StatelessWidget {
             color: AppColors.textPrimaryColor,
           ),
         ),
-        if (trailing != null) trailing!,
+        ?trailing,
       ],
     );
   }
@@ -263,8 +240,9 @@ class AppStatsCard extends StatelessWidget {
           ? Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: (iconColor ?? AppColors.primaryColor)
-                    .withValues(alpha: 0.1),
+                color: (iconColor ?? AppColors.primaryColor).withValues(
+                  alpha: 0.1,
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: AppIcon(
@@ -353,12 +331,9 @@ class AppSettingsCard extends StatelessWidget {
     return AppInfoCard(
       title: title,
       subtitle: subtitle,
-      leading: AppIcon(
-        icon: icon,
-        color: AppColors.primaryColor,
-        size: 20,
-      ),
-      trailing: trailing ??
+      leading: AppIcon(icon: icon, color: AppColors.primaryColor, size: 20),
+      trailing:
+          trailing ??
           (showArrow
               ? const AppIcon(
                   icon: Icons.arrow_forward_ios,

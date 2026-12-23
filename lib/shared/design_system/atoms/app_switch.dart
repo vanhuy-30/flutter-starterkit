@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
 
@@ -26,16 +26,13 @@ class AppSwitch extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (label != null)
-          Text(
-            label!,
-            style: labelStyle ?? AppTextStyles.normal(),
-          )
+          Text(label!, style: labelStyle ?? AppTextStyles.normal())
         else
           const SizedBox.shrink(),
         Switch(
           value: value,
           onChanged: onChanged,
-          activeColor: activeColor ?? AppColors.primaryColor,
+          activeThumbColor: activeColor ?? AppColors.primaryColor,
           activeTrackColor:
               activeTrackColor ?? AppColors.primaryColor.withValues(alpha: 0.5),
         ),

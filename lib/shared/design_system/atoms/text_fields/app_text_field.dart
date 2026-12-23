@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 
 /// App Text Field
@@ -96,8 +96,8 @@ class AppTextField extends StatelessWidget {
         style: TextStyle(
           color: enabled
               ? (isDark
-                  ? AppColors.darkThemeTextColor
-                  : AppColors.lightThemeTextColor)
+                    ? AppColors.darkThemeTextColor
+                    : AppColors.lightThemeTextColor)
               : AppColors.textSecondaryColor,
           fontSize: 16,
         ),
@@ -109,15 +109,13 @@ class AppTextField extends StatelessWidget {
           ),
           prefixIcon: prefixIcon,
           suffixIcon: suffixIcon != null
-              ? GestureDetector(
-                  onTap: onSuffixIconTap,
-                  child: suffixIcon,
-                )
+              ? GestureDetector(onTap: onSuffixIconTap, child: suffixIcon)
               : null,
           filled: true,
           fillColor:
               fillColor ?? (isDark ? AppColors.darkSurface : Colors.white),
-          contentPadding: contentPadding ??
+          contentPadding:
+              contentPadding ??
               const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           border: border ?? _getDefaultBorder(isDark),
           enabledBorder: enabledBorder ?? _getDefaultEnabledBorder(isDark),
@@ -159,30 +157,21 @@ class AppTextField extends StatelessWidget {
   InputBorder _getDefaultFocusedBorder(bool isDark) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
-      borderSide: const BorderSide(
-        color: AppColors.primaryColor,
-        width: 2,
-      ),
+      borderSide: const BorderSide(color: AppColors.primaryColor, width: 2),
     );
   }
 
   InputBorder _getDefaultErrorBorder(bool isDark) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
-      borderSide: const BorderSide(
-        color: AppColors.errorColor,
-        width: 1,
-      ),
+      borderSide: const BorderSide(color: AppColors.errorColor, width: 1),
     );
   }
 
   InputBorder _getDefaultFocusedErrorBorder(bool isDark) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
-      borderSide: const BorderSide(
-        color: AppColors.errorColor,
-        width: 2,
-      ),
+      borderSide: const BorderSide(color: AppColors.errorColor, width: 2),
     );
   }
 

@@ -20,11 +20,7 @@ abstract class BaseState {
   });
 
   /// Create a copy of this state with updated values
-  BaseState copyWith({
-    bool? isLoading,
-    String? error,
-    bool? isInitialized,
-  });
+  BaseState copyWith({bool? isLoading, String? error, bool? isInitialized});
 
   @override
   bool operator ==(Object other) {
@@ -45,11 +41,7 @@ class InitialState extends BaseState {
   const InitialState() : super(isInitialized: false);
 
   @override
-  InitialState copyWith({
-    bool? isLoading,
-    String? error,
-    bool? isInitialized,
-  }) {
+  InitialState copyWith({bool? isLoading, String? error, bool? isInitialized}) {
     return const InitialState();
   }
 }
@@ -59,11 +51,7 @@ class LoadingState extends BaseState {
   const LoadingState() : super(isLoading: true, isInitialized: true);
 
   @override
-  LoadingState copyWith({
-    bool? isLoading,
-    String? error,
-    bool? isInitialized,
-  }) {
+  LoadingState copyWith({bool? isLoading, String? error, bool? isInitialized}) {
     return const LoadingState();
   }
 }
@@ -73,11 +61,7 @@ class ErrorState extends BaseState {
   const ErrorState(String error) : super(error: error, isInitialized: true);
 
   @override
-  ErrorState copyWith({
-    bool? isLoading,
-    String? error,
-    bool? isInitialized,
-  }) {
+  ErrorState copyWith({bool? isLoading, String? error, bool? isInitialized}) {
     return ErrorState(error ?? this.error ?? 'Unknown error');
   }
 }

@@ -6,11 +6,7 @@ abstract class Failure extends Equatable {
   final String? code;
   final dynamic data;
 
-  const Failure({
-    required this.message,
-    this.code,
-    this.data,
-  });
+  const Failure({required this.message, this.code, this.data});
 
   @override
   List<Object?> get props => [message, code, data];
@@ -134,8 +130,13 @@ class AuthorizationFailure extends Failure {
   });
 
   @override
-  List<Object?> get props =>
-      [message, code, data, requiredPermission, userRole];
+  List<Object?> get props => [
+    message,
+    code,
+    data,
+    requiredPermission,
+    userRole,
+  ];
 
   @override
   String toString() =>
@@ -265,8 +266,14 @@ class RateLimitFailure extends Failure {
   });
 
   @override
-  List<Object?> get props =>
-      [message, code, data, retryAfter, limit, remaining];
+  List<Object?> get props => [
+    message,
+    code,
+    data,
+    retryAfter,
+    limit,
+    remaining,
+  ];
 
   @override
   String toString() =>

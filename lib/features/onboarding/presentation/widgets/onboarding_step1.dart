@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
@@ -10,10 +10,7 @@ import 'package:flutter_starter_kit/features/onboarding/presentation/widgets/int
 class OnboardingStep1 extends ConsumerStatefulWidget {
   final VoidCallback onNext;
 
-  const OnboardingStep1({
-    super.key,
-    required this.onNext,
-  });
+  const OnboardingStep1({super.key, required this.onNext});
 
   @override
   ConsumerState<OnboardingStep1> createState() => _OnboardingStep1State();
@@ -54,9 +51,7 @@ class _OnboardingStep1State extends ConsumerState<OnboardingStep1> {
               // Title
               Text(
                 'Personalise your experience',
-                style: AppTextStyles.bold(
-                  fontSize: 24,
-                ),
+                style: AppTextStyles.bold(fontSize: 24),
                 textAlign: TextAlign.start,
               ),
               const SizedBox(height: 8),
@@ -75,8 +70,8 @@ class _OnboardingStep1State extends ConsumerState<OnboardingStep1> {
                   itemCount: _interests.length,
                   itemBuilder: (context, index) {
                     final interest = _interests[index];
-                    final isSelected =
-                        onboardingState.selectedInterests.contains(interest);
+                    final isSelected = onboardingState.selectedInterests
+                        .contains(interest);
 
                     return InterestSelectionCard(
                       title: interest,

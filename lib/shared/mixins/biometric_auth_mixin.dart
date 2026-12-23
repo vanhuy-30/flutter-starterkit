@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:local_auth/local_auth.dart';
+
 import '../../core/services/biometric_service.dart';
 import '../design_system/widgets/biometric_auth_dialog.dart';
 
@@ -41,9 +42,7 @@ mixin BiometricAuthMixin {
   }
 
   // Authenticate with biometrics
-  Future<bool> authenticate({
-    String? localizedReason,
-  }) async {
+  Future<bool> authenticate({String? localizedReason}) async {
     return _biometricService.authenticate(
       localizedReason: localizedReason ?? 'biometric_auth_message'.tr(),
     );

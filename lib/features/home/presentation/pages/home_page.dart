@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/features/auth/presentation/state/auth_providers.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
@@ -35,10 +35,8 @@ class HomePage extends ConsumerWidget {
                       const SizedBox(height: 8),
                       AppText(
                         'Welcome, ${currentUser.name}!',
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
                       AppText(
                         'Email: ${currentUser.email}',

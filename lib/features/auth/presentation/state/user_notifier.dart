@@ -1,4 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/core/error/error_handler.dart';
 import 'package:flutter_starter_kit/features/auth/domain/entities/user_entity.dart';
 import 'package:flutter_starter_kit/features/auth/domain/repositories/user_repository.dart';
@@ -8,11 +8,7 @@ class UserState {
   final bool isLoading;
   final String? error;
 
-  const UserState({
-    this.users = const [],
-    this.isLoading = false,
-    this.error,
-  });
+  const UserState({this.users = const [], this.isLoading = false, this.error});
 
   UserState copyWith({
     List<UserEntity>? users,
@@ -41,15 +37,9 @@ class UserNotifier extends StateNotifier<UserState> {
     try {
       await _userRepository.addUser(user);
       final updatedUsers = List<UserEntity>.from(state.users)..add(user);
-      state = state.copyWith(
-        users: updatedUsers,
-        isLoading: false,
-      );
+      state = state.copyWith(users: updatedUsers, isLoading: false);
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -60,10 +50,7 @@ class UserNotifier extends StateNotifier<UserState> {
       state = state.copyWith(isLoading: false);
       return user;
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
       return null;
     }
   }
@@ -73,15 +60,9 @@ class UserNotifier extends StateNotifier<UserState> {
     try {
       await _userRepository.deleteUser(id);
       final updatedUsers = state.users.where((user) => user.id != id).toList();
-      state = state.copyWith(
-        users: updatedUsers,
-        isLoading: false,
-      );
+      state = state.copyWith(users: updatedUsers, isLoading: false);
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
@@ -89,15 +70,9 @@ class UserNotifier extends StateNotifier<UserState> {
     state = state.copyWith(isLoading: true, error: null);
     try {
       final users = await _userRepository.getAllUsers();
-      state = state.copyWith(
-        users: users,
-        isLoading: false,
-      );
+      state = state.copyWith(users: users, isLoading: false);
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 }

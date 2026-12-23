@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -39,10 +39,7 @@ class NotFoundPage extends StatelessWidget {
               child: Text(
                 'page_not_found_description'.tr(),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: Colors.black54,
-                ),
+                style: const TextStyle(fontSize: 16, color: Colors.black54),
               ),
             ),
             const SizedBox(height: 32),
@@ -72,9 +69,7 @@ class NotFoundPage extends StatelessWidget {
               onPressed: () => context.pop(),
               icon: const Icon(Icons.arrow_back),
               label: Text('back_to_previous'.tr()),
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.black54,
-              ),
+              style: TextButton.styleFrom(foregroundColor: Colors.black54),
             ),
           ],
         ),

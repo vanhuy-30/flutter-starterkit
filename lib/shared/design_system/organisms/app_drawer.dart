@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/widgets/drawer_widgets.dart';
@@ -53,22 +53,26 @@ class AppDrawer extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                ...menuItems.map((item) => AppDrawerMenuItem(
+                ...menuItems.map(
+                  (item) => AppDrawerMenuItem(
+                    title: item.title,
+                    icon: item.icon,
+                    onTap: item.onTap,
+                    badgeCount: item.badgeCount,
+                    trailing: item.trailing,
+                  ),
+                ),
+                if (bottomItems != null) ...[
+                  const Divider(height: 1),
+                  ...bottomItems!.map(
+                    (item) => AppDrawerMenuItem(
                       title: item.title,
                       icon: item.icon,
                       onTap: item.onTap,
                       badgeCount: item.badgeCount,
                       trailing: item.trailing,
-                    )),
-                if (bottomItems != null) ...[
-                  const Divider(height: 1),
-                  ...bottomItems!.map((item) => AppDrawerMenuItem(
-                        title: item.title,
-                        icon: item.icon,
-                        onTap: item.onTap,
-                        badgeCount: item.badgeCount,
-                        trailing: item.trailing,
-                      )),
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -144,11 +148,7 @@ class AppMainDrawer extends StatelessWidget {
       onProfileTap: onProfileTap,
       onLogoutTap: onLogoutTap,
       menuItems: [
-        AppDrawerItem(
-          title: 'Home',
-          icon: AppIcons.home,
-          onTap: onHomeTap,
-        ),
+        AppDrawerItem(title: 'Home', icon: AppIcons.home, onTap: onHomeTap),
         AppDrawerItem(
           title: 'Search',
           icon: AppIcons.search,
@@ -172,11 +172,7 @@ class AppMainDrawer extends StatelessWidget {
           icon: AppIcons.settings,
           onTap: onSettingsTap,
         ),
-        AppDrawerItem(
-          title: 'Help',
-          icon: AppIcons.help,
-          onTap: onHelpTap,
-        ),
+        AppDrawerItem(title: 'Help', icon: AppIcons.help, onTap: onHelpTap),
       ],
     );
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/routes/app_router.dart';
@@ -58,7 +58,12 @@ class _MyAppState extends ConsumerState<MyApp> {
         darkTheme: AppTheme.darkTheme,
         themeMode: themeState.themeMode,
         routerConfig: ref.watch(appRouterProvider),
-        localizationsDelegates: context.localizationDelegates,
+        localizationsDelegates: [
+          ...context.localizationDelegates,
+          // easy_localization only translates the Material library that used
+          // to be in the Flutter SDK.
+          ...GlobalMaterialLocalizations.delegates,
+        ],
         supportedLocales: context.supportedLocales,
         locale: languageState.currentLocale,
       ),

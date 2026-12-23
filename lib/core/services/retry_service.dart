@@ -43,10 +43,7 @@ class RetryService {
   }
 
   // Add retry policy for endpoint
-  void addPolicy({
-    required String endpoint,
-    required RetryPolicy policy,
-  }) {
+  void addPolicy({required String endpoint, required RetryPolicy policy}) {
     _policies[endpoint] = policy;
   }
 

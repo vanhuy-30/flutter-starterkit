@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -58,10 +58,7 @@ class AppUpdateService {
   }
 
   /// Widget wrapper with UpgradeAlert
-  Widget buildUpgradeWrapper({
-    required Widget child,
-    AppUpdateConfig? config,
-  }) {
+  Widget buildUpgradeWrapper({required Widget child, AppUpdateConfig? config}) {
     final upgradeConfig = config ?? AppUpdateConfig.defaultConfig();
 
     return UpgradeAlert(
@@ -75,10 +72,7 @@ class AppUpdateService {
   }
 
   /// Widget card to display update information
-  Widget buildUpgradeCard({
-    AppUpdateConfig? config,
-    EdgeInsets? margin,
-  }) {
+  Widget buildUpgradeCard({AppUpdateConfig? config, EdgeInsets? margin}) {
     final upgradeConfig = config ?? AppUpdateConfig.defaultConfig();
 
     return UpgradeCard(

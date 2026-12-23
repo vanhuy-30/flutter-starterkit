@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppRatingStars extends StatelessWidget {
   final double initialRating;
@@ -27,19 +27,22 @@ class AppRatingStars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown:
-          isInteractive ? (details) => _handleTapDown(context, details) : null,
+      onTapDown: isInteractive
+          ? (details) => _handleTapDown(context, details)
+          : null,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: List.generate(maxRating, (index) {
           final bool isFullStar = initialRating >= index + 1;
-          final bool isHalfStar = allowHalfRating &&
+          final bool isHalfStar =
+              allowHalfRating &&
               initialRating > index &&
               initialRating < index + 1;
 
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2),
-            child: ratingStyleBuilder?.call(
+            child:
+                ratingStyleBuilder?.call(
                   isFullStar,
                   isHalfStar,
                   activeColor,

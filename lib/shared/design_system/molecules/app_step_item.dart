@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -101,7 +101,7 @@ class AppStepItem extends StatelessWidget {
                           ],
                         ),
                       ),
-                      if (trailing != null) trailing!,
+                      ?trailing,
                     ],
                   ),
                   if (description != null) ...[
@@ -140,7 +140,8 @@ class AppStepItem extends StatelessWidget {
       height: stepSize,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: inactiveColor ??
+        color:
+            inactiveColor ??
             AppColors.textSecondaryColor.withValues(alpha: 0.3),
         border: Border.all(
           color: inactiveColor ?? AppColors.textSecondaryColor,
@@ -160,8 +161,9 @@ class AppStepItem extends StatelessWidget {
         color: activeColor ?? AppColors.primaryColor,
         boxShadow: [
           BoxShadow(
-            color:
-                (activeColor ?? AppColors.primaryColor).withValues(alpha: 0.3),
+            color: (activeColor ?? AppColors.primaryColor).withValues(
+              alpha: 0.3,
+            ),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -379,11 +381,7 @@ class AppIconStepItem extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       description: description,
-      leading: Icon(
-        icon,
-        size: stepSize! * 0.5,
-        color: _getIconColor(),
-      ),
+      leading: Icon(icon, size: stepSize! * 0.5, color: _getIconColor()),
       state: state,
       onTap: onTap,
       isFirst: isFirst,
@@ -413,9 +411,4 @@ class AppIconStepItem extends StatelessWidget {
 }
 
 /// Step states
-enum AppStepState {
-  inactive,
-  active,
-  completed,
-  error,
-}
+enum AppStepState { inactive, active, completed, error }

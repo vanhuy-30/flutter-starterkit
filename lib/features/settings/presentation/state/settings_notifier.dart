@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/core/error/error_handler.dart';
 import 'package:flutter_starter_kit/features/settings/domain/models/settings_state.dart';
 import 'package:flutter_starter_kit/features/settings/domain/usecases/change_language_usecase.dart';
@@ -17,21 +17,14 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
   final void Function(Locale locale) _applyLocale;
 
   SettingsNotifier({
-    required LogoutUseCase logoutUseCase,
-    required ChangeLanguageUseCase changeLanguageUseCase,
-    required ToggleThemeUseCase toggleThemeUseCase,
-    required Future<void> Function() clearAuthState,
-    required bool Function() getIsDarkMode,
-    required void Function(bool isDarkMode) applyThemeMode,
-    required void Function(Locale locale) applyLocale,
-  })  : _logoutUseCase = logoutUseCase,
-        _changeLanguageUseCase = changeLanguageUseCase,
-        _toggleThemeUseCase = toggleThemeUseCase,
-        _clearAuthState = clearAuthState,
-        _getIsDarkMode = getIsDarkMode,
-        _applyThemeMode = applyThemeMode,
-        _applyLocale = applyLocale,
-        super(const SettingsState(isInitialized: true));
+    required this._logoutUseCase,
+    required this._changeLanguageUseCase,
+    required this._toggleThemeUseCase,
+    required this._clearAuthState,
+    required this._getIsDarkMode,
+    required this._applyThemeMode,
+    required this._applyLocale,
+  }) : super(const SettingsState(isInitialized: true));
 
   String _mapErrorMessage(dynamic error) {
     return ErrorHandler.getMessageFromError(error);
@@ -46,10 +39,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       await _clearAuthState();
       state = state.copyWith(isLoading: false);
     } catch (e) {
-      state = state.copyWith(
-        isLoading: false,
-        error: _mapErrorMessage(e),
-      );
+      state = state.copyWith(isLoading: false, error: _mapErrorMessage(e));
       rethrow;
     }
   }
@@ -63,10 +53,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       _applyLocale(locale);
       state = state.copyWith(isLoading: false);
     } catch (e) {
-      state = state.copyWith(
-        isLoading: false,
-        error: _mapErrorMessage(e),
-      );
+      state = state.copyWith(isLoading: false, error: _mapErrorMessage(e));
       rethrow;
     }
   }
@@ -81,10 +68,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       _applyThemeMode(!isDarkMode);
       state = state.copyWith(isLoading: false);
     } catch (e) {
-      state = state.copyWith(
-        isLoading: false,
-        error: _mapErrorMessage(e),
-      );
+      state = state.copyWith(isLoading: false, error: _mapErrorMessage(e));
       rethrow;
     }
   }

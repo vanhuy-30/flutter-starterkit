@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/assets/images.dart';
 
 /// Shown while the saved session loads. The router decides what comes next.
@@ -9,9 +9,7 @@ class SplashPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Center(
-        child: Image.asset(splashLogo, width: 100, height: 100),
-      ),
+      body: Center(child: Image.asset(splashLogo, width: 100, height: 100)),
     );
   }
 }

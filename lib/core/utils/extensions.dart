@@ -1,5 +1,6 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 /// String utilities
 extension StringExtension on String {
@@ -232,7 +233,7 @@ extension WidgetExtension on Widget {
 
   /// Dismiss keyboard on tap
   Widget get dismissKeyboard => GestureDetector(
-        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-        child: this,
-      );
+    onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+    child: this,
+  );
 }

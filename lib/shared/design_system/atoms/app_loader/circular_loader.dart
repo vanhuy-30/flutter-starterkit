@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 
 class CircularLoader extends StatelessWidget {
@@ -6,12 +6,7 @@ class CircularLoader extends StatelessWidget {
   final double? strokeWidth;
   final double? size;
 
-  const CircularLoader({
-    super.key,
-    this.color,
-    this.strokeWidth,
-    this.size,
-  });
+  const CircularLoader({super.key, this.color, this.strokeWidth, this.size});
 
   @override
   Widget build(BuildContext context) {
@@ -19,8 +14,9 @@ class CircularLoader extends StatelessWidget {
       width: size ?? 40.0,
       height: size ?? 40.0,
       child: CircularProgressIndicator(
-        valueColor:
-            AlwaysStoppedAnimation<Color>(color ?? AppColors.primaryColor),
+        valueColor: AlwaysStoppedAnimation<Color>(
+          color ?? AppColors.primaryColor,
+        ),
         strokeWidth: strokeWidth ?? 4.0,
       ),
     );

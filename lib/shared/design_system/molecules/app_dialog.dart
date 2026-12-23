@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
@@ -21,9 +21,7 @@ class AppDialog {
     return showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: AppText(
           title,
           fontWeight: FontWeight.bold,
@@ -68,9 +66,7 @@ class AppDialog {
     return showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: [
             const AppIcon(
@@ -119,9 +115,7 @@ class AppDialog {
     return showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: [
             const AppIcon(
@@ -171,9 +165,7 @@ class AppDialog {
     return showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: [
             const AppIcon(
@@ -221,20 +213,13 @@ class AppDialog {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(
-              color: AppColors.primaryColor,
-            ),
+            const CircularProgressIndicator(color: AppColors.primaryColor),
             const SizedBox(height: 16),
-            AppText(
-              message,
-              color: AppColors.textSecondaryColor,
-            ),
+            AppText(message, color: AppColors.textSecondaryColor),
           ],
         ),
       ),
@@ -277,9 +262,7 @@ class AppCustomDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         constraints: const BoxConstraints(maxWidth: 400),
         child: Column(
@@ -315,10 +298,7 @@ class AppCustomDialog extends StatelessWidget {
               const Divider(height: 1),
             ],
             Flexible(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: content,
-              ),
+              child: Padding(padding: const EdgeInsets.all(16), child: content),
             ),
             if (actions != null) ...[
               const Divider(height: 1),

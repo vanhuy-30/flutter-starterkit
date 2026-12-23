@@ -1,4 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/errors/onboarding_errors.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/models/onboarding_state.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/usecases/complete_onboarding_usecase.dart';
@@ -22,10 +22,7 @@ class OnboardingNotifier extends StateNotifier<OnboardingState> {
 
     try {
       final isCompleted = await _getStatusUseCase.execute();
-      state = state.copyWith(
-        isCompleted: isCompleted,
-        isLoading: false,
-      );
+      state = state.copyWith(isCompleted: isCompleted, isLoading: false);
     } catch (e) {
       state = state.copyWith(
         error: e is OnboardingError
@@ -48,9 +45,7 @@ class OnboardingNotifier extends StateNotifier<OnboardingState> {
       newInterests.add(interest);
     }
 
-    state = state.copyWith(
-      selectedInterests: newInterests,
-    );
+    state = state.copyWith(selectedInterests: newInterests);
   }
 
   /// Toggle goal selection
@@ -62,9 +57,7 @@ class OnboardingNotifier extends StateNotifier<OnboardingState> {
       newGoals.add(goal);
     }
 
-    state = state.copyWith(
-      selectedGoals: newGoals,
-    );
+    state = state.copyWith(selectedGoals: newGoals);
   }
 
   /// Complete onboarding
@@ -80,10 +73,7 @@ class OnboardingNotifier extends StateNotifier<OnboardingState> {
       // Mark onboarding as completed
       await _completeUseCase.execute();
 
-      state = state.copyWith(
-        isCompleted: true,
-        isCompleting: false,
-      );
+      state = state.copyWith(isCompleted: true, isCompleting: false);
     } catch (e) {
       state = state.copyWith(
         error: e is OnboardingError

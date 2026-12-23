@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_starter_kit/core/services/navigation_service.dart';
+
 import '../../../core/services/biometric_service.dart';
 
 class BiometricAuthDialog extends StatefulWidget {
@@ -90,10 +91,7 @@ class _BiometricAuthDialogState extends State<BiometricAuthDialog> {
           if (_isAuthenticating)
             const CircularProgressIndicator()
           else if (_errorMessage != null)
-            Text(
-              _errorMessage!,
-              style: const TextStyle(color: Colors.red),
-            )
+            Text(_errorMessage!, style: const TextStyle(color: Colors.red))
           else
             Text(widget.message.tr()),
         ],
@@ -105,10 +103,7 @@ class _BiometricAuthDialogState extends State<BiometricAuthDialog> {
             child: Text('cancel'.tr()),
           ),
         if (!_isAuthenticating && _errorMessage != null)
-          TextButton(
-            onPressed: _authenticate,
-            child: Text('try_again'.tr()),
-          ),
+          TextButton(onPressed: _authenticate, child: Text('try_again'.tr())),
       ],
     );
   }

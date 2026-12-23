@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/widgets/settings_card.dart';
 
 void main() {
   group('SettingsCard Widget Test', () {
-    testWidgets('renders title/subtitle and triggers onTap when enabled',
-        (WidgetTester tester) async {
+    testWidgets('renders title/subtitle and triggers onTap when enabled', (
+      WidgetTester tester,
+    ) async {
       var tapped = false;
 
       await tester.pumpWidget(
@@ -29,8 +30,9 @@ void main() {
       expect(tapped, isTrue);
     });
 
-    testWidgets('does not trigger onTap when disabled',
-        (WidgetTester tester) async {
+    testWidgets('does not trigger onTap when disabled', (
+      WidgetTester tester,
+    ) async {
       var tapped = false;
 
       await tester.pumpWidget(
