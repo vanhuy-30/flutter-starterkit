@@ -1,16 +1,21 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Runs the tests with coverage. Also writes an HTML report if lcov is installed.
 
-# Chạy unit tests và widget tests
-flutter test --coverage
+set -euo pipefail
 
-# Chạy integration tests
-flutter test integration_test
+cd "$(dirname "$0")"
 
-# Tạo báo cáo coverage
-flutter pub run coverage:format_coverage --lcov --in=coverage/lcov.info --out=coverage/lcov.info --packages=.packages --report-on=lib
+if command -v fvm >/dev/null 2>&1; then
+  FLUTTER_CMD="fvm flutter"
+else
+  FLUTTER_CMD="flutter"
+fi
 
-# Tạo HTML report
-genhtml coverage/lcov.info -o coverage/html
+${FLUTTER_CMD} test --coverage
 
-# Mở báo cáo coverage trong trình duyệt
-open coverage/html/index.html 
+if command -v genhtml >/dev/null 2>&1; then
+  genhtml coverage/lcov.info -o coverage/html
+  echo "Report: coverage/html/index.html"
+else
+  echo "Report: coverage/lcov.info (install lcov for an HTML report)"
+fi

@@ -42,7 +42,7 @@ ${FLUTTER_CMD} pub get
 case "${platform}" in
   apk)
     echo "Building APK for flavor '${flavor}' with target '${target}'..."
-    ${FLUTTER_CMD} build apk --release --target "${target}"
+    ${FLUTTER_CMD} build apk --release --flavor "${flavor}" --target "${target}"
     ;;
   ipa)
     if [[ "$(uname -s)" != "Darwin" ]]; then
@@ -50,7 +50,7 @@ case "${platform}" in
       exit 1
     fi
     echo "Building IPA for flavor '${flavor}' with target '${target}'..."
-    ${FLUTTER_CMD} build ipa --release --target "${target}"
+    ${FLUTTER_CMD} build ipa --release --flavor "${flavor}" --target "${target}"
     ;;
   *)
     echo "Invalid platform: ${platform}. Use apk or ipa."

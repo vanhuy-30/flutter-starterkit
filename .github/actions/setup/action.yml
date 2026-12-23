@@ -1,0 +1,24 @@
+name: Set up Flutter
+description: Installs the Flutter version from .fvmrc, env files and packages
+
+runs:
+  using: composite
+  steps:
+    - name: Read Flutter version
+      id: fvm
+      shell: bash
+      run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+    - uses: subosito/flutter-action@v2
+      with:
+        flutter-version: ${{ steps.fvm.outputs.version }}
+        channel: stable
+        cache: true
+
+    - name: Create placeholder env files
+      shell: bash
+      run: ./scripts/setup_env.sh
+
+    - name: Install dependencies
+      shell: bash
+      run: flutter pub get

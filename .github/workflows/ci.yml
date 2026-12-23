@@ -8,75 +8,72 @@ on:
     types: [opened, synchronize, reopened]
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Setup Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: '3.29.0'
-        channel: 'stable'
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
 
-    - name: Setup FVM
-      run: |
-        dart pub global activate fvm
-        echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
-        fvm --version
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
 
-    - name: Install Flutter SDK via FVM
-      run: fvm install
-    
-    - name: Verify SDK versions
-      run: |
-        fvm flutter --version
-        fvm dart --version
+      - name: Analyze project source
+        run: flutter analyze
 
-    - name: Install dependencies
-      run: fvm flutter pub get
+      - name: Run tests
+        run: flutter test --coverage
 
-    - name: Verify formatting
-      run: fvm dart format --output=none --set-exit-if-changed .
-
-    - name: Analyze project source
-      run: fvm flutter analyze
-
-    - name: Run tests
-      run: fvm flutter test --coverage
-
-  deploy:
-    needs: build
+  build-android:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build dev APK
+        run: flutter build apk --debug --flavor dev --target lib/main_dev.dart
+
+  release-android:
+    needs: [check, build-android]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Setup Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: '3.29.0'
-        channel: 'stable'
-    
-    - name: Install dependencies
-      run: flutter pub get
-    
-    - name: Build APK
-      run: flutter build apk --release
-    
-    - name: Build IPA
-      run: flutter build ios --release --no-codesign
-    
-    - name: Upload APK
-      uses: actions/upload-artifact@v3
-      with:
-        name: release-apk
-        path: build/app/outputs/flutter-apk/app-release.apk
-    
-    - name: Upload IPA
-      uses: actions/upload-artifact@v3
-      with:
-        name: release-ipa
-        path: build/ios/ipa/*.ipa 
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build APK
+        run: flutter build apk --release --flavor prod --target lib/main_prod.dart
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: build/app/outputs/flutter-apk/app-prod-release.apk
+
+  release-ios:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      # Unsigned: signing needs your own certificate and provisioning profile.
+      - name: Build iOS app
+        run: flutter build ios --release --no-codesign --flavor prod --target lib/main_prod.dart
+
+      - name: Zip app
+        run: ditto -c -k --keepParent build/ios/iphoneos/Runner.app Runner.app.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-ios-unsigned
+          path: Runner.app.zip

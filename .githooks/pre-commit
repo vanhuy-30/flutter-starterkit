@@ -1,0 +1,114 @@
+#!/bin/bash
+
+set -e
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+print_ok() { echo -e "${GREEN}✓${NC} $1"; }
+print_warn() { echo -e "${YELLOW}⚠${NC} $1"; }
+print_err() { echo -e "${RED}✗${NC} $1"; }
+
+# Detect Flutter command (FVM or not)
+if command -v fvm &>/dev/null && { [ -f ".fvmrc" ] || [ -f ".fvm/fvm_config.json" ]; }; then
+    FLUTTER="fvm flutter"
+    DART="fvm dart"
+else
+    FLUTTER="flutter"
+    DART="dart"
+fi
+
+echo "🔍 Running pre-commit checks..."
+
+# Validate Flutter project
+if [ ! -f "pubspec.yaml" ]; then
+    print_err "Not inside a Flutter project directory"
+    exit 1
+fi
+
+STAGED_DART_FILES=()
+while IFS= read -r file; do
+    [ -n "$file" ] && STAGED_DART_FILES+=("$file")
+done < <(git diff --cached --name-only --diff-filter=ACM | grep '\.dart$' || true)
+
+if [ ${#STAGED_DART_FILES[@]} -eq 0 ]; then
+    print_ok "No Dart files staged"
+    exit 0
+fi
+
+echo "📂 Staged Dart files:"
+printf '  - %s\n' "${STAGED_DART_FILES[@]}"
+
+###############################################
+# 1. CHECK MERGE CONFLICT MARKERS
+###############################################
+print_ok "Checking merge conflict markers..."
+
+if git diff --cached | grep -q '<<<<<<'; then
+    print_err "Merge conflict markers found. Resolve conflicts first."
+    exit 1
+fi
+
+###############################################
+# 2. AUTO FORMAT (Flutter Format)
+###############################################
+print_ok "Running formatter..."
+
+# Auto fix formatting for staged files
+$DART format "${STAGED_DART_FILES[@]}" >/dev/null
+
+# Re-stage formatted files
+git add "${STAGED_DART_FILES[@]}"
+
+print_ok "Formatting completed"
+
+###############################################
+# 3. FLUTTER ANALYZE ONLY FOLDERS RELATED
+###############################################
+print_ok "Running static analysis..."
+
+DIRS=()
+while IFS= read -r dir; do
+    [ -n "$dir" ] && DIRS+=("$dir")
+done < <(printf '%s\n' "${STAGED_DART_FILES[@]}" | xargs -n1 dirname | sort -u)
+
+if ! $FLUTTER analyze "${DIRS[@]}"; then
+    print_err "Static analysis failed. Please fix errors."
+    exit 1
+fi
+
+print_ok "Static analysis passed"
+
+###############################################
+# 4. TODO / FIXME CHECK
+###############################################
+print_ok "Checking TODO/FIXME..."
+
+TODO=$(grep -nE "TODO|FIXME" "${STAGED_DART_FILES[@]}" 2>/dev/null || true)
+
+if [ -n "$TODO" ]; then
+    print_warn "Found TODO/FIXME comments:"
+    echo "$TODO" | sed 's/^/  /'
+    print_warn "Proceeding anyway..."
+fi
+
+###############################################
+# 5. PRINT STATEMENT CHECK (STRONG REGEX)
+###############################################
+print_ok "Checking for debug print statements..."
+
+PRINT=$(grep -nE '\bprint\s*\(' "${STAGED_DART_FILES[@]}" 2>/dev/null || true)
+
+if [ -n "$PRINT" ]; then
+    print_warn "Found print statements:"
+    echo "$PRINT" | sed 's/^/  /'
+    print_warn "Remember to remove prints before merging."
+fi
+
+###############################################
+# DONE
+###############################################
+print_ok "All checks completed! 🎉"
+exit 0

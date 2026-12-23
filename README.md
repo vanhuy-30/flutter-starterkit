@@ -1,6 +1,6 @@
 # Flutter Starter Kit
 
-A production-ready Flutter starter project focused on Clean Architecture, Riverpod, Firebase, multi-environment flows, and a comprehensive atomic design system. This repository is designed to help teams bootstrap applications quickly, maintain high code quality, and scale with confidence.
+A Flutter starter project focused on Clean Architecture, Riverpod, Firebase, multi-environment flows, and a comprehensive atomic design system. This repository is designed to help teams bootstrap applications quickly, maintain high code quality, and scale with confidence.
 
 ---
 
@@ -10,9 +10,9 @@ A production-ready Flutter starter project focused on Clean Architecture, Riverp
 - GoRouter navigation integrated with custom route guards and deep link support.
 - Atomic design system (atoms to organisms) featuring theme switching and design tokens.
 - Built-in support for localization, onboarding flows, biometrics, and caching strategies (Hive, SharedPreferences, SecureStorage).
-- Core Firebase integration, including Cloud Messaging, Remote Config, Analytics, and Performance Monitoring.
+- Opt-in service wrappers for Firebase Cloud Messaging, Remote Config, Analytics, and Performance Monitoring.
 - Multi-environment configurations using `.env` files (`main_dev`, `main_stg`, `main_prod`).
-- Comprehensive tooling scripts and automated pre-commit hooks for consistent code quality.
+- Comprehensive tooling scripts and an optional pre-commit hook for consistent code quality.
 
 ---
 
@@ -44,13 +44,11 @@ assets/
 ├── icons/
 ├── images/
 ├── translations/
-└── env/                 # Example: .env.dev, .env.stg, .env.prod
+└── env/                 # .env.dev, .env.staging, .env.production (untracked)
 
 test/
-├── unit/
-├── widget/
-├── integration/
-└── golden/
+├── unit/                # Core, router and feature logic
+└── widget_test.dart
 ```
 
 ---
@@ -58,7 +56,7 @@ test/
 ## Core Capabilities
 
 - **State Management**: Clean Architecture principles paired with MVVM and Riverpod.
-- **Firebase Services**: Authentication, Remote Config, Cloud Messaging, Analytics, and Performance tracking.
+- **Firebase Services**: Remote Config, Cloud Messaging, Analytics, and Performance tracking. Not initialized until you add your own Firebase project.
 - **Security**: Biometric authentication, secure storage, JWT handling, API rate limiting, and request retry mechanisms.
 - **Data Persistence**: Integrated with Hive, SharedPreferences, and SecureStorage for robust cache management.
 - **File Handling**: Utilities for managing file permissions, path resolution, and generic file downloading/uploading.
@@ -69,64 +67,81 @@ test/
 
 ## Environments Configuration
 
-The application uses `AppBootstrap.run` to load environment-specific `.env` variables before initializing core services.
+`AppBootstrap.run` loads one `.env` file before anything else starts. The files are untracked, so create them once per clone:
 
-Example `.env` structure:
+```bash
+./scripts/setup_env.sh
+```
+
+It copies `assets/env/.env.example` to the files below and never overwrites one that exists. On Windows, run it from Git Bash or copy the files by hand.
+
+| Flavor | Entry point | Env file | `ENV` value |
+|--------|-------------|----------|-------------|
+| `dev` | `lib/main_dev.dart` | `assets/env/.env.dev` | `dev` |
+| `stg` | `lib/main_stg.dart` | `assets/env/.env.staging` | `staging` |
+| `prod` | `lib/main_prod.dart` | `assets/env/.env.production` | `production` |
 
 ```env
 API_URL=https://dev-api.example.com
 ENV=dev
 ```
 
-To set up your environments, create the following files:
-- `assets/env/.env.dev`
-- `assets/env/.env.stg`
-- `assets/env/.env.prod`
+These files are bundled into the app, so anyone can read them from a release build. Do not put secrets in them.
 
-Run the corresponding flavor:
+Always pass the flavor together with its entry point:
 
 ```bash
-flutter run -t lib/main_dev.dart
-flutter run -t lib/main_stg.dart
-flutter run -t lib/main_prod.dart
+flutter run --flavor dev -t lib/main_dev.dart
+flutter run --flavor stg -t lib/main_stg.dart
+flutter run --flavor prod -t lib/main_prod.dart
 ```
 
 ---
 
 ## Quick Start
 
-1. **Clone the repository and install dependencies**
+### Requirements
+
+- Flutter, at the version in `.fvmrc`. With [FVM](https://fvm.app) installed, `make setup` installs it; prefix the commands below with `fvm`.
+- **Android**: Android Studio or the Android SDK. Any recent JDK can start the build. Gradle then runs on JDK 17, and downloads it if you do not have it.
+- **iOS**: macOS with Xcode and CocoaPods. The minimum iOS version is 15.0.
+
+### Steps
+
+1. **Clone the repository and set it up**
    ```bash
    git clone https://github.com/vanhuy-30/flutter-starterkit.git
    cd flutter-starterkit
-   flutter pub get
+   make setup
    ```
+   Without `make`: run `./scripts/setup_env.sh`, then `flutter pub get`.
 
-2. **Configure environment files**
-   Create `.env` files under `assets/env/` as detailed in the Environments section.
-
-3. **Configure Firebase (Optional)**
+2. **Run the application**
    ```bash
-   flutterfire configure
+   flutter run --flavor dev -t lib/main_dev.dart
    ```
-   Ensure the generated `google-services.json` and `GoogleService-Info.plist` files are placed in their respective platform directories.
+   Sign-in uses mock data, so any email and valid password work.
 
-4. **Generate required code and assets**
+3. **After changing annotated models**, regenerate the code
    ```bash
-   dart run build_runner build --delete-conflicting-outputs
-   flutter pub run flutter_native_splash:create
+   make gen-code
    ```
 
-5. **Run the application**
-   ```bash
-   flutter run -t lib/main_dev.dart
-   ```
+### Make it yours
+
+- **App ID**: replace `com.example.flutter_starter_kit` in `android/app/build.gradle` (and the Kotlin package) and `com.example.flutterStarterKit` in the Xcode project.
+- **Splash screen**: replace `splash_logo.png` and `branding.png` in `assets/images`, then run `dart run flutter_native_splash:create`.
+- **iOS device builds**: create `ios/Flutter/Signing.local.xcconfig` (untracked) with `DEVELOPMENT_TEAM = YOUR_TEAM_ID`.
+- **Android release builds**: they are signed with the debug key. Add your own signing config before you publish.
+- **API**: replace the mock calls in `AuthRepositoryImpl`. `AuthInterceptor` refreshes tokens with `POST /refresh`; change `refreshPath` if your API differs.
+- **Firebase**: run `flutterfire configure`, then call `FirebaseService.initialize()` in `AppBootstrap`.
+- **Universal links on iOS**: change the domain in `DeepLinkConfig`, then add the Associated Domains capability in Xcode. It needs a paid Apple Developer account.
 
 ---
 
 ## State Management
 
-- Global providers are located in `lib/app/providers` and feature-specific providers in `features/**/presentation/providers`.
+- Global providers are located in `lib/app/providers` and feature-specific providers in `features/**/presentation/state`.
 - Use `StateNotifierProvider` or code-generated providers for business logic (MVVM).
 - Override dependencies when necessary using `ProviderScope`.
 - Designed to integrate seamlessly with the internal design system widgets and GoRouter navigation.
@@ -139,7 +154,14 @@ The architecture utilizes Riverpod providers for dependency injection. Core prov
 // Core service providers
 final dioClientProvider = Provider<Dio>((ref) {
   final dio = Dio(BaseOptions(baseUrl: appConfig.baseUrl));
-  dio.interceptors.addAll([AuthInterceptor(dio), LoggingInterceptor()]);
+  dio.interceptors.addAll([
+    AuthInterceptor(
+      dio: dio,
+      storage: ref.watch(secureStorageServiceProvider),
+      onSessionExpired: () => ref.read(sessionExpiredProvider.notifier).state++,
+    ),
+    if (appConfig.enableLogging) LoggingInterceptor(),
+  ]);
   return dio;
 });
 
@@ -153,7 +175,7 @@ final secureStorageServiceProvider = Provider<SecureStorageService>((ref) {
 });
 
 // Feature providers can use core providers via ref.watch()
-final authRepositoryProvider = Provider<AuthRepositoryImpl>((ref) {
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final apiService = ref.watch(apiServiceProvider);
   return AuthRepositoryImpl(apiService);
 });
@@ -172,23 +194,27 @@ final authRepositoryProvider = Provider<AuthRepositoryImpl>((ref) {
 | User Interface | `google_fonts`, `shimmer`, `cached_network_image`, `flutter_svg`, `auto_size_text`, `calendar_date_picker2`, `lottie` |
 | Firebase | `firebase_core`, `firebase_remote_config`, `firebase_messaging`, `firebase_analytics`, `firebase_performance` |
 | Infrastructure | `go_router`, `flutter_dotenv`, `app_links`, `workmanager`, `upgrader`, `flutter_local_notifications` |
-| Security & System | `local_auth`, `permission_handler`, `device_info_plus`, `package_info_plus`, `crypto`, `jwt_decoder` |
+| Security & System | `local_auth`, `permission_handler`, `device_info_plus`, `package_info_plus`, `jwt_decoder` |
 
 ---
 
 ## Feature Services Reference
+
+These services are opt-in: nothing starts them until you call them.
 
 ### App Update Service
 ```dart
 final updateService = AppUpdateService();
 await updateService.initialize();
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
+  const MyApp({super.key});
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return updateService.buildUpgradeWrapper(
       child: MaterialApp.router(
-        routerConfig: appRouter,
+        routerConfig: ref.watch(appRouterProvider),
       ),
     );
   }
@@ -198,11 +224,9 @@ class MyApp extends StatelessWidget {
 ### Security Service
 ```dart
 final securityService = SecurityService();
-await securityService.initialize();
-
 final authenticated = await securityService.authenticateWithBiometrics();
-await securityService.setSecureValue('key', 'value');
-final value = await securityService.getSecureValue('key');
+await securityService.saveSecureData('key', 'value');
+final value = await securityService.getSecureData('key');
 ```
 
 ### File Service
@@ -226,17 +250,21 @@ await fileService.uploadFile(
 final cacheService = CacheService();
 await cacheService.initialize();
 
-await cacheService.setData('key', data, duration: const Duration(hours: 1));
-final data = await cacheService.getData('key');
+await cacheService.setData<String>(
+  key: 'key',
+  value: 'value',
+  expiration: const Duration(hours: 1),
+);
+final data = await cacheService.getData<String>(key: 'key');
 await cacheService.clearCache();
 ```
 
 ### Performance Service
 ```dart
 final performanceService = PerformanceService();
-await performanceService.initialize();
-await performanceService.startMonitoring();
-await performanceService.trackMetric('screen_load_time', 150);
+final trace = await performanceService.startCustomTrace('screen_load');
+// Work to measure
+await trace.stop();
 ```
 
 ### Background Task Service
@@ -244,20 +272,17 @@ await performanceService.trackMetric('screen_load_time', 150);
 final backgroundService = BackgroundTaskService();
 await backgroundService.initialize();
 
-await backgroundService.scheduleTask(
-  taskName: 'sync_data',
+// The work itself goes in callbackDispatcher, which runs in its own isolate.
+await backgroundService.registerPeriodicTask(
+  taskName: BackgroundTaskService.syncDataTask,
   frequency: const Duration(hours: 1),
-  task: () async {
-    // Background execution logic
-  },
 );
 ```
 
 ### Analytics Service
 ```dart
 final analyticsService = AnalyticsService();
-await analyticsService.initialize();
-await analyticsService.logScreenView('HomeScreen');
+await analyticsService.logScreenView(screenName: 'HomeScreen');
 await analyticsService.logEvent(
   name: 'button_click',
   parameters: {'button_id': 'submit'},
@@ -267,15 +292,14 @@ await analyticsService.logEvent(
 ### Error Handling Service
 ```dart
 final errorHandler = ErrorHandlingService();
-errorHandler.initialize();
 
 try {
   // Executable code
 } catch (e, s) {
   await errorHandler.handleError(
-    error: e,
-    stackTrace: s,
-    context: 'API_CALL',
+    e,
+    s,
+    context: {'operation': 'API_CALL'},
   );
 }
 ```
@@ -287,8 +311,8 @@ Further helper classes for documentation generation, rate limiting, request retr
 
 ## Design System & Navigation
 
-- **Riverpod Global State**: Found in `lib/app/providers/app_providers.dart` and `features/**/presentation/providers`.
-- **Navigation & Guards**: Implemented using GoRouter under `lib/app/routes`. The `RouteGuard` orchestrates onboarding and authentication redirects, exposing methods like `navigateWithGuard` and `pushWithGuard`.
+- **Riverpod Global State**: Found in `lib/app/providers/app_providers.dart` and `features/**/presentation/state`.
+- **Navigation & Guards**: Implemented using GoRouter under `lib/app/routes`. The app stays on the splash page until the saved session is read. The `RouteGuard` orchestrates onboarding and authentication redirects, exposing methods like `navigateWithGuard` and `pushWithGuard`.
 - **Atomic Components**: Accessible internally at `lib/shared/design_system`. Includes `AppTheme`, standardized colors, typography, buttons (atoms), formatting blocks (molecules), and complex layouts (organisms).
 - **Localization**: Uses `EasyLocalization` layered within `AppBootstrap`. Define keys in `assets/translations` and implement `.tr()` in UI.
 - **Data Stores**: Use `SecureStorageService` for tokens, `HiveService` for standard caching, and `PreferencesService` for application settings such as theme and locale preferences.
@@ -299,9 +323,10 @@ Further helper classes for documentation generation, rate limiting, request retr
 
 | Operation | Command / Location | Description |
 |-----------|--------------------|-------------|
-| Pre-commit Hook | `.git/hooks/pre-commit` | Validates formats, checks `flutter analyze`, and flags prints/TODOs. |
+| Setup | `make setup` | Creates the env files and installs dependencies. |
+| Pre-commit Hook | `make hooks` | Optional. Formats staged files, runs `flutter analyze`, and flags prints/TODOs. |
 | Code Analysis | `flutter analyze` | Executes internal lint rules via `analysis_options.yaml`. |
-| Run Test Suites | `./test_coverage.sh` | Executes unit, widget, and integration tests, then generates coverage. |
+| Run Test Suites | `./test_coverage.sh` | Runs all tests and writes `coverage/lcov.info`, plus an HTML report if `lcov` is installed. |
 | Generate Assets | `make gen-code` | Runs build_runner to auto-generate providers and serializations. |
 | Watch Definitions | `make gen-code-watch` | Development watch mode for code generation. |
 | Android Build | `make build-apk FLAVOR=dev` | Compiles APK target (`dev`, `stg`, or `prod`). |
@@ -319,23 +344,19 @@ make build-ipa FLAVOR=prod
 
 ## Testing Implementation
 
-- `test/unit/`: Dedicated space for core domain logic tests, leveraging mock dependencies.
-- `test/widget/`: Validates UI components with Riverpod overrides to mock expected states.
-- `test/integration/`: Uses `integration_test` to orchestrate full user-journey simulations.
-- `golden/`: Location of snapshot-driven visual regressions.
+- `test/unit/`: Core, router and feature logic, with fakes for storage and the network.
+- `test/widget_test.dart`: Widget test example.
 
-**Execution Commands:**
 ```bash
 flutter test
-flutter test integration_test
 ```
 
 ---
 
 ## License
 
-This project is licensed under the **MIT License**.
-Contributions are welcome. Please ensure pre-commit hooks remain intact and documentation strings are maintained when issuing pull requests.
+This project is licensed under the [MIT License](LICENSE).
+Contributions are welcome. Please run `make hooks` once, and make sure documentation strings are maintained when issuing pull requests.
 
 ---
 vanhuy-30
