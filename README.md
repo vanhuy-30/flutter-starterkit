@@ -1,4 +1,4 @@
-![Flutter Starter Kit: the home screen in five brand colors](docs/images/cover.png)
+![Flutter Starter Kit for iOS and Android: ready-made screens, your color in one line, light and dark mode, English and Vietnamese, Clean Architecture, tests and CI](docs/images/cover.png)
 
 # Flutter Starter Kit
 
@@ -12,13 +12,9 @@ Start your next Flutter app with the screens, design system and project setup al
 
 ## Screens
 
-| Onboarding | Home | Edit a task | Dark mode |
-|:---:|:---:|:---:|:---:|
-| ![Onboarding page with an illustration](docs/images/onboarding.png) | ![Home page with the tasks of the day](docs/images/home.png) | ![Form to edit a task](docs/images/edit-task.png) | ![Profile page in dark mode](docs/images/profile-dark.png) |
-
-On a tablet, or a phone held sideways, the tabs move to the side:
-
-![Home page on a tablet](docs/images/tablet.png)
+| Onboarding | Home | Dark mode |
+|:---:|:---:|:---:|
+| ![Onboarding page with an illustration](docs/images/onboarding.png) | ![Home page with the tasks of the day](docs/images/home.png) | ![Profile page in dark mode](docs/images/profile-dark.png) |
 
 ## What you get
 
@@ -29,6 +25,7 @@ On a tablet, or a phone held sideways, the tabs move to the side:
   - About, terms, privacy and "page not found"
 - **One brand color**: buttons, icons, illustrations and dark mode follow it. Tests check that text stays readable.
 - **Light and dark mode, English and Vietnamese**, chosen by the user or taken from the device.
+- **Phones and tablets**: on a wide screen, the tabs move to the side.
 - **The unhappy paths**: loading, empty and error states, retry, and a message when the device is offline.
 - **Clean Architecture** with Riverpod, go_router with route guards and deep links, and Dio with token refresh.
 - **Three environments** (`dev`, `stg`, `prod`) that install side by side.
