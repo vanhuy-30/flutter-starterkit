@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_starter_kit/core/error/error_handler.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/login_request.dart';
+import 'package:flutter_starter_kit/features/auth/presentation/state/auth_notifier.dart';
 import 'package:flutter_starter_kit/features/auth/presentation/state/auth_providers.dart';
 
 class LoginState {
@@ -45,16 +45,6 @@ class LoginNotifier extends StateNotifier<LoginState> {
           passwordController: TextEditingController(),
         ));
 
-  String _mapErrorMessage(dynamic error) {
-    final rawMessage = ErrorHandler.getMessageFromError(error);
-    if (rawMessage.startsWith('Unknown error: AuthException:')) {
-      return rawMessage
-          .replaceFirst('Unknown error: AuthException:', '')
-          .trim();
-    }
-    return rawMessage;
-  }
-
   void togglePasswordVisibility() {
     state = state.copyWith(
       obscurePassword: !state.obscurePassword,
@@ -67,73 +57,34 @@ class LoginNotifier extends StateNotifier<LoginState> {
       return;
     }
 
-    state = state.copyWith(isLoading: true, error: null);
-
-    try {
-      final request = LoginRequest(
-        username: state.usernameController.text,
-        password: state.passwordController.text,
-      );
-      await _ref.read(authNotifierProvider.notifier).login(request);
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-      );
-    } finally {
-      state = state.copyWith(isLoading: false);
-    }
+    final request = LoginRequest(
+      username: state.usernameController.text,
+      password: state.passwordController.text,
+    );
+    await _run((auth) => auth.login(request));
   }
 
-  Future<void> loginWithGoogle() async {
-    state = state.copyWith(isLoading: true, error: null);
-    try {
-      await _ref.read(authNotifierProvider.notifier).loginWithGoogle();
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-      );
-    } finally {
-      state = state.copyWith(isLoading: false);
-    }
-  }
+  Future<void> loginWithGoogle() => _run((auth) => auth.loginWithGoogle());
 
-  Future<void> loginWithFacebook() async {
-    state = state.copyWith(isLoading: true, error: null);
-    try {
-      await _ref.read(authNotifierProvider.notifier).loginWithFacebook();
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-      );
-    } finally {
-      state = state.copyWith(isLoading: false);
-    }
-  }
+  Future<void> loginWithFacebook() => _run((auth) => auth.loginWithFacebook());
 
-  Future<void> loginWithApple() async {
-    state = state.copyWith(isLoading: true, error: null);
-    try {
-      await _ref.read(authNotifierProvider.notifier).loginWithApple();
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-      );
-    } finally {
-      state = state.copyWith(isLoading: false);
-    }
-  }
+  Future<void> loginWithApple() => _run((auth) => auth.loginWithApple());
 
-  Future<void> loginWithPhone() async {
-    state = state.copyWith(isLoading: true, error: null);
-    try {
-      await _ref.read(authNotifierProvider.notifier).loginWithPhone();
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-      );
-    } finally {
-      state = state.copyWith(isLoading: false);
-    }
+  Future<void> loginWithPhone() => _run((auth) => auth.loginWithPhone());
+
+  /// Runs a sign-in and mirrors its outcome into this page's state.
+  ///
+  /// [AuthNotifier] reports failures through its state instead of throwing.
+  Future<void> _run(Future<void> Function(AuthNotifier auth) signIn) async {
+    state = state.copyWith(isLoading: true);
+    await signIn(_ref.read(authNotifierProvider.notifier));
+
+    // A successful sign-in navigates away, which disposes this notifier.
+    if (!mounted) return;
+    state = state.copyWith(
+      isLoading: false,
+      error: _ref.read(authNotifierProvider).error,
+    );
   }
 
   @override
@@ -144,7 +95,8 @@ class LoginNotifier extends StateNotifier<LoginState> {
   }
 }
 
+// autoDispose so that the typed password does not outlive the login page.
 final loginNotifierProvider =
-    StateNotifierProvider<LoginNotifier, LoginState>((ref) {
+    StateNotifierProvider.autoDispose<LoginNotifier, LoginState>((ref) {
   return LoginNotifier(ref);
 });

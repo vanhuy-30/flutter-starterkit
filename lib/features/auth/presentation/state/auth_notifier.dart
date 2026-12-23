@@ -19,13 +19,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   String _mapErrorMessage(dynamic error) {
-    final rawMessage = ErrorHandler.getMessageFromError(error);
-    if (rawMessage.startsWith('Unknown error: AuthException:')) {
-      return rawMessage
-          .replaceFirst('Unknown error: AuthException:', '')
-          .trim();
-    }
-    return rawMessage;
+    return ErrorHandler.getMessageFromError(error);
   }
 
   /// Initialize authentication state on app start
@@ -37,6 +31,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       final accessToken = await _secureStorage.getAccessToken();
       final refreshToken = await _secureStorage.getRefreshToken();
       final userData = await _secureStorage.getUserData();
+      if (!mounted) return;
 
       if (accessToken != null && userData != null) {
         // User is already logged in, restore state
@@ -57,6 +52,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         );
       }
     } catch (e) {
+      if (!mounted) return;
       state = state.copyWith(
         error: _mapErrorMessage(e),
         isLoading: false,

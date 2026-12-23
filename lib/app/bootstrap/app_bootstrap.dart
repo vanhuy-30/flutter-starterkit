@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:ui';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -59,7 +60,13 @@ class AppBootstrap {
       } catch (e, stackTrace) {
         // Handle initialization errors
         logger.logError('App initialization failed', e, stackTrace);
-        runApp(_buildErrorApp('Application failed to start.'));
+        runApp(
+          _buildErrorApp(
+            kDebugMode
+                ? '$e\n\nIf $envFile is missing, run "make setup".'
+                : 'Application failed to start.',
+          ),
+        );
       }
     }, (Object error, StackTrace stackTrace) {
       logger.logError('Uncaught zone error', error, stackTrace);

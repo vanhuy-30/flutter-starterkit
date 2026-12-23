@@ -1,14 +1,14 @@
+import 'package:flutter_starter_kit/core/error/exceptions.dart';
+
 /// Custom exceptions for authentication operations
-class AuthException implements Exception {
-  final String message;
-  final String? code;
+class AuthException extends AppException {
   final dynamic originalError;
 
   const AuthException({
-    required this.message,
-    this.code,
+    required super.message,
+    super.code,
     this.originalError,
-  });
+  }) : super(data: originalError);
 
   @override
   String toString() => 'AuthException: $message';

@@ -68,6 +68,13 @@ class AuthGuard extends BaseGuard {
     }
   }
 
+  /// Whether the saved session has been read from secure storage
+  bool isSessionKnown(BuildContext context) {
+    return ProviderScope.containerOf(context)
+        .read(authNotifierProvider)
+        .isInitialized;
+  }
+
   /// Check if onboarding is completed
   bool get isOnboardingCompleted {
     return PreferencesService().getOnboardingCompleted();
@@ -110,6 +117,8 @@ class RouteGuard {
   static final RouteGuard _instance = RouteGuard._();
   static RouteGuard get instance => _instance;
 
+  static const _fromParam = 'from';
+
   // List of all guards
   final List<BaseGuard> _guards = [
     AuthGuard(),
@@ -117,43 +126,37 @@ class RouteGuard {
 
   /// Redirect function for GoRouter (handles sync guards only)
   String? redirect(BuildContext context, GoRouterState state) {
-    final currentLocation = state.uri.path;
-
-    // Handle splash route - redirect based on auth state
-    if (currentLocation == Routes.splash) {
-      final authGuard = AuthGuard();
-      if (!authGuard.isOnboardingCompleted) {
-        return Routes.onboarding;
-      } else if (!authGuard.isLoggedIn(context)) {
-        return Routes.login;
-      } else {
-        return Routes.home;
-      }
-    }
-
-    // Check onboarding completion first
+    final location = state.uri.path;
     final authGuard = AuthGuard();
-    if (!authGuard.isOnboardingCompleted &&
-        currentLocation != Routes.onboarding) {
-      return Routes.onboarding;
+
+    if (!authGuard.isOnboardingCompleted) {
+      return location == Routes.onboarding ? null : Routes.onboarding;
     }
 
-    // If onboarding completed but not logged in, redirect to login
-    if (authGuard.isOnboardingCompleted &&
-        !authGuard.isLoggedIn(context) &&
-        currentLocation == Routes.onboarding) {
-      return Routes.login;
+    // Wait on the splash page until the saved session has been read, and
+    // remember where the user was heading.
+    if (!authGuard.isSessionKnown(context)) {
+      if (location == Routes.splash) return null;
+      return Uri(
+        path: Routes.splash,
+        queryParameters: {_fromParam: state.uri.toString()},
+      ).toString();
     }
 
-    // Handle auth guard
-    if (authGuard.appliesTo(currentLocation)) {
-      if (!authGuard.isLoggedIn(context)) {
-        return Routes.login;
-      }
+    final isLoggedIn = authGuard.isLoggedIn(context);
+
+    if (location == Routes.splash) {
+      if (!isLoggedIn) return Routes.login;
+      return state.uri.queryParameters[_fromParam] ?? Routes.home;
     }
 
-    // If logged in and on login page, redirect to home
-    if (authGuard.isLoggedIn(context) && currentLocation == Routes.login) {
+    if (!isLoggedIn) {
+      final needsLogin =
+          location == Routes.onboarding || authGuard.appliesTo(location);
+      return needsLogin ? Routes.login : null;
+    }
+
+    if (location == Routes.login || location == Routes.register) {
       return Routes.home;
     }
 

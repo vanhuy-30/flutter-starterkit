@@ -10,6 +10,12 @@ import 'package:flutter_starter_kit/core/services/secure_storage_service.dart';
 /// Dependency Injection providers
 /// Core network and infrastructure providers
 
+/// Changes whenever the server rejects the refresh token.
+///
+/// Lets the network layer end the session without depending on the auth
+/// feature, which listens to this provider.
+final sessionExpiredProvider = StateProvider<int>((ref) => 0);
+
 // Network providers
 final dioClientProvider = Provider<Dio>((ref) {
   final dio = Dio(
@@ -24,8 +30,12 @@ final dioClientProvider = Provider<Dio>((ref) {
   );
 
   dio.interceptors.addAll([
-    AuthInterceptor(dio),
-    LoggingInterceptor(),
+    AuthInterceptor(
+      dio: dio,
+      storage: ref.watch(secureStorageServiceProvider),
+      onSessionExpired: () => ref.read(sessionExpiredProvider.notifier).state++,
+    ),
+    if (appConfig.enableLogging) LoggingInterceptor(),
   ]);
 
   return dio;
