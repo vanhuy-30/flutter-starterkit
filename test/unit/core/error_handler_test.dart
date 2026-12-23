@@ -31,7 +31,8 @@ void main() {
       ErrorHandler.getErrorMessage(
         const ServerFailure(message: 'NullPointerException at Foo.java:12'),
       ),
-      'A server error occurred. Please try again later',
+      // Without loaded translations, tr() returns the key.
+      'error_server',
     );
   });
 

@@ -34,19 +34,9 @@ class RetryService {
   RetryService._internal();
 
   final Map<String, RetryPolicy> _policies = {};
-  bool _isInitialized = false;
-
-  // Initialize service
-  Future<void> initialize() async {
-    if (_isInitialized) return;
-    _isInitialized = true;
-  }
 
   // Add retry policy for endpoint
-  void addPolicy({
-    required String endpoint,
-    required RetryPolicy policy,
-  }) {
+  void addPolicy({required String endpoint, required RetryPolicy policy}) {
     _policies[endpoint] = policy;
   }
 
@@ -79,26 +69,5 @@ class RetryService {
   // Check if endpoint has policy
   bool hasPolicy(String endpoint) {
     return getPolicy(endpoint) != null;
-  }
-
-  // Get default policy
-  RetryPolicy getDefaultPolicy() {
-    return const RetryPolicy();
-  }
-
-  // Create custom policy
-  RetryPolicy createPolicy({
-    int? maxRetries,
-    Duration? retryDelay,
-    List<int>? retryStatusCodes,
-    bool Function(DioException)? shouldRetry,
-  }) {
-    return RetryPolicy(
-      maxRetries: maxRetries ?? 3,
-      retryDelay: retryDelay ?? const Duration(seconds: 1),
-      retryStatusCodes:
-          retryStatusCodes ?? const [408, 429, 500, 502, 503, 504],
-      shouldRetry: shouldRetry,
-    );
   }
 }

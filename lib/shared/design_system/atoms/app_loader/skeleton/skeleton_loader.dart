@@ -1,37 +1,30 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 
+/// Shimmering placeholder for content that is still loading.
 class SkeletonLoader extends StatelessWidget {
   final double? width;
-  final double? height;
+  final double height;
   final BorderRadius? borderRadius;
-  final Color? color;
-  final Color? baseColor;
-  final Color? highlightColor;
-  final EdgeInsetsGeometry margin;
 
   const SkeletonLoader({
     super.key,
     this.width,
-    this.height,
+    this.height = 20,
     this.borderRadius,
-    this.color,
-    this.baseColor,
-    this.highlightColor,
-    this.margin = const EdgeInsets.all(8),
   });
 
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: baseColor ?? Colors.grey.shade300,
-      highlightColor: highlightColor ?? Colors.grey.shade100,
+      baseColor: context.colors.surfaceContainerHighest,
+      highlightColor: context.colors.surface,
       child: Container(
         width: width ?? double.infinity,
-        height: height ?? 20.0,
-        margin: margin,
+        height: height,
         decoration: BoxDecoration(
-          color: color ?? Colors.grey.shade300,
+          color: context.colors.surfaceContainerHighest,
           borderRadius: borderRadius ?? BorderRadius.circular(8),
         ),
       ),

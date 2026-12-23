@@ -1,24 +1,25 @@
 import 'dart:async';
 import 'dart:ui';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/app.dart';
 import 'package:flutter_starter_kit/app/providers/app_providers.dart';
 import 'package:flutter_starter_kit/core/configs/app_config.dart';
+import 'package:flutter_starter_kit/core/configs/app_languages.dart';
 import 'package:flutter_starter_kit/core/configs/constants.dart';
-import 'package:flutter_starter_kit/core/services/biometric_service.dart';
 import 'package:flutter_starter_kit/core/services/code_quality_service.dart';
 import 'package:flutter_starter_kit/core/services/hive_service.dart';
 import 'package:flutter_starter_kit/core/services/preferences_service.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 
 /// Bootstrap class to handle app initialization
 class AppBootstrap {
-  static Future<void> run({
-    required String envFile,
-  }) async {
+  static Future<void> run({required String envFile}) async {
     final logger = CodeQualityService();
 
     FlutterError.onError = (FlutterErrorDetails details) {
@@ -30,47 +31,54 @@ class AppBootstrap {
       FlutterError.presentError(details);
     };
 
-    PlatformDispatcher.instance.onError =
-        (Object error, StackTrace stackTrace) {
-      logger.logError(
-        'Unhandled platform dispatcher error',
-        error,
-        stackTrace,
-      );
+    PlatformDispatcher
+        .instance
+        .onError = (Object error, StackTrace stackTrace) {
+      logger.logError('Unhandled platform dispatcher error', error, stackTrace);
       return true;
     };
 
-    await runZonedGuarded(() async {
-      try {
-        // Load environment variables
-        await dotenv.load(fileName: envFile);
-        configureAppConfig();
+    await runZonedGuarded(
+      () async {
+        try {
+          // Load environment variables
+          await dotenv.load(fileName: envFile);
+          configureAppConfig();
 
-        // Initialize app
-        await AppInitializer.initialize();
+          // The font is listed with the licenses of the packages
+          LicenseRegistry.addLicense(() async* {
+            yield LicenseEntryWithLineBreaks(const [
+              AppTypography.fontFamily,
+            ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+          });
 
-        // Initialize localization
-        await EasyLocalization.ensureInitialized();
+          // Initialize app
+          await AppInitializer.initialize();
 
-        // Initialize services
-        await _initializeServices();
+          // Initialize localization
+          await EasyLocalization.ensureInitialized();
 
-        // Run the app
-        runApp(_buildApp());
-      } catch (e, stackTrace) {
-        // Handle initialization errors
-        logger.logError('App initialization failed', e, stackTrace);
-        runApp(
-          _buildErrorApp(
-            kDebugMode
-                ? '$e\n\nIf $envFile is missing, run "make setup".'
-                : 'Application failed to start.',
-          ),
-        );
-      }
-    }, (Object error, StackTrace stackTrace) {
-      logger.logError('Uncaught zone error', error, stackTrace);
-    });
+          // Initialize services
+          await _initializeServices();
+
+          // Run the app
+          runApp(_buildApp());
+        } catch (e, stackTrace) {
+          // Handle initialization errors
+          logger.logError('App initialization failed', e, stackTrace);
+          runApp(
+            _buildErrorApp(
+              kDebugMode
+                  ? '$e\n\nIf $envFile is missing, run "make setup".'
+                  : 'Application failed to start.',
+            ),
+          );
+        }
+      },
+      (Object error, StackTrace stackTrace) {
+        logger.logError('Uncaught zone error', error, stackTrace);
+      },
+    );
   }
 
   static Future<void> _initializeServices() async {
@@ -80,18 +88,14 @@ class AppBootstrap {
     final preferencesService = PreferencesService();
     await preferencesService.init();
 
-    final biometricService = BiometricService();
-    await biometricService.initialize();
-
     // Store services in providers for dependency injection
     _hiveService = hiveService;
     _preferencesService = preferencesService;
-    _biometricService = biometricService;
   }
 
   static Widget _buildApp() {
     return EasyLocalization(
-      supportedLocales: AppConstants.supportedLocales,
+      supportedLocales: [for (final language in appLanguages) language.locale],
       path: AppConstants.translationsPath,
       fallbackLocale: AppConstants.fallbackLocale,
       useOnlyLangCode: true,
@@ -100,7 +104,6 @@ class AppBootstrap {
         overrides: [
           hiveServiceProvider.overrideWithValue(_hiveService!),
           preferencesServiceProvider.overrideWithValue(_preferencesService!),
-          biometricServiceProvider.overrideWithValue(_biometricService!),
         ],
         child: const MyApp(),
       ),
@@ -136,5 +139,4 @@ class AppBootstrap {
   // Private static variables to store initialized services
   static HiveService? _hiveService;
   static PreferencesService? _preferencesService;
-  static BiometricService? _biometricService;
 }

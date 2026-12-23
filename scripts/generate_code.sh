@@ -17,8 +17,8 @@ ${FLUTTER_CMD} pub get
 
 if [[ "${mode}" == "watch" ]]; then
   echo "Watching code generation changes..."
-  ${DART_CMD} run build_runner watch --delete-conflicting-outputs
+  ${DART_CMD} run build_runner watch
 else
   echo "Generating code once..."
-  ${DART_CMD} run build_runner build --delete-conflicting-outputs
+  ${DART_CMD} run build_runner build
 fi

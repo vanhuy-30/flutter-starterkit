@@ -1,68 +1,61 @@
-import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/core/utils/extensions.dart';
 import 'package:flutter_starter_kit/shared/assets/icons.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Simple social login widget with Google, Apple, and Facebook buttons
+/// Google, Apple and Facebook buttons, in the colors of those brands.
 class SocialLoginWidget extends StatelessWidget {
-  final VoidCallback? onGoogleSignIn;
-  final VoidCallback? onAppleSignIn;
-  final VoidCallback? onFacebookSignIn;
+  final VoidCallback onGoogleSignIn;
+  final VoidCallback onAppleSignIn;
+  final VoidCallback onFacebookSignIn;
   final bool isLoading;
 
   const SocialLoginWidget({
     super.key,
-    this.onGoogleSignIn,
-    this.onAppleSignIn,
-    this.onFacebookSignIn,
+    required this.onGoogleSignIn,
+    required this.onAppleSignIn,
+    required this.onFacebookSignIn,
     this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Apple asks for a white button on dark backgrounds.
+    final isDark = context.isDarkMode;
+
     return Column(
       children: [
-        // Divider with text
-        Row(
-          children: [
-            const Expanded(child: Divider(color: AppColors.borderColor)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: AppAutoSizeText(
-                'or_continue_with'.tr(),
-                color: AppColors.textSecondaryColor,
-                maxFontSize: 14,
-              ),
-            ),
-            const Expanded(child: Divider(color: AppColors.borderColor)),
-          ],
+        Text(
+          context.tr('or_continue_with'),
+          textAlign: TextAlign.center,
+          style: context.text.bodySmall,
         ),
-        const SizedBox(height: 16),
-
-        // Social buttons
+        const SizedBox(height: 12),
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: 12,
           children: [
-            SocialButton(
+            _SocialButton(
+              label: 'Google',
               icon: googleIcon,
               backgroundColor: Colors.white,
-              onTap: onGoogleSignIn,
-              border: Border.all(color: AppColors.borderColor),
+              borderColor: context.colors.outline,
+              onTap: isLoading ? null : onGoogleSignIn,
             ),
-            const SizedBox(width: 10),
-            SocialButton(
+            _SocialButton(
+              label: 'Apple',
               icon: appleIcon,
-              iconColor: Colors.white,
-              backgroundColor: Colors.black,
-              onTap: onAppleSignIn,
+              iconColor: isDark ? Colors.black : Colors.white,
+              backgroundColor: isDark ? Colors.white : Colors.black,
+              onTap: isLoading ? null : onAppleSignIn,
             ),
-            const SizedBox(width: 10),
-            SocialButton(
+            _SocialButton(
+              label: 'Facebook',
               icon: facebookIcon,
               iconColor: Colors.white,
-              backgroundColor: Colors.blue,
-              onTap: onFacebookSignIn,
+              backgroundColor: const Color(0xFF1877F2),
+              onTap: isLoading ? null : onFacebookSignIn,
             ),
           ],
         ),
@@ -71,48 +64,42 @@ class SocialLoginWidget extends StatelessWidget {
   }
 }
 
-class SocialButton extends StatelessWidget {
+class _SocialButton extends StatelessWidget {
+  final String label;
   final String icon;
-  final Color backgroundColor;
   final Color? iconColor;
+  final Color backgroundColor;
+  final Color? borderColor;
   final VoidCallback? onTap;
-  final bool isLoading;
-  final double? width;
-  final double? height;
-  final double? iconSize;
-  final BoxBorder? border;
 
-  const SocialButton({
-    super.key,
+  const _SocialButton({
+    required this.label,
     required this.icon,
-    required this.backgroundColor,
     this.iconColor,
-    this.onTap,
-    this.isLoading = false,
-    this.width,
-    this.height,
-    this.iconSize,
-    this.border,
+    required this.backgroundColor,
+    this.borderColor,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: isLoading ? null : onTap,
-      child: Container(
-        width: width ?? 36,
-        height: height ?? 36,
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          shape: BoxShape.circle,
-          border: border,
-        ),
-        child: Center(
+    return Expanded(
+      child: Tooltip(
+        message: label,
+        child: FilledButton(
+          onPressed: onTap,
+          style: FilledButton.styleFrom(
+            padding: EdgeInsets.zero,
+            backgroundColor: backgroundColor,
+            disabledBackgroundColor: backgroundColor.withValues(alpha: 0.5),
+            side: borderColor == null ? null : BorderSide(color: borderColor!),
+          ),
           child: Image.asset(
             icon,
-            width: iconSize ?? 14,
-            height: iconSize ?? 14,
+            width: 20,
+            height: 20,
             color: iconColor,
+            semanticLabel: label,
           ),
         ),
       ),

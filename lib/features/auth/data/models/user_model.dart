@@ -1,5 +1,5 @@
 import 'package:flutter_starter_kit/features/auth/data/models/type_ids.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 
 part 'user_model.g.dart';
 
@@ -36,11 +36,6 @@ class UserModel extends HiveObject {
 
   // Convert to Map (used when saving data to Local)
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'email': email,
-      'avatar_url': avatarUrl,
-    };
+    return {'id': id, 'name': name, 'email': email, 'avatar_url': avatarUrl};
   }
 }

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+
 import '../../services/rate_limiter_service.dart';
 
 class RateLimitInterceptor extends Interceptor {
@@ -6,10 +7,9 @@ class RateLimitInterceptor extends Interceptor {
   final Map<String, String> _endpointKeys;
 
   RateLimitInterceptor({
-    required RateLimiterService rateLimiter,
+    required this._rateLimiter,
     Map<String, String>? endpointKeys,
-  })  : _rateLimiter = rateLimiter,
-        _endpointKeys = endpointKeys ?? {};
+  }) : _endpointKeys = endpointKeys ?? {};
 
   @override
   Future<void> onRequest(

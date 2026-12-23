@@ -20,13 +20,15 @@ class UserEntity {
     );
   }
 
+  UserEntity copyWith({String? name, String? email}) => UserEntity(
+    id: id,
+    name: name ?? this.name,
+    email: email ?? this.email,
+    avatarUrl: avatarUrl,
+  );
+
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'email': email,
-      'avatar_url': avatarUrl,
-    };
+    return {'id': id, 'name': name, 'email': email, 'avatar_url': avatarUrl};
   }
 
   @override

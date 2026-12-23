@@ -1,7 +1,8 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/core/error/error_handler.dart';
 import 'package:flutter_starter_kit/core/services/secure_storage_service.dart';
 import 'package:flutter_starter_kit/features/auth/domain/entities/user_entity.dart';
+import 'package:flutter_starter_kit/features/auth/domain/models/auth_response.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/auth_state.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/login_request.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/register_request.dart';
@@ -14,7 +15,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   final SecureStorageService _secureStorage;
 
   AuthNotifier(this._authRepository, this._secureStorage)
-      : super(const AuthState()) {
+    : super(const AuthState()) {
     _initializeAuth();
   }
 
@@ -61,66 +62,27 @@ class AuthNotifier extends StateNotifier<AuthState> {
     }
   }
 
-  /// Login with email and password
-  Future<void> login(LoginRequest request) async {
+  Future<void> login(LoginRequest request) =>
+      _signIn(() => _authRepository.login(request));
+
+  Future<void> register(RegisterRequest request) =>
+      _signIn(() => _authRepository.register(request));
+
+  Future<void> loginWithGoogle() => _signIn(_authRepository.loginWithGoogle);
+
+  Future<void> loginWithApple() => _signIn(_authRepository.loginWithApple);
+
+  Future<void> loginWithFacebook() =>
+      _signIn(_authRepository.loginWithFacebook);
+
+  Future<void> loginWithPhone() => _signIn(_authRepository.loginWithPhone);
+
+  /// Runs [request] and saves the session it returns.
+  Future<void> _signIn(Future<AuthResponse> Function() request) async {
     state = state.copyWith(isLoading: true, clearError: true);
 
     try {
-      final response = await _authRepository.login(request);
-
-      // Save tokens and user data securely
-      await _secureStorage.saveAccessToken(response.accessToken);
-      await _secureStorage.saveRefreshToken(response.refreshToken);
-      await _secureStorage.saveUserData(response.user);
-
-      state = state.copyWith(
-        isAuthenticated: true,
-        user: response.user,
-        accessToken: response.accessToken,
-        refreshToken: response.refreshToken,
-        isLoading: false,
-      );
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
-    }
-  }
-
-  /// Register new user
-  Future<void> register(RegisterRequest request) async {
-    state = state.copyWith(isLoading: true, clearError: true);
-
-    try {
-      final response = await _authRepository.register(request);
-
-      // Save tokens and user data securely
-      await _secureStorage.saveAccessToken(response.accessToken);
-      await _secureStorage.saveRefreshToken(response.refreshToken);
-      await _secureStorage.saveUserData(response.user);
-
-      state = state.copyWith(
-        isAuthenticated: true,
-        user: response.user,
-        accessToken: response.accessToken,
-        refreshToken: response.refreshToken,
-        isLoading: false,
-      );
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
-    }
-  }
-
-  /// Login with Google
-  Future<void> loginWithGoogle() async {
-    state = state.copyWith(isLoading: true, clearError: true);
-
-    try {
-      final response = await _authRepository.loginWithGoogle();
+      final response = await request();
 
       await _secureStorage.saveAccessToken(response.accessToken);
       await _secureStorage.saveRefreshToken(response.refreshToken);
@@ -134,141 +96,24 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isLoading: false,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
+      state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
   }
 
-  /// Login with Apple
-  Future<void> loginWithApple() async {
-    state = state.copyWith(isLoading: true, clearError: true);
-
-    try {
-      final response = await _authRepository.loginWithApple();
-
-      await _secureStorage.saveAccessToken(response.accessToken);
-      await _secureStorage.saveRefreshToken(response.refreshToken);
-      await _secureStorage.saveUserData(response.user);
-
-      state = state.copyWith(
-        isAuthenticated: true,
-        user: response.user,
-        accessToken: response.accessToken,
-        refreshToken: response.refreshToken,
-        isLoading: false,
-      );
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
-    }
+  /// Throws when the change could not be saved.
+  Future<void> updateProfile(UserEntity user) async {
+    final saved = await _authRepository.updateProfile(user);
+    await _secureStorage.saveUserData(saved);
+    state = state.copyWith(user: saved);
   }
 
-  /// Login with Facebook
-  Future<void> loginWithFacebook() async {
-    state = state.copyWith(isLoading: true, clearError: true);
-
-    try {
-      final response = await _authRepository.loginWithFacebook();
-
-      await _secureStorage.saveAccessToken(response.accessToken);
-      await _secureStorage.saveRefreshToken(response.refreshToken);
-      await _secureStorage.saveUserData(response.user);
-
-      state = state.copyWith(
-        isAuthenticated: true,
-        user: response.user,
-        accessToken: response.accessToken,
-        refreshToken: response.refreshToken,
-        isLoading: false,
-      );
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
-    }
+  /// Deletes the account and signs out. Throws when it could not be deleted.
+  Future<void> deleteAccount() async {
+    await _authRepository.deleteAccount();
+    await clearAuthenticationState();
   }
 
-  /// Login with phone number
-  Future<void> loginWithPhone() async {
-    state = state.copyWith(isLoading: true, clearError: true);
-
-    try {
-      final response = await _authRepository.loginWithPhone();
-
-      await _secureStorage.saveAccessToken(response.accessToken);
-      await _secureStorage.saveRefreshToken(response.refreshToken);
-      await _secureStorage.saveUserData(response.user);
-
-      state = state.copyWith(
-        isAuthenticated: true,
-        user: response.user,
-        accessToken: response.accessToken,
-        refreshToken: response.refreshToken,
-        isLoading: false,
-      );
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
-    }
-  }
-
-  /// Logout user
-  Future<void> logout() async {
-    state = state.copyWith(isLoading: true, clearError: true);
-
-    try {
-      // Clear secure storage
-      await _secureStorage.clearAll();
-
-      // Reset state
-      state = const AuthState(
-        isAuthenticated: false,
-        isLoading: false,
-        isInitialized: true,
-      );
-    } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-        isLoading: false,
-      );
-    }
-  }
-
-  /// Refresh access token
-  Future<void> refreshToken() async {
-    if (state.refreshToken == null) {
-      await logout();
-      return;
-    }
-
-    state = state.copyWith(isLoading: true, clearError: true);
-
-    try {
-      final response = await _authRepository.refreshToken(state.refreshToken!);
-
-      await _secureStorage.saveAccessToken(response.accessToken);
-      await _secureStorage.saveRefreshToken(response.refreshToken);
-
-      state = state.copyWith(
-        accessToken: response.accessToken,
-        refreshToken: response.refreshToken,
-        isLoading: false,
-      );
-    } catch (e) {
-      // If refresh fails, logout user
-      await logout();
-    }
-  }
-
-  /// Clear authentication state and secure storage
-  /// Useful for debugging or when user wants to start fresh
+  /// Ends the session on this device.
   Future<void> clearAuthenticationState() async {
     try {
       // Clear secure storage
@@ -281,9 +126,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isInitialized: true,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: _mapErrorMessage(e),
-      );
+      state = state.copyWith(error: _mapErrorMessage(e));
     }
   }
 
@@ -291,13 +134,4 @@ class AuthNotifier extends StateNotifier<AuthState> {
   void clearError() {
     state = state.copyWith(clearError: true);
   }
-
-  /// Check if user is authenticated
-  bool get isAuthenticated => state.isAuthenticated;
-
-  /// Get current user
-  UserEntity? get currentUser => state.user;
-
-  /// Get access token
-  String? get accessToken => state.accessToken;
 }

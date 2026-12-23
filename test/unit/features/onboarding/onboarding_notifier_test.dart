@@ -3,6 +3,7 @@ import 'package:flutter_starter_kit/features/onboarding/domain/models/onboarding
 import 'package:flutter_starter_kit/features/onboarding/domain/errors/onboarding_errors.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/usecases/complete_onboarding_usecase.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/usecases/get_onboarding_status_usecase.dart';
+import 'package:flutter_starter_kit/features/onboarding/domain/usecases/save_goals_usecase.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/usecases/save_interests_usecase.dart';
 import 'package:flutter_starter_kit/features/onboarding/presentation/state/onboarding_notifier.dart';
 
@@ -58,21 +59,31 @@ class MockSaveInterestsUseCase implements SaveInterestsUseCase {
   }
 }
 
+class MockSaveGoalsUseCase implements SaveGoalsUseCase {
+  Set<String>? savedGoals;
+
+  @override
+  Future<void> execute(Set<String> goals) async => savedGoals = goals;
+}
+
 void main() {
   group('OnboardingNotifier', () {
     late MockGetOnboardingStatusUseCase mockGetStatusUseCase;
     late MockCompleteOnboardingUseCase mockCompleteUseCase;
     late MockSaveInterestsUseCase mockSaveInterestsUseCase;
+    late MockSaveGoalsUseCase mockSaveGoalsUseCase;
     late OnboardingNotifier notifier;
 
     setUp(() {
       mockGetStatusUseCase = MockGetOnboardingStatusUseCase();
       mockCompleteUseCase = MockCompleteOnboardingUseCase();
       mockSaveInterestsUseCase = MockSaveInterestsUseCase();
+      mockSaveGoalsUseCase = MockSaveGoalsUseCase();
       notifier = OnboardingNotifier(
         mockGetStatusUseCase,
         mockCompleteUseCase,
         mockSaveInterestsUseCase,
+        mockSaveGoalsUseCase,
       );
     });
 
@@ -149,6 +160,14 @@ void main() {
         expect(notifier.state.isCompleting, false);
         expect(notifier.state.isCompleted, true);
         expect(notifier.state.error, null);
+      });
+
+      test('should save the selected goals', () async {
+        notifier.toggleGoal('goal_focus');
+
+        await notifier.completeOnboarding();
+
+        expect(mockSaveGoalsUseCase.savedGoals, {'goal_focus'});
       });
 
       test('should handle error during completion', () async {

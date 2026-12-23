@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 
 class AppSlider extends StatelessWidget {
@@ -31,9 +31,9 @@ class AppSlider extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliderTheme(
       data: SliderTheme.of(context).copyWith(
-        activeTrackColor: activeColor ?? AppColors.primaryColor,
+        activeTrackColor: activeColor ?? context.colors.primary,
         inactiveTrackColor:
-            inactiveColor ?? AppColors.primaryColor.withValues(alpha: 0.3),
+            inactiveColor ?? context.colors.primary.withValues(alpha: 0.3),
       ),
       child: Slider(
         value: value,
@@ -41,7 +41,7 @@ class AppSlider extends StatelessWidget {
         min: min,
         max: max,
         divisions: divisions,
-        label: label ?? (label != null ? value.toStringAsFixed(2) : null),
+        label: label,
         onChangeStart: onChangeStart,
         onChangeEnd: onChangeEnd,
       ),

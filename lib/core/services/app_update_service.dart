@@ -1,5 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,21 +9,9 @@ class AppUpdateService {
   AppUpdateService._internal();
 
   static const String _lastCheckKey = 'last_update_check';
-  static const String _skipVersionKey = 'skip_version';
 
   // Default configuration
   static const Duration _checkInterval = Duration(hours: 24);
-
-  /// Initialize the service and configure the upgrader
-  Future<void> initialize({
-    String? appStoreId, // iOS App Store ID
-    String? playStoreId, // Android Play Store ID
-    Duration? checkInterval,
-    int? minDaysBetweenPrompts,
-  }) async {
-    // Configure Upgrader
-    await Upgrader.clearSavedSettings();
-  }
 
   /// Check for updates manually
   Future<bool> checkForUpdates() async {
@@ -58,10 +45,7 @@ class AppUpdateService {
   }
 
   /// Widget wrapper with UpgradeAlert
-  Widget buildUpgradeWrapper({
-    required Widget child,
-    AppUpdateConfig? config,
-  }) {
+  Widget buildUpgradeWrapper({required Widget child, AppUpdateConfig? config}) {
     final upgradeConfig = config ?? AppUpdateConfig.defaultConfig();
 
     return UpgradeAlert(
@@ -75,10 +59,7 @@ class AppUpdateService {
   }
 
   /// Widget card to display update information
-  Widget buildUpgradeCard({
-    AppUpdateConfig? config,
-    EdgeInsets? margin,
-  }) {
+  Widget buildUpgradeCard({AppUpdateConfig? config, EdgeInsets? margin}) {
     final upgradeConfig = config ?? AppUpdateConfig.defaultConfig();
 
     return UpgradeCard(
@@ -87,79 +68,6 @@ class AppUpdateService {
       showIgnore: upgradeConfig.showIgnoreButton,
       showLater: upgradeConfig.showLaterButton,
       showReleaseNotes: upgradeConfig.showReleaseNotes,
-    );
-  }
-
-  /// Show custom update dialog
-  Future<void> showCustomUpdateDialog({
-    required BuildContext context,
-    required String title,
-    required String message,
-    String? newVersion,
-    String? releaseNotes,
-    VoidCallback? onUpdate,
-    VoidCallback? onSkip,
-    VoidCallback? onLater,
-    bool forceUpdate = false,
-  }) async {
-    return showDialog<void>(
-      context: context,
-      barrierDismissible: !forceUpdate,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(title),
-          content: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(message),
-                if (newVersion != null) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    'new_version'.tr(args: [newVersion]),
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ],
-                if (releaseNotes != null && releaseNotes.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    'whats_new'.tr(),
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(releaseNotes),
-                ],
-              ],
-            ),
-          ),
-          actions: [
-            if (!forceUpdate && onSkip != null)
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  onSkip();
-                },
-                child: Text('skip'.tr()),
-              ),
-            if (!forceUpdate && onLater != null)
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  onLater();
-                },
-                child: Text('later'.tr()),
-              ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                onUpdate?.call();
-              },
-              child: Text('update'.tr()),
-            ),
-          ],
-        );
-      },
     );
   }
 
@@ -175,7 +83,6 @@ class AppUpdateService {
     await Upgrader.clearSavedSettings();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_lastCheckKey);
-    await prefs.remove(_skipVersionKey);
   }
 
   /// Create Upgrader instance with configuration

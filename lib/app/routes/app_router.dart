@@ -1,19 +1,28 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_starter_kit/app/routes/route_paths.dart';
 import 'package:flutter_starter_kit/app/routes/route_guard.dart';
+import 'package:flutter_starter_kit/app/routes/route_paths.dart';
+import 'package:flutter_starter_kit/features/auth/presentation/pages/forgot_password_page.dart';
+import 'package:flutter_starter_kit/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter_starter_kit/features/auth/presentation/pages/register_page.dart';
 import 'package:flutter_starter_kit/features/auth/presentation/state/auth_providers.dart';
 import 'package:flutter_starter_kit/features/home/presentation/pages/home_page.dart';
-import 'package:flutter_starter_kit/features/auth/presentation/pages/login_page.dart';
-import 'package:flutter_starter_kit/features/settings/presentation/pages/settings_page.dart';
-import 'package:flutter_starter_kit/features/search/presentation/pages/search_page.dart';
 import 'package:flutter_starter_kit/features/main/presentation/pages/main_shell_page.dart';
+import 'package:flutter_starter_kit/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:flutter_starter_kit/features/onboarding/presentation/pages/onboarding_page.dart';
+import 'package:flutter_starter_kit/features/search/presentation/pages/search_page.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/pages/about_page.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/pages/change_password_page.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/pages/delete_account_page.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/pages/edit_profile_page.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/pages/legal_page.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/pages/settings_page.dart';
+import 'package:flutter_starter_kit/features/tasks/presentation/pages/task_page.dart';
+import 'package:flutter_starter_kit/shared/pages/components_page.dart';
 import 'package:flutter_starter_kit/shared/pages/not_found_page.dart';
 import 'package:flutter_starter_kit/shared/pages/splash_page.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
@@ -21,16 +30,17 @@ final navigatorKey = GlobalKey<NavigatorState>();
 final appRouterProvider = Provider<GoRouter>((ref) {
   final sessionChanges = ValueNotifier<int>(0);
   ref.listen(
-    authNotifierProvider
-        .select((auth) => (auth.isInitialized, auth.isAuthenticated)),
-    (_, __) => sessionChanges.value++,
+    authNotifierProvider.select(
+      (auth) => (auth.isInitialized, auth.isAuthenticated),
+    ),
+    (_, _) => sessionChanges.value++,
   );
 
   final router = GoRouter(
     navigatorKey: navigatorKey,
     initialLocation: Routes.splash,
     refreshListenable: sessionChanges,
-    redirect: RouteGuard.instance.redirect,
+    redirect: (_, state) => RouteGuard(ref).redirect(state),
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -56,6 +66,37 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'register',
         builder: (context, state) => const RegisterPage(),
       ),
+      GoRoute(
+        path: Routes.forgotPassword,
+        name: 'forgotPassword',
+        builder: (context, state) => const ForgotPasswordPage(),
+      ),
+      GoRoute(
+        path: Routes.terms,
+        name: 'terms',
+        builder: (context, state) => const LegalPage.terms(),
+      ),
+      GoRoute(
+        path: Routes.privacy,
+        name: 'privacy',
+        builder: (context, state) => const LegalPage.privacy(),
+      ),
+      GoRoute(
+        path: Routes.about,
+        name: 'about',
+        builder: (context, state) => const AboutPage(),
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        name: 'notifications',
+        builder: (context, state) => const NotificationsPage(),
+      ),
+      if (kDebugMode)
+        GoRoute(
+          path: Routes.components,
+          name: 'components',
+          builder: (context, state) => const ComponentsPage(),
+        ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             MainShellPage(navigationShell: navigationShell),
@@ -66,7 +107,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.home,
                 name: 'home',
-                builder: (context, state) => HomePage(title: 'app_name'.tr()),
+                builder: (context, state) => const HomePage(),
+                routes: [
+                  GoRoute(
+                    path: 'task/:id',
+                    name: 'task',
+                    // Covers the navigation bar.
+                    parentNavigatorKey: navigatorKey,
+                    builder: (context, state) =>
+                        TaskPage(taskId: state.pathParameters['id']!),
+                  ),
+                ],
               ),
             ],
           ),
@@ -87,6 +138,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: Routes.settings,
                 name: 'settings',
                 builder: (context, state) => const SettingsPage(),
+                routes: [
+                  GoRoute(
+                    path: 'profile',
+                    name: 'editProfile',
+                    parentNavigatorKey: navigatorKey,
+                    builder: (context, state) => const EditProfilePage(),
+                  ),
+                  GoRoute(
+                    path: 'password',
+                    name: 'changePassword',
+                    parentNavigatorKey: navigatorKey,
+                    builder: (context, state) => const ChangePasswordPage(),
+                  ),
+                  GoRoute(
+                    path: 'delete-account',
+                    name: 'deleteAccount',
+                    parentNavigatorKey: navigatorKey,
+                    builder: (context, state) => const DeleteAccountPage(),
+                  ),
+                ],
               ),
             ],
           ),

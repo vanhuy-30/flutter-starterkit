@@ -1,13 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../core/services/app_lifecycle_service.dart';
 
 class AppLifecycleManager extends StatefulWidget {
   final Widget child;
 
-  const AppLifecycleManager({
-    super.key,
-    required this.child,
-  });
+  const AppLifecycleManager({super.key, required this.child});
 
   @override
   State<AppLifecycleManager> createState() => _AppLifecycleManagerState();

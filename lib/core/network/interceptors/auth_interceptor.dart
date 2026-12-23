@@ -6,15 +6,13 @@ import 'package:flutter_starter_kit/core/services/secure_storage_service.dart';
 class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required Dio dio,
-    required SecureStorageService storage,
-    required VoidCallback onSessionExpired,
+    required this._storage,
+    required this._onSessionExpired,
     Dio? refreshDio,
     this.refreshPath = '/refresh',
-  })  : _dio = dio,
-        _storage = storage,
-        _onSessionExpired = onSessionExpired,
-        // A separate client, so that a refresh never triggers another refresh.
-        _refreshDio = refreshDio ?? Dio(dio.options.copyWith());
+  }) : _dio = dio,
+       // A separate client, so that a refresh never triggers another refresh.
+       _refreshDio = refreshDio ?? Dio(dio.options.copyWith());
 
   static const _authorization = 'Authorization';
   static const _retried = 'auth_retried';
@@ -56,7 +54,8 @@ class AuthInterceptor extends Interceptor {
   ) async {
     final request = err.requestOptions;
     final sentToken = request.headers[_authorization];
-    final canRecover = err.response?.statusCode == 401 &&
+    final canRecover =
+        err.response?.statusCode == 401 &&
         sentToken != null &&
         request.extra[_retried] != true;
 
@@ -82,8 +81,9 @@ class AuthInterceptor extends Interceptor {
     final current = await _storage.getAccessToken();
     if (current != null && 'Bearer $current' != rejectedToken) return true;
 
-    return _ongoingRefresh ??=
-        _refresh().whenComplete(() => _ongoingRefresh = null);
+    return _ongoingRefresh ??= _refresh().whenComplete(
+      () => _ongoingRefresh = null,
+    );
   }
 
   Future<bool> _refresh() async {

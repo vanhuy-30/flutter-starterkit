@@ -3,22 +3,12 @@ import 'package:flutter_starter_kit/features/auth/domain/entities/user_entity.da
 
 extension UserModelMapper on UserModel {
   UserEntity toEntity() {
-    return UserEntity(
-      id: id,
-      name: name,
-      email: email,
-      avatarUrl: avatarUrl,
-    );
+    return UserEntity(id: id, name: name, email: email, avatarUrl: avatarUrl);
   }
 }
 
 extension UserEntityMapper on UserEntity {
   UserModel toModel() {
-    return UserModel(
-      id: id,
-      name: name,
-      email: email,
-      avatarUrl: avatarUrl,
-    );
+    return UserModel(id: id, name: name, email: email, avatarUrl: avatarUrl);
   }
 }

@@ -1,19 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/login_request.dart';
 import 'package:flutter_starter_kit/features/auth/presentation/state/auth_notifier.dart';
 import 'package:flutter_starter_kit/features/auth/presentation/state/auth_providers.dart';
 
 class LoginState {
   final bool isLoading;
-  final bool obscurePassword;
   final String? error;
   final TextEditingController usernameController;
   final TextEditingController passwordController;
 
   const LoginState({
     this.isLoading = false,
-    this.obscurePassword = true,
     this.error,
     required this.usernameController,
     required this.passwordController,
@@ -21,14 +20,12 @@ class LoginState {
 
   LoginState copyWith({
     bool? isLoading,
-    bool? obscurePassword,
     String? error,
     TextEditingController? usernameController,
     TextEditingController? passwordController,
   }) {
     return LoginState(
       isLoading: isLoading ?? this.isLoading,
-      obscurePassword: obscurePassword ?? this.obscurePassword,
       error: error,
       usernameController: usernameController ?? this.usernameController,
       passwordController: passwordController ?? this.passwordController,
@@ -40,16 +37,12 @@ class LoginNotifier extends StateNotifier<LoginState> {
   final Ref _ref;
 
   LoginNotifier(this._ref)
-      : super(LoginState(
+    : super(
+        LoginState(
           usernameController: TextEditingController(),
           passwordController: TextEditingController(),
-        ));
-
-  void togglePasswordVisibility() {
-    state = state.copyWith(
-      obscurePassword: !state.obscurePassword,
-    );
-  }
+        ),
+      );
 
   Future<void> login() async {
     if (state.usernameController.text.isEmpty ||
@@ -98,5 +91,5 @@ class LoginNotifier extends StateNotifier<LoginState> {
 // autoDispose so that the typed password does not outlive the login page.
 final loginNotifierProvider =
     StateNotifierProvider.autoDispose<LoginNotifier, LoginState>((ref) {
-  return LoginNotifier(ref);
-});
+      return LoginNotifier(ref);
+    });

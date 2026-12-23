@@ -1,34 +1,21 @@
-import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
+/// Whether the device is connected to a network.
+///
+/// A network without internet access, such as a hotel Wi-Fi before the login,
+/// counts as connected.
 class NetworkInfo {
-  static final NetworkInfo _instance = NetworkInfo._internal();
-  factory NetworkInfo() => _instance;
-  NetworkInfo._internal();
+  final _connectivity = Connectivity();
 
-  final Connectivity _connectivity = Connectivity();
-  final StreamController<bool> _networkStatusController =
-      StreamController<bool>.broadcast();
+  Future<bool> isConnected() async =>
+      _hasNetwork(await _connectivity.checkConnectivity());
 
-  Stream<bool> get onNetworkStatusChange => _networkStatusController.stream;
-
-  Future<bool> isConnected() async {
-    final connectivityResults = await _connectivity.checkConnectivity();
-    return connectivityResults.isNotEmpty &&
-        !connectivityResults.contains(ConnectivityResult.none);
+  /// Starts with the current state.
+  Stream<bool> watchConnected() async* {
+    yield await isConnected();
+    yield* _connectivity.onConnectivityChanged.map(_hasNetwork);
   }
 
-  void _updateNetworkStatus(List<ConnectivityResult> results) {
-    final hasConnection =
-        results.isNotEmpty && !results.contains(ConnectivityResult.none);
-    _networkStatusController.add(hasConnection);
-  }
-
-  void initialize() {
-    _connectivity.onConnectivityChanged.listen(_updateNetworkStatus);
-  }
-
-  void dispose() {
-    _networkStatusController.close();
-  }
+  static bool _hasNetwork(List<ConnectivityResult> results) =>
+      results.any((result) => result != ConnectivityResult.none);
 }

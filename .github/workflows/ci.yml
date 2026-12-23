@@ -15,7 +15,7 @@ jobs:
       - uses: ./.github/actions/setup
 
       - name: Verify formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Analyze project source
         run: flutter analyze
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Build dev APK
         run: flutter build apk --debug --flavor dev --target lib/main_dev.dart
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Build APK
         run: flutter build apk --release --flavor prod --target lib/main_prod.dart

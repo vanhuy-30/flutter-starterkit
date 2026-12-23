@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_starter_kit/core/network/api_service.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/auth_exception.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/auth_response.dart';
@@ -20,7 +21,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: UserEntity(
           id: '1',
-          name: 'John Doe',
+          name: 'Alex Nguyen',
           email: request.username,
           avatarUrl: '',
         ),
@@ -32,7 +33,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     } catch (e) {
       throw AuthServerException(
-        message: 'Login failed. Please check your credentials and try again.',
+        message: 'login_failed'.tr(),
         code: 'LOGIN_FAILED',
         originalError: e,
       );
@@ -59,7 +60,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     } catch (e) {
       throw AuthServerException(
-        message: 'Registration failed. Please try again.',
+        message: 'register_failed'.tr(),
         code: 'REGISTER_FAILED',
         originalError: e,
       );
@@ -73,8 +74,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: 'google_1',
-          name: 'Google User',
-          email: 'user@gmail.com',
+          name: 'Alex Nguyen',
+          email: 'alex@example.com',
           avatarUrl: '',
         ),
         accessToken:
@@ -85,7 +86,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     } catch (e) {
       throw AuthSocialException(
-        message: 'Google login failed. Please try again.',
+        message: 'social_login_failed'.tr(args: ['Google']),
         code: 'GOOGLE_LOGIN_FAILED',
         originalError: e,
       );
@@ -99,8 +100,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: 'facebook_1',
-          name: 'Facebook User',
-          email: 'user@facebook.com',
+          name: 'Alex Nguyen',
+          email: 'alex@example.com',
           avatarUrl: '',
         ),
         accessToken:
@@ -111,7 +112,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     } catch (e) {
       throw AuthSocialException(
-        message: 'Facebook login failed. Please try again.',
+        message: 'social_login_failed'.tr(args: ['Facebook']),
         code: 'FACEBOOK_LOGIN_FAILED',
         originalError: e,
       );
@@ -125,8 +126,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: 'apple_1',
-          name: 'Apple User',
-          email: 'user@icloud.com',
+          name: 'Alex Nguyen',
+          email: 'alex@example.com',
           avatarUrl: '',
         ),
         accessToken:
@@ -137,7 +138,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     } catch (e) {
       throw AuthSocialException(
-        message: 'Apple login failed. Please try again.',
+        message: 'social_login_failed'.tr(args: ['Apple']),
         code: 'APPLE_LOGIN_FAILED',
         originalError: e,
       );
@@ -151,8 +152,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: 'phone_1',
-          name: 'Phone User',
-          email: 'user@phone.com',
+          name: 'Alex Nguyen',
+          email: 'alex@example.com',
           avatarUrl: '',
         ),
         accessToken:
@@ -163,7 +164,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     } catch (e) {
       throw AuthServerException(
-        message: 'Phone login failed. Please try again.',
+        message: 'login_failed'.tr(),
         code: 'PHONE_LOGIN_FAILED',
         originalError: e,
       );
@@ -177,7 +178,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: '1',
-          name: 'Refreshed User',
+          name: 'Alex Nguyen',
           email: 'user@example.com',
           avatarUrl: '',
         ),
@@ -189,7 +190,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     } catch (e) {
       throw AuthTokenException(
-        message: 'Token refresh failed. Please login again.',
+        message: 'error_session_expired'.tr(),
         code: 'TOKEN_REFRESH_FAILED',
         originalError: e,
       );
@@ -202,10 +203,34 @@ class AuthRepositoryImpl implements AuthRepository {
       await Future.delayed(const Duration(seconds: 1));
     } catch (e) {
       throw AuthServerException(
-        message: 'Logout failed. Please try again.',
+        message: 'logout_failed'.tr(),
         code: 'LOGOUT_FAILED',
         originalError: e,
       );
     }
   }
+
+  @override
+  Future<void> requestPasswordReset(String email) =>
+      Future.delayed(const Duration(seconds: 1));
+
+  @override
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) => Future.delayed(const Duration(seconds: 1));
+
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) => Future.delayed(const Duration(seconds: 1));
+
+  @override
+  Future<void> deleteAccount() => Future.delayed(const Duration(seconds: 1));
+
+  @override
+  Future<UserEntity> updateProfile(UserEntity user) =>
+      Future.delayed(const Duration(seconds: 1), () => user);
 }

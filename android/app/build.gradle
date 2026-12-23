@@ -1,13 +1,13 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
 }
 
 android {
     namespace = "com.example.flutter_starter_kit"
-    compileSdk = flutter.compileSdkVersion
+    // Required by flutter_local_notifications.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -17,8 +17,9 @@ android {
         coreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17
+    buildFeatures {
+        // The flavors set app_name.
+        resValues = true
     }
 
     defaultConfig {
@@ -32,23 +33,23 @@ android {
         versionName = flutter.versionName
     }
 
-    flavorDimensions "env"
+    flavorDimensions = ["env"]
 
     productFlavors {
         dev {
-            dimension "env"
-            applicationIdSuffix ".dev"
-            versionNameSuffix "-dev"
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
             resValue "string", "app_name", "MyApp (Dev)"
         }
         stg {
-            dimension "env"
-            applicationIdSuffix ".stg"
-            versionNameSuffix "-stg"
+            dimension = "env"
+            applicationIdSuffix = ".stg"
+            versionNameSuffix = "-stg"
             resValue "string", "app_name", "MyApp (Staging)"
         }
         prod {
-            dimension "env"
+            dimension = "env"
             resValue "string", "app_name", "MyApp"
         }
     }
@@ -59,6 +60,12 @@ android {
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.debug
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

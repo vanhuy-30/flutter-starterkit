@@ -46,12 +46,12 @@ class _FakeServer implements HttpClientAdapter {
 }
 
 ResponseBody _json(int status, Object body) => ResponseBody.fromString(
-      jsonEncode(body),
-      status,
-      headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      },
-    );
+  jsonEncode(body),
+  status,
+  headers: {
+    Headers.contentTypeHeader: [Headers.jsonContentType],
+  },
+);
 
 void main() {
   const baseUrl = 'https://api.test';
@@ -75,10 +75,10 @@ void main() {
   }
 
   _FakeServer apiAccepting(String token) => _FakeServer(
-        (o) => o.headers['Authorization'] == 'Bearer $token'
-            ? _json(200, {'ok': true})
-            : _json(401, {'message': 'expired'}),
-      );
+    (o) => o.headers['Authorization'] == 'Bearer $token'
+        ? _json(200, {'ok': true})
+        : _json(401, {'message': 'expired'}),
+  );
 
   test('sends the stored access token', () async {
     final api = apiAccepting('stored');
@@ -134,36 +134,34 @@ void main() {
     expect(refresh.requests, hasLength(1));
   });
 
-  test('gives up after one retry when the server keeps answering 401',
-      () async {
-    final api = _FakeServer((_) => _json(401, {}));
-    final dio = build(
-      _FakeStorage(access: 'old', refresh: 'r1'),
-      api,
-      _FakeServer((_) => _json(200, {'access_token': 'new'})),
-    );
+  test(
+    'gives up after one retry when the server keeps answering 401',
+    () async {
+      final api = _FakeServer((_) => _json(401, {}));
+      final dio = build(
+        _FakeStorage(access: 'old', refresh: 'r1'),
+        api,
+        _FakeServer((_) => _json(200, {'access_token': 'new'})),
+      );
 
-    await expectLater(
-      dio.get<dynamic>('/me'),
-      throwsA(isA<DioException>()),
-    );
-    expect(api.requests, hasLength(2));
-  });
+      await expectLater(dio.get<dynamic>('/me'), throwsA(isA<DioException>()));
+      expect(api.requests, hasLength(2));
+    },
+  );
 
-  test('reports an expired session when the refresh token is rejected',
-      () async {
-    final dio = build(
-      _FakeStorage(access: 'old', refresh: 'r1'),
-      apiAccepting('new'),
-      _FakeServer((_) => _json(401, {})),
-    );
+  test(
+    'reports an expired session when the refresh token is rejected',
+    () async {
+      final dio = build(
+        _FakeStorage(access: 'old', refresh: 'r1'),
+        apiAccepting('new'),
+        _FakeServer((_) => _json(401, {})),
+      );
 
-    await expectLater(
-      dio.get<dynamic>('/me'),
-      throwsA(isA<DioException>()),
-    );
-    expect(expiredCount, 1);
-  });
+      await expectLater(dio.get<dynamic>('/me'), throwsA(isA<DioException>()));
+      expect(expiredCount, 1);
+    },
+  );
 
   test('keeps the session when refresh fails for a temporary reason', () async {
     final dio = build(
@@ -172,10 +170,7 @@ void main() {
       _FakeServer((_) => _json(503, {})),
     );
 
-    await expectLater(
-      dio.get<dynamic>('/me'),
-      throwsA(isA<DioException>()),
-    );
+    await expectLater(dio.get<dynamic>('/me'), throwsA(isA<DioException>()));
     expect(expiredCount, 0);
   });
 }

@@ -1,136 +1,160 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_starter_kit/core/utils/extensions.dart';
-import 'package:flutter_starter_kit/shared/assets/images.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_starter_kit/shared/design_system/art/block_art.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
+import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_text_button.dart';
+import 'package:flutter_starter_kit/shared/design_system/organisms/app_page_body.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_motion.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/sizes.dart';
+import 'package:flutter_starter_kit/shared/design_system/widgets/common_widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
+/// Introduces the app in a few slides.
 class WelcomePage extends StatefulWidget {
   final VoidCallback onNext;
 
-  const WelcomePage({
-    super.key,
-    required this.onNext,
-  });
+  const WelcomePage({super.key, required this.onNext});
 
   @override
   State<WelcomePage> createState() => _WelcomePageState();
 }
 
 class _WelcomePageState extends State<WelcomePage> {
-  int _currentPage = 0;
+  static const _slides = [
+    (BlockArts.plan, 'welcome_plan_title', 'welcome_plan_description'),
+    (BlockArts.focus, 'welcome_focus_title', 'welcome_focus_description'),
+    (
+      BlockArts.progress,
+      'welcome_progress_title',
+      'welcome_progress_description',
+    ),
+  ];
+
+  final _controller = PageController();
+  int _current = 0;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _next() {
+    if (_current == _slides.length - 1) return widget.onNext();
+
+    final duration = AppMotion.of(context, AppMotion.medium);
+    if (duration == Duration.zero) {
+      _controller.jumpToPage(_current + 1);
+    } else {
+      _controller.nextPage(duration: duration, curve: AppMotion.curve);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.edgeToEdge,
-    );
-
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          Container(
-            height: context.screenHeight * 0.65,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.blue.withValues(alpha: 0.1),
-            ),
-            child: PageView.builder(
-              itemCount: 3,
-              onPageChanged: (index) {
-                setState(() {
-                  _currentPage = index;
-                });
-              },
-              itemBuilder: (context, index) {
-                return Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 8,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 12, 0),
+              child: Row(
+                children: [
+                  const AppLogo(size: 32),
+                  const Spacer(),
+                  AppTextButton(
+                    label: context.tr('skip'),
+                    onPressed: widget.onNext,
                   ),
-                  child: ClipRRect(
-                    child: Image.asset(
-                      placeholderImg,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-          Expanded(
-            child: Container(
-              decoration: const BoxDecoration(
-                color: Colors.white,
+                ],
               ),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-                child: Column(
+            ),
+            Expanded(
+              child: PageView(
+                controller: _controller,
+                onPageChanged: (page) => setState(() => _current = page),
+                children: [
+                  for (final (art, title, description) in _slides)
+                    _Slide(
+                      art: art,
+                      title: context.tr(title),
+                      description: context.tr(description),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(AppSizes.page),
+              child: AppContentWidth(
+                child: Row(
                   children: [
-                    const SizedBox(height: 10),
-                    // Page indicators
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(3, (index) {
-                        return Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: index == _currentPage
-                                ? Colors.blue
-                                : Colors.grey,
-                            shape: BoxShape.circle,
-                          ),
-                        );
-                      }),
+                    AppPageIndicator(
+                      currentPage: _current,
+                      totalPages: _slides.length,
                     ),
-                    const SizedBox(height: 16),
-                    // Title
-                    AppText(
-                      'Create a prototype in just a few minutes',
-                      style: AppTextStyles.bold(
-                        color: AppColors.textPrimaryColor,
-                        fontSize: context.responsiveFontSize(20),
-                      ),
-                      textAlign: TextAlign.left,
-                    ),
-                    const SizedBox(height: 16),
-                    // Description
-                    AppText(
-                      'Enjoy these pre-made components and worry only about creating the best product ever.',
-                      style: AppTextStyles.normal(
-                        color: AppColors.textSecondaryColor,
-                      ),
-                      textAlign: TextAlign.left,
-                    ),
-                    const SizedBox(height: 16),
-                    // Next button
+                    const Spacer(),
                     AppButton(
-                      text: 'Next',
-                      onPressed: widget.onNext,
-                      color: Colors.blue,
-                      height: context.responsiveHeight(50),
+                      text: context.tr('next'),
+                      onPressed: _next,
+                      expanded: false,
                     ),
-                    const SizedBox(height: 12),
                   ],
                 ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Slide extends StatelessWidget {
+  final List<String> art;
+  final String title;
+  final String description;
+
+  const _Slide({
+    required this.art,
+    required this.title,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSizes.page),
+            child: AppContentWidth(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: (constraints.maxHeight * 0.6).clamp(200, 420),
+                    child: Center(
+                      child: BlockArt(
+                        art,
+                        width: (constraints.maxHeight * 0.45).clamp(160, 280),
+                      ),
+                    ),
+                  ),
+                  Text(title, style: context.text.displaySmall),
+                  const SizedBox(height: 12),
+                  Text(
+                    description,
+                    style: context.text.bodyLarge.tint(
+                      context.colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }

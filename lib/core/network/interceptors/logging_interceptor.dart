@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 /// Logs HTTP traffic with credentials masked.
 class LoggingInterceptor extends Interceptor {
   LoggingInterceptor({void Function(String line)? logger})
-      : _log = logger ?? developer.log;
+    : _log = logger ?? developer.log;
 
   static const _mask = '***';
   static final _sensitiveKey = RegExp(
@@ -48,9 +48,9 @@ class LoggingInterceptor extends Interceptor {
   Object? _redact(Object? value) {
     return switch (value) {
       final Map<dynamic, dynamic> map => {
-          for (final MapEntry(:key, :value) in map.entries)
-            key: _sensitiveKey.hasMatch('$key') ? _mask : _redact(value),
-        },
+        for (final MapEntry(:key, :value) in map.entries)
+          key: _sensitiveKey.hasMatch('$key') ? _mask : _redact(value),
+      },
       final List<dynamic> list => list.map(_redact).toList(),
       null || num() || bool() || String() => value,
       // Models, form data and streams may carry credentials.

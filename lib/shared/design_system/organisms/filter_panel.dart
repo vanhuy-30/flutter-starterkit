@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 
 /// Filter Panel
 /// Advanced filtering panel with multiple filter options
@@ -13,7 +15,7 @@ class FilterPanel extends StatefulWidget {
   final VoidCallback? onApply;
   final VoidCallback? onReset;
   final VoidCallback? onClose;
-  final String title;
+  final String? title;
   final bool showResetButton;
   final bool showApplyButton;
 
@@ -25,7 +27,7 @@ class FilterPanel extends StatefulWidget {
     this.onApply,
     this.onReset,
     this.onClose,
-    this.title = 'Filter',
+    this.title,
     this.showResetButton = true,
     this.showApplyButton = true,
   });
@@ -45,18 +47,12 @@ class _FilterPanelState extends State<FilterPanel> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
+    return Material(
+      color: context.colors.surface,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildHeader(),
-          _buildContent(),
-          _buildActions(),
-        ],
+        children: [_buildHeader(), _buildContent(), _buildActions()],
       ),
     );
   }
@@ -64,24 +60,26 @@ class _FilterPanelState extends State<FilterPanel> {
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.borderColor)),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: context.colors.outlineVariant),
+        ),
       ),
       child: Row(
         children: [
           Expanded(
-            child: AppAutoSizeText(
-              widget.title,
-              fontWeight: FontWeight.bold,
-              maxFontSize: 18,
+            child: Text(
+              widget.title ?? context.tr('filter'),
+              style: context.text.titleLarge,
             ),
           ),
           if (widget.onClose != null)
             IconButton(
               onPressed: widget.onClose,
-              icon: const AppIcon(
+              tooltip: context.tr('close'),
+              icon: AppIcon(
                 icon: AppIcons.close,
-                color: AppColors.textSecondaryColor,
+                color: context.colors.onSurfaceVariant,
               ),
             ),
         ],
@@ -104,11 +102,7 @@ class _FilterPanelState extends State<FilterPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppText(
-          group.title,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryColor,
-        ),
+        Text(group.title, style: context.text.titleSmall),
         const SizedBox(height: 12),
         ...group.filters.map(_buildFilterItem),
         const SizedBox(height: 24),
@@ -143,10 +137,11 @@ class _FilterPanelState extends State<FilterPanel> {
               if (isSelected) {
                 _filters[filter.key] = [
                   ...(_filters[filter.key] ?? []),
-                  option.value
+                  option.value,
                 ];
               } else {
-                _filters[filter.key] = (_filters[filter.key] as List?)
+                _filters[filter.key] =
+                    (_filters[filter.key] as List?)
                         ?.where((e) => e != option.value)
                         .toList() ??
                     [];
@@ -160,20 +155,22 @@ class _FilterPanelState extends State<FilterPanel> {
   }
 
   Widget _buildRadioFilter(FilterItem filter) {
-    return Column(
-      children: filter.options.map((option) {
-        return RadioListTile<String>(
-          title: AppText(option.label),
-          value: option.value,
-          groupValue: _filters[filter.key],
-          onChanged: (value) {
-            setState(() {
-              _filters[filter.key] = value;
-              widget.onFiltersChanged?.call(_filters);
-            });
-          },
-        );
-      }).toList(),
+    return RadioGroup<String>(
+      groupValue: _filters[filter.key],
+      onChanged: (value) {
+        setState(() {
+          _filters[filter.key] = value;
+          widget.onFiltersChanged?.call(_filters);
+        });
+      },
+      child: Column(
+        children: filter.options.map((option) {
+          return RadioListTile<String>(
+            title: AppText(option.label),
+            value: option.value,
+          );
+        }).toList(),
+      ),
     );
   }
 
@@ -200,9 +197,11 @@ class _FilterPanelState extends State<FilterPanel> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             AppText(
-                '${_filters['${filter.key}_min']?.toInt() ?? filter.minValue.toInt()}'),
+              '${_filters['${filter.key}_min']?.toInt() ?? filter.minValue.toInt()}',
+            ),
             AppText(
-                '${_filters['${filter.key}_max']?.toInt() ?? filter.maxValue.toInt()}'),
+              '${_filters['${filter.key}_max']?.toInt() ?? filter.maxValue.toInt()}',
+            ),
           ],
         ),
       ],
@@ -216,17 +215,18 @@ class _FilterPanelState extends State<FilterPanel> {
         final isSelected =
             _filters[filter.key]?.contains(option.value) ?? false;
         return FilterChip(
-          label: AppText(option.label),
+          label: Text(option.label),
           selected: isSelected,
           onSelected: (selected) {
             setState(() {
               if (selected) {
                 _filters[filter.key] = [
                   ...(_filters[filter.key] ?? []),
-                  option.value
+                  option.value,
                 ];
               } else {
-                _filters[filter.key] = (_filters[filter.key] as List?)
+                _filters[filter.key] =
+                    (_filters[filter.key] as List?)
                         ?.where((e) => e != option.value)
                         .toList() ??
                     [];
@@ -242,17 +242,17 @@ class _FilterPanelState extends State<FilterPanel> {
   Widget _buildActions() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.borderColor)),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: context.colors.outlineVariant)),
       ),
       child: Row(
         children: [
           if (widget.showResetButton) ...[
             Expanded(
               child: AppButton(
-                text: 'Reset',
+                text: context.tr('reset'),
                 onPressed: _resetFilters,
-                color: AppColors.textSecondaryColor,
+                variant: AppButtonVariant.tonal,
               ),
             ),
             const SizedBox(width: 16),
@@ -260,7 +260,7 @@ class _FilterPanelState extends State<FilterPanel> {
           if (widget.showApplyButton)
             Expanded(
               child: AppButton(
-                text: 'Apply',
+                text: context.tr('apply'),
                 onPressed: widget.onApply ?? () {},
               ),
             ),
@@ -282,10 +282,7 @@ class FilterGroup {
   final String title;
   final List<FilterItem> filters;
 
-  const FilterGroup({
-    required this.title,
-    required this.filters,
-  });
+  const FilterGroup({required this.title, required this.filters});
 }
 
 /// Filter item model
@@ -314,16 +311,8 @@ class FilterOption {
   final String value;
   final String label;
 
-  const FilterOption({
-    required this.value,
-    required this.label,
-  });
+  const FilterOption({required this.value, required this.label});
 }
 
 /// Filter types
-enum FilterType {
-  checkbox,
-  radio,
-  range,
-  chip,
-}
+enum FilterType { checkbox, radio, range, chip }

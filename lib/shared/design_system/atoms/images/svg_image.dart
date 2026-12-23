@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class AppSvgImage extends StatelessWidget {
@@ -37,8 +37,9 @@ class AppSvgImage extends StatelessWidget {
         fit: fit,
         width: width,
         height: height,
-        colorFilter:
-            color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
+        colorFilter: color != null
+            ? ColorFilter.mode(color!, BlendMode.srcIn)
+            : null,
         placeholderBuilder: (BuildContext context) =>
             placeholder ?? const Center(child: CircularProgressIndicator()),
       ),

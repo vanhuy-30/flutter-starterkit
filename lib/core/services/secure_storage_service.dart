@@ -1,14 +1,12 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_starter_kit/features/auth/domain/entities/user_entity.dart';
+
 import 'dart:convert';
 
 /// Secure storage service for sensitive data like tokens and user info
 /// Uses Flutter Secure Storage for encrypted storage
 class SecureStorageService {
   static const _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(
-      encryptedSharedPreferences: true,
-    ),
     iOptions: IOSOptions(
       accessibility: KeychainAccessibility.first_unlock_this_device,
     ),
