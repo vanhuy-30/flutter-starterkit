@@ -31,6 +31,8 @@ void main() {
     Routes.search: true,
     Routes.settings: true,
     Routes.editProfile: true,
+    Routes.changePassword: true,
+    Routes.deleteAccount: true,
     Routes.notifications: true,
     Routes.about: true,
     Routes.components: true,
@@ -76,20 +78,42 @@ void main() {
     });
   }
 
-  // A small phone with large text, in the language with the longer words.
-  pages.forEach((page, signedIn) {
-    testWidgets('$page fits on a small phone', (tester) async {
-      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      final router = await pumpApp(
-        tester,
-        signedIn: signedIn,
-        savedLanguage: 'vi',
-        size: const Size(320, 568),
-      );
-      router.go(page);
-      await settle(tester);
+  // With large text, in the language with the longer words.
+  const screens = {
+    'a small phone': Size(320, 568),
+    'a small phone held sideways': Size(568, 320),
+    'a phone held sideways': Size(844, 390),
+    'a tablet': Size(1024, 768),
+  };
+  screens.forEach((name, size) {
+    pages.forEach((page, signedIn) {
+      testWidgets('$page fits on $name', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final router = await pumpApp(
+          tester,
+          signedIn: signedIn,
+          savedLanguage: 'vi',
+          size: size,
+        );
+        router.go(page);
+        await settle(tester);
 
+        expect(tester.takeException(), isNull);
+      });
+    });
+
+    testWidgets('onboarding fits on $name', (tester) async {
+      await pumpApp(
+        tester,
+        signedIn: false,
+        onboarded: false,
+        savedLanguage: 'vi',
+        size: size,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('Bỏ qua'));
+      await settle(tester);
       expect(tester.takeException(), isNull);
     });
   });

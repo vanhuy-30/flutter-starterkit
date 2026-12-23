@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
+import 'package:flutter_starter_kit/core/error/error_snack_bar.dart';
 import 'package:flutter_starter_kit/features/tasks/domain/entities/task.dart';
 import 'package:flutter_starter_kit/features/tasks/presentation/state/tasks_notifier.dart';
 import 'package:flutter_starter_kit/features/tasks/presentation/widgets/task_category_style.dart';
@@ -58,7 +59,10 @@ class TaskTile extends ConsumerWidget {
             ),
             TaskCheckButton(
               isDone: task.isDone,
-              onPressed: () => ref.read(tasksProvider.notifier).toggle(task),
+              onPressed: () => showErrorOf(
+                context,
+                () => ref.read(tasksProvider.notifier).toggle(task),
+              ),
             ),
           ],
         ),

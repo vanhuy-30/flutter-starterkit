@@ -127,9 +127,9 @@ class _Slide extends StatelessWidget {
       builder: (context, constraints) => SingleChildScrollView(
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: AppContentWidth(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSizes.page),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSizes.page),
+            child: AppContentWidth(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

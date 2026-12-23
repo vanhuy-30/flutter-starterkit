@@ -5,16 +5,12 @@ import 'package:flutter_starter_kit/app/providers/app_providers.dart';
 import 'package:flutter_starter_kit/app/routes/app_router.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_theme.dart';
 import 'package:flutter_starter_kit/shared/design_system/widgets/app_lifecycle_manager.dart';
+import 'package:flutter_starter_kit/shared/design_system/widgets/offline_banner.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppInitializer {
   static Future<void> initialize() async {
     WidgetsFlutterBinding.ensureInitialized();
-
-    await SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   }
 }
@@ -42,7 +38,7 @@ class MyApp extends ConsumerWidget {
         // Keeps the status bar readable on pages without an app bar.
         builder: (context, child) => AnnotatedRegion(
           value: AppTheme.overlayStyle(Theme.of(context).brightness),
-          child: child!,
+          child: OfflineBanner(child: child!),
         ),
       ),
     );

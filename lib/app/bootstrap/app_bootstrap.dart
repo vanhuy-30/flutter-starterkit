@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_starter_kit/core/configs/constants.dart';
 import 'package:flutter_starter_kit/core/services/code_quality_service.dart';
 import 'package:flutter_starter_kit/core/services/hive_service.dart';
 import 'package:flutter_starter_kit/core/services/preferences_service.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 
 /// Bootstrap class to handle app initialization
 class AppBootstrap {
@@ -42,6 +44,13 @@ class AppBootstrap {
           // Load environment variables
           await dotenv.load(fileName: envFile);
           configureAppConfig();
+
+          // The font is listed with the licenses of the packages
+          LicenseRegistry.addLicense(() async* {
+            yield LicenseEntryWithLineBreaks(const [
+              AppTypography.fontFamily,
+            ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+          });
 
           // Initialize app
           await AppInitializer.initialize();

@@ -56,6 +56,35 @@ void main() {
     expect(find.text('2 of 4 done'), findsOneWidget);
   });
 
+  testWidgets('edits a task and keeps the change after a refresh', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Send the project proposal'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Edit task'));
+    await settle(tester);
+
+    final title = find.widgetWithText(
+      TextFormField,
+      'Send the project proposal',
+    );
+    await tester.enterText(title, 'Send the final proposal');
+    await tester.ensureVisible(find.text('Save changes'));
+    await tester.tap(find.text('Save changes'));
+    await settle(tester);
+    expect(find.text('Send the final proposal'), findsOneWidget);
+    expect(find.text('2:00 PM'), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    await tester.fling(find.text('Today'), const Offset(0, 400), 1000);
+    await settle(tester);
+    expect(find.text('Send the final proposal'), findsOneWidget);
+    expect(find.text('Send the project proposal'), findsNothing);
+    expect(find.text('2 of 5 done'), findsOneWidget);
+  });
+
   testWidgets('says so when the task of a link does not exist', (tester) async {
     final router = await pumpApp(tester);
     router.go(Routes.task('unknown'));

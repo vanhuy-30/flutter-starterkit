@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_starter_kit/app/app.dart';
 import 'package:flutter_starter_kit/app/providers/app_providers.dart';
 import 'package:flutter_starter_kit/app/routes/app_router.dart';
@@ -30,6 +31,7 @@ const _user = UserEntity(
 
 /// Starts the whole app with real translations and returns its router.
 ///
+/// [online] tells whether the device has a network, which it has by default.
 /// With [storedToken] the saved session is not known until it completes.
 Future<GoRouter> pumpApp(
   WidgetTester tester, {
@@ -38,6 +40,8 @@ Future<GoRouter> pumpApp(
   bool onboarded = true,
   String savedLanguage = 'en',
   Size size = const Size(390, 844),
+  Stream<bool>? online,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size * 3;
   tester.view.devicePixelRatio = 3;
@@ -63,6 +67,13 @@ Future<GoRouter> pumpApp(
   final authRepository = _MockAuthRepository();
   when(() => authRepository.requestPasswordReset(any()))
       .thenAnswer((_) async {});
+  when(
+    () => authRepository.changePassword(
+      currentPassword: any(named: 'currentPassword'),
+      newPassword: any(named: 'newPassword'),
+    ),
+  ).thenAnswer((_) async {});
+  when(authRepository.deleteAccount).thenAnswer((_) async {});
   when(() => authRepository.updateProfile(any())).thenAnswer(
     (invocation) async => invocation.positionalArguments.first as UserEntity,
   );
@@ -73,6 +84,8 @@ Future<GoRouter> pumpApp(
       authRepositoryProvider.overrideWithValue(authRepository),
       preferencesServiceProvider.overrideWithValue(PreferencesService()),
       secureStorageServiceProvider.overrideWithValue(storage),
+      isOnlineProvider.overrideWith((ref) => online ?? Stream.value(true)),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);

@@ -7,6 +7,10 @@ import 'package:flutter_starter_kit/features/tasks/domain/repositories/task_repo
 class SampleTaskRepository implements TaskRepository {
   static const _delay = Duration(milliseconds: 600);
 
+  /// Whether a sample is done. Its text stays in the language of the app.
+  final _checked = <String, bool>{};
+
+  /// New tasks, and samples that the user edited.
   final _saved = <String, Task>{};
   final _deleted = <String>{};
 
@@ -14,10 +18,9 @@ class SampleTaskRepository implements TaskRepository {
   Future<List<Task>> fetchTasks() async {
     await Future<void>.delayed(_delay);
     final tasks = {
-      ..._saved,
-      // Keeps the title in the current language.
       for (final task in _samples())
-        task.id: task.copyWith(isDone: _saved[task.id]?.isDone),
+        task.id: task.copyWith(isDone: _checked[task.id]),
+      ..._saved,
     }..removeWhere((id, _) => _deleted.contains(id));
     return tasks.values.toList();
   }
@@ -25,7 +28,15 @@ class SampleTaskRepository implements TaskRepository {
   @override
   Future<void> saveTask(Task task) async {
     _deleted.remove(task.id);
-    _saved[task.id] = task;
+    final isSample = _samples().any(
+      (sample) => sample.copyWith(isDone: task.isDone) == task,
+    );
+    if (isSample) {
+      _checked[task.id] = task.isDone;
+      _saved.remove(task.id);
+    } else {
+      _saved[task.id] = task;
+    }
   }
 
   @override

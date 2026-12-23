@@ -2,9 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
 import 'package:flutter_starter_kit/core/error/error_handler.dart';
+import 'package:flutter_starter_kit/core/error/error_snack_bar.dart';
 import 'package:flutter_starter_kit/features/tasks/domain/entities/task.dart';
 import 'package:flutter_starter_kit/features/tasks/presentation/state/tasks_notifier.dart';
 import 'package:flutter_starter_kit/features/tasks/presentation/widgets/task_category_style.dart';
+import 'package:flutter_starter_kit/features/tasks/presentation/widgets/task_sheet.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_tag.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_card.dart';
@@ -33,9 +35,9 @@ class TaskPage extends ConsumerWidget {
     if (!confirmed || !context.mounted) return;
 
     final tasks = ref.read(tasksProvider.notifier);
-    // Leave first, or the page would flash "not found".
+    final deletion = showErrorOf(context, () => tasks.delete(task));
     context.canPop() ? context.pop() : context.go(Routes.home);
-    await tasks.delete(task);
+    await deletion;
   }
 
   @override
@@ -46,12 +48,18 @@ class TaskPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          if (task != null)
+          if (task != null) ...[
+            IconButton(
+              tooltip: context.tr('edit_task'),
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => showEditTaskSheet(context, task: task),
+            ),
             IconButton(
               tooltip: context.tr('delete_task'),
               icon: const Icon(Icons.delete_outline_rounded),
               onPressed: () => _delete(context, ref, task),
             ),
+          ],
         ],
       ),
       body: switch (tasks) {
@@ -85,8 +93,10 @@ class TaskPage extends ConsumerWidget {
                   variant: task.isDone
                       ? AppButtonVariant.tonal
                       : AppButtonVariant.primary,
-                  onPressed: () =>
-                      ref.read(tasksProvider.notifier).toggle(task),
+                  onPressed: () => showErrorOf(
+                    context,
+                    () => ref.read(tasksProvider.notifier).toggle(task),
+                  ),
                 ),
               ),
             ),

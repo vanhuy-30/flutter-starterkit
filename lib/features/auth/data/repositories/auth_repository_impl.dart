@@ -222,6 +222,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }) => Future.delayed(const Duration(seconds: 1));
 
   @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) => Future.delayed(const Duration(seconds: 1));
+
+  @override
+  Future<void> deleteAccount() => Future.delayed(const Duration(seconds: 1));
+
+  @override
   Future<UserEntity> updateProfile(UserEntity user) =>
       Future.delayed(const Duration(seconds: 1), () => user);
 }

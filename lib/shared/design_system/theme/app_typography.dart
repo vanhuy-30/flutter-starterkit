@@ -1,10 +1,14 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Text sizes of the app. Read them with `context.text`:
 /// `Text('Title', style: context.text.titleLarge)`.
 class AppTypography {
   AppTypography._();
+
+  /// Be Vietnam Pro, drawn for both Vietnamese and English. The files are in
+  /// `assets/fonts` and listed in `pubspec.yaml`, in these weights: 400, 500,
+  /// 600 and 700.
+  static const fontFamily = 'Be Vietnam Pro';
 
   static TextTheme textTheme(ColorScheme colors) {
     TextStyle style(
@@ -13,14 +17,13 @@ class AppTypography {
       double height = 1.5,
       double spacing = 0,
       Color? color,
-    }) => _font(
-      TextStyle(
-        fontSize: size,
-        fontWeight: weight,
-        height: height,
-        letterSpacing: spacing,
-        color: color ?? colors.onSurface,
-      ),
+    }) => TextStyle(
+      fontFamily: fontFamily,
+      fontSize: size,
+      fontWeight: weight,
+      height: height,
+      letterSpacing: spacing,
+      color: color ?? colors.onSurface,
     );
 
     return TextTheme(
@@ -46,10 +49,6 @@ class AppTypography {
       labelSmall: style(12, FontWeight.w500, height: 1.35),
     );
   }
-
-  /// Be Vietnam Pro, drawn for both Vietnamese and English.
-  static TextStyle _font(TextStyle style) =>
-      GoogleFonts.beVietnamPro(textStyle: style);
 }
 
 extension AppTextContext on BuildContext {
@@ -57,11 +56,8 @@ extension AppTextContext on BuildContext {
 }
 
 extension AppTextStyleExtension on TextStyle? {
-  /// Changes the weight. A plain `copyWith(fontWeight: …)` would only fake it,
-  /// because Google Fonts loads each weight as a separate font.
-  TextStyle weight(FontWeight weight) => AppTypography._font(
-    (this ?? const TextStyle()).copyWith(fontWeight: weight),
-  );
+  TextStyle weight(FontWeight weight) =>
+      (this ?? const TextStyle()).copyWith(fontWeight: weight);
 
   TextStyle tint(Color color) =>
       (this ?? const TextStyle()).copyWith(color: color);

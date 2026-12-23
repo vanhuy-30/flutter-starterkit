@@ -21,6 +21,15 @@ abstract class AuthRepository {
     required String newPassword,
   });
 
+  /// Throws when [currentPassword] is wrong.
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  });
+
+  /// Deletes the account and all its data for good.
+  Future<void> deleteAccount();
+
   /// Returns the user as saved by the server.
   Future<UserEntity> updateProfile(UserEntity user);
 }

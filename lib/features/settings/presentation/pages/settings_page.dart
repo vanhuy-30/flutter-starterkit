@@ -81,6 +81,27 @@ class SettingsPage extends ConsumerWidget {
               ),
             ],
           ),
+          _SectionTitle(context.tr('account')),
+          AppCard.list(
+            children: [
+              // Hide this for users without a password, such as those who
+              // signed in with Google.
+              AppListTile(
+                icon: Icons.lock_outline_rounded,
+                title: context.tr('change_password'),
+                showArrow: true,
+                onTap: () => context.push(Routes.changePassword),
+              ),
+              // The App Store and Google Play require this in apps that let
+              // users create an account.
+              AppListTile(
+                icon: Icons.person_remove_outlined,
+                title: context.tr('delete_account'),
+                showArrow: true,
+                onTap: () => context.push(Routes.deleteAccount),
+              ),
+            ],
+          ),
           _SectionTitle(context.tr('information')),
           AppCard.list(
             children: [
