@@ -26,7 +26,8 @@ extension BuildContextExtension on BuildContext {
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 
   void showSnackBar(String message, {Duration? duration}) {
-    ScaffoldMessenger.of(this).showSnackBar(
+    final messenger = ScaffoldMessenger.of(this)..hideCurrentSnackBar();
+    messenger.showSnackBar(
       SnackBar(
         content: Text(message),
         duration: duration ?? const Duration(seconds: 3),
@@ -35,29 +36,6 @@ extension BuildContextExtension on BuildContext {
   }
 
   void hideKeyboard() => FocusScope.of(this).unfocus();
-
-  /// Scales [baseHeight] with the height of the screen.
-  double responsiveHeight(double baseHeight) {
-    return baseHeight *
-        switch (screenHeight) {
-          < 667 => 0.9,
-          < 812 => 1,
-          < 1024 => 1.1,
-          _ => 1.3,
-        };
-  }
-
-  /// Scales [baseFontSize] with the width of the screen.
-  double responsiveFontSize(double baseFontSize) {
-    return baseFontSize *
-        switch (screenWidth) {
-          < 360 => 0.9,
-          < 414 => 0.95,
-          < 768 => 1,
-          < 1024 => 1.1,
-          _ => 1.2,
-        };
-  }
 }
 
 extension DateTimeExtension on DateTime {

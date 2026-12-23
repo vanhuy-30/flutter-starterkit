@@ -21,7 +21,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: UserEntity(
           id: '1',
-          name: 'John Doe',
+          name: 'Alex Nguyen',
           email: request.username,
           avatarUrl: '',
         ),
@@ -74,8 +74,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: 'google_1',
-          name: 'Google User',
-          email: 'user@gmail.com',
+          name: 'Alex Nguyen',
+          email: 'alex@example.com',
           avatarUrl: '',
         ),
         accessToken:
@@ -100,8 +100,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: 'facebook_1',
-          name: 'Facebook User',
-          email: 'user@facebook.com',
+          name: 'Alex Nguyen',
+          email: 'alex@example.com',
           avatarUrl: '',
         ),
         accessToken:
@@ -126,8 +126,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: 'apple_1',
-          name: 'Apple User',
-          email: 'user@icloud.com',
+          name: 'Alex Nguyen',
+          email: 'alex@example.com',
           avatarUrl: '',
         ),
         accessToken:
@@ -152,8 +152,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: 'phone_1',
-          name: 'Phone User',
-          email: 'user@phone.com',
+          name: 'Alex Nguyen',
+          email: 'alex@example.com',
           avatarUrl: '',
         ),
         accessToken:
@@ -178,7 +178,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return AuthResponse(
         user: const UserEntity(
           id: '1',
-          name: 'Refreshed User',
+          name: 'Alex Nguyen',
           email: 'user@example.com',
           avatarUrl: '',
         ),
@@ -209,4 +209,19 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     }
   }
+
+  @override
+  Future<void> requestPasswordReset(String email) =>
+      Future.delayed(const Duration(seconds: 1));
+
+  @override
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) => Future.delayed(const Duration(seconds: 1));
+
+  @override
+  Future<UserEntity> updateProfile(UserEntity user) =>
+      Future.delayed(const Duration(seconds: 1), () => user);
 }

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_starter_kit/core/utils/extensions.dart';
 import 'package:flutter_starter_kit/shared/assets/icons.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Google, Apple and Facebook buttons, in the colors of those brands.
@@ -27,26 +27,20 @@ class SocialLoginWidget extends StatelessWidget {
 
     return Column(
       children: [
-        Row(
-          spacing: 16,
-          children: [
-            const Expanded(child: Divider()),
-            Text(
-              context.tr('or_continue_with'),
-              style: AppTextStyles.secondary(context, fontSize: 14),
-            ),
-            const Expanded(child: Divider()),
-          ],
+        Text(
+          context.tr('or_continue_with'),
+          textAlign: TextAlign.center,
+          style: context.text.bodySmall,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: 12,
           children: [
             _SocialButton(
               label: 'Google',
               icon: googleIcon,
               backgroundColor: Colors.white,
-              borderColor: context.colors.outlineVariant,
+              borderColor: context.colors.outline,
               onTap: isLoading ? null : onGoogleSignIn,
             ),
             _SocialButton(
@@ -89,21 +83,25 @@ class _SocialButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: onTap,
-      tooltip: label,
-      iconSize: 36,
-      padding: const EdgeInsets.all(6),
-      icon: Container(
-        width: 36,
-        height: 36,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          shape: BoxShape.circle,
-          border: borderColor == null ? null : Border.all(color: borderColor!),
+    return Expanded(
+      child: Tooltip(
+        message: label,
+        child: FilledButton(
+          onPressed: onTap,
+          style: FilledButton.styleFrom(
+            padding: EdgeInsets.zero,
+            backgroundColor: backgroundColor,
+            disabledBackgroundColor: backgroundColor.withValues(alpha: 0.5),
+            side: borderColor == null ? null : BorderSide(color: borderColor!),
+          ),
+          child: Image.asset(
+            icon,
+            width: 20,
+            height: 20,
+            color: iconColor,
+            semanticLabel: label,
+          ),
         ),
-        child: Image.asset(icon, width: 14, height: 14, color: iconColor),
       ),
     );
   }

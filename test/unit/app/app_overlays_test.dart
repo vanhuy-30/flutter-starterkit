@@ -118,7 +118,12 @@ void main() {
         (context) => showDialog<void>(
           context: context,
           builder: (_) => const AlertDialog(
-            content: OTPInputWidget(length: 4, autoFocus: false),
+            // Gives the fields a width.
+            contentPadding: EdgeInsets.zero,
+            content: SizedBox(
+              width: 300,
+              child: OTPInputWidget(length: 4, autoFocus: false),
+            ),
           ),
         ),
       );

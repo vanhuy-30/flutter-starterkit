@@ -4,6 +4,7 @@ import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_butto
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 
 /// Filter Panel
 /// Advanced filtering panel with multiple filter options
@@ -67,10 +68,9 @@ class _FilterPanelState extends State<FilterPanel> {
       child: Row(
         children: [
           Expanded(
-            child: AppAutoSizeText(
+            child: Text(
               widget.title ?? context.tr('filter'),
-              fontWeight: FontWeight.bold,
-              maxFontSize: 18,
+              style: context.text.titleLarge,
             ),
           ),
           if (widget.onClose != null)
@@ -102,7 +102,7 @@ class _FilterPanelState extends State<FilterPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppText(group.title, fontWeight: FontWeight.w600),
+        Text(group.title, style: context.text.titleSmall),
         const SizedBox(height: 12),
         ...group.filters.map(_buildFilterItem),
         const SizedBox(height: 24),
@@ -215,7 +215,7 @@ class _FilterPanelState extends State<FilterPanel> {
         final isSelected =
             _filters[filter.key]?.contains(option.value) ?? false;
         return FilterChip(
-          label: AppText(option.label),
+          label: Text(option.label),
           selected: isSelected,
           onSelected: (selected) {
             setState(() {
@@ -252,8 +252,7 @@ class _FilterPanelState extends State<FilterPanel> {
               child: AppButton(
                 text: context.tr('reset'),
                 onPressed: _resetFilters,
-                color: context.colors.surfaceContainerHighest,
-                textColor: context.colors.onSurface,
+                variant: AppButtonVariant.tonal,
               ),
             ),
             const SizedBox(width: 16),

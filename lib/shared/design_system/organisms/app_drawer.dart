@@ -3,7 +3,6 @@ import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/avatar_images/app_circular_avatar.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/badges/counter_badge.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_list_tile.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Navigation drawer with the user on top and logout at the bottom.
@@ -27,8 +26,6 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-
     return Drawer(
       child: SafeArea(
         child: Column(
@@ -50,7 +47,7 @@ class AppDrawer extends StatelessWidget {
                   for (final item in items)
                     AppListTile(
                       title: item.title,
-                      leading: AppIcon(icon: item.icon, color: colors.primary),
+                      icon: item.icon,
                       trailing: CounterBadge(count: item.badgeCount),
                       selected: item.selected,
                       onTap: item.onTap,
@@ -62,7 +59,8 @@ class AppDrawer extends StatelessWidget {
               const Divider(height: 1),
               AppListTile(
                 title: context.tr('logout'),
-                leading: AppIcon(icon: AppIcons.logout, color: colors.error),
+                icon: AppIcons.logout,
+                isDestructive: true,
                 onTap: onLogoutTap,
               ),
             ],

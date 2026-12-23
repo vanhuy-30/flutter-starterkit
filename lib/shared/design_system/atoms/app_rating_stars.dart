@@ -30,10 +30,10 @@ class AppRatingStars extends StatelessWidget {
           for (var star = 1; star <= maxRating; star++)
             Icon(
               rating >= star
-                  ? Icons.star
+                  ? Icons.star_rounded
                   : allowHalfRating && rating >= star - 0.5
-                  ? Icons.star_half
-                  : Icons.star_border,
+                  ? Icons.star_half_rounded
+                  : Icons.star_border_rounded,
               color: context.statusColors.warning,
               size: starSize,
             ),

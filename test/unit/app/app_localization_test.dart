@@ -23,15 +23,14 @@ void main() {
     final router = await pumpApp(tester);
     router.go(Routes.settings);
     await settle(tester);
-    expect(find.text('Logout'), findsOneWidget);
+    expect(find.text('Log out'), findsOneWidget);
 
     await tester.tap(find.text('Language'));
     await settle(tester);
-    // The flag of the last language, Vietnamese.
-    await tester.tap(find.byType(Image).last);
+    await tester.tap(find.text('Tiếng Việt'));
     await settle(tester);
 
-    expect(find.text('Logout'), findsNothing);
+    expect(find.text('Log out'), findsNothing);
     expect(find.text('Đăng xuất'), findsOneWidget);
     expect(find.text('Trang chủ'), findsOneWidget);
   });

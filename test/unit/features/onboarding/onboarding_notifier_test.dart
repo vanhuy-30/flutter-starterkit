@@ -163,11 +163,11 @@ void main() {
       });
 
       test('should save the selected goals', () async {
-        notifier.toggleGoal('goal_networking');
+        notifier.toggleGoal('goal_focus');
 
         await notifier.completeOnboarding();
 
-        expect(mockSaveGoalsUseCase.savedGoals, {'goal_networking'});
+        expect(mockSaveGoalsUseCase.savedGoals, {'goal_focus'});
       });
 
       test('should handle error during completion', () async {

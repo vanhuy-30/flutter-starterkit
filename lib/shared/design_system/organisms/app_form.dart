@@ -54,27 +54,29 @@ class _AppFormState extends State<AppForm> {
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      child: Padding(
-        padding: widget.padding,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (widget.errorMessage != null) ...[
-              AppErrorMessage(message: widget.errorMessage!),
-              const SizedBox(height: 8),
+      child: AutofillGroup(
+        child: Padding(
+          padding: widget.padding,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (widget.errorMessage != null) ...[
+                AppErrorMessage(message: widget.errorMessage!),
+                const SizedBox(height: 16),
+              ],
+              Column(spacing: widget.fieldSpacing, children: widget.children),
+              if (widget.extraWidgets.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                ...widget.extraWidgets,
+              ],
+              const SizedBox(height: 20),
+              AppButton(
+                text: widget.submitButtonText,
+                onPressed: _handleSubmit,
+                isLoading: _isSubmitting,
+              ),
             ],
-            Column(spacing: widget.fieldSpacing, children: widget.children),
-            if (widget.extraWidgets.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              ...widget.extraWidgets,
-            ],
-            const SizedBox(height: 16),
-            AppButton(
-              text: widget.submitButtonText,
-              onPressed: _handleSubmit,
-              isDisabled: _isSubmitting,
-            ),
-          ],
+          ),
         ),
       ),
     );

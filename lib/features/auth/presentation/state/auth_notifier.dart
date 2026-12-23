@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/core/error/error_handler.dart';
 import 'package:flutter_starter_kit/core/services/secure_storage_service.dart';
+import 'package:flutter_starter_kit/features/auth/domain/entities/user_entity.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/auth_response.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/auth_state.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/login_request.dart';
@@ -97,6 +98,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
     } catch (e) {
       state = state.copyWith(error: _mapErrorMessage(e), isLoading: false);
     }
+  }
+
+  /// Throws when the change could not be saved.
+  Future<void> updateProfile(UserEntity user) async {
+    final saved = await _authRepository.updateProfile(user);
+    await _secureStorage.saveUserData(saved);
+    state = state.copyWith(user: saved);
   }
 
   /// Ends the session on this device.

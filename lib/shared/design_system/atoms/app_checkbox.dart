@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 
 class AppCheckbox extends StatelessWidget {
   final bool value;
@@ -34,7 +34,7 @@ class AppCheckbox extends StatelessWidget {
             checkColor: checkColor ?? context.colors.onPrimary,
           ),
           if (label != null)
-            Text(label!, style: labelStyle ?? AppTextStyles.normal()),
+            Text(label!, style: labelStyle ?? context.text.bodyLarge),
         ],
       ),
     );

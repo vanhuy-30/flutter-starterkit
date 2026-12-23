@@ -1,7 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
+import 'package:flutter_starter_kit/shared/design_system/art/block_art.dart';
+import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
+import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_text_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_motion.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/sizes.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,7 +12,9 @@ import 'package:material_ui/material_ui.dart';
 class AppEmptyState extends StatelessWidget {
   final String message;
   final String? description;
-  final IconData? icon;
+
+  /// Illustration, see [BlockArts].
+  final List<String>? art;
   final VoidCallback? onAction;
   final String? actionText;
 
@@ -17,41 +22,46 @@ class AppEmptyState extends StatelessWidget {
     super.key,
     required this.message,
     this.description,
-    this.icon,
+    this.art = BlockArts.empty,
     this.onAction,
     this.actionText,
   });
 
   @override
   Widget build(BuildContext context) {
-    final secondary = context.colors.onSurfaceVariant;
-
     return Center(
       child: Padding(
-        padding: AppSizes.paddingXl,
+        padding: const EdgeInsets.all(AppSizes.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[
-              AppIcon(icon: icon, size: 64, color: secondary),
-              const SizedBox(height: 24),
+            if (art != null) ...[
+              BlockArt(art!, width: 96),
+              const SizedBox(height: AppSizes.lg),
             ],
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              style: context.text.titleLarge,
             ),
             if (description != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.sm),
               Text(
                 description!,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: secondary),
+                style: context.text.bodyMedium.tint(
+                  context.colors.onSurfaceVariant,
+                ),
               ),
             ],
             if (onAction != null && actionText != null) ...[
-              const SizedBox(height: 24),
-              ElevatedButton(onPressed: onAction, child: Text(actionText!)),
+              const SizedBox(height: AppSizes.lg),
+              AppButton(
+                text: actionText!,
+                onPressed: onAction,
+                variant: AppButtonVariant.tonal,
+                expanded: false,
+              ),
             ],
           ],
         ),
@@ -81,24 +91,19 @@ class AppSectionHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+              Semantics(
+                header: true,
+                child: Text(title, style: context.text.titleLarge),
               ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 4),
-                AppText(subtitle!, color: context.colors.onSurfaceVariant),
-              ],
+              if (subtitle != null)
+                Text(subtitle!, style: context.text.bodySmall),
             ],
           ),
         ),
         if (onSeeAllPressed != null)
-          TextButton(
+          AppTextButton(
+            label: context.tr('see_all'),
             onPressed: onSeeAllPressed,
-            child: Text(context.tr('see_all')),
           ),
       ],
     );
@@ -122,17 +127,19 @@ class AppPageIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: size,
+      spacing: 6,
       children: [
         for (var page = 0; page < totalPages; page++)
-          Container(
-            width: size,
+          AnimatedContainer(
+            duration: AppMotion.of(context, AppMotion.medium),
+            curve: AppMotion.curve,
+            width: page == currentPage ? size * 3 : size,
             height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
+            decoration: ShapeDecoration(
+              shape: const StadiumBorder(),
               color: page == currentPage
                   ? context.colors.primary
-                  : context.colors.outline,
+                  : context.colors.outlineVariant,
             ),
           ),
       ],
@@ -149,34 +156,40 @@ class AppErrorMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final error = context.colors.error;
+    final color = context.colors.onErrorContainer;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: error.withValues(alpha: 0.08),
-        borderRadius: AppSizes.radiusSm,
-        border: Border.all(color: error.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Row(
-            children: [
-              AppIcon(icon: AppIcons.errorOutlined, color: error, size: 20),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(message, style: TextStyle(color: error)),
-              ),
-            ],
-          ),
-          if (onRetry != null)
-            TextButton(
-              onPressed: onRetry,
-              child: Text(context.tr('try_again')),
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: context.colors.errorContainer,
+          borderRadius: AppSizes.radiusMd,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.error_outline_rounded, color: color, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    message,
+                    style: context.text.bodyMedium.tint(color),
+                  ),
+                ),
+              ],
             ),
-        ],
+            if (onRetry != null)
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: color),
+                onPressed: onRetry,
+                child: Text(context.tr('try_again')),
+              ),
+          ],
+        ),
       ),
     );
   }

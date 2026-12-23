@@ -1,8 +1,14 @@
+import 'dart:math';
+
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/sizes.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pinput/pinput.dart';
 
+/// Boxes for a code that the user receives, one per digit.
 class OTPInputWidget extends StatelessWidget {
+  static const double _spacing = 8;
   final int length;
   final void Function(String)? onCompleted;
   final void Function(String)? onChanged;
@@ -27,7 +33,7 @@ class OTPInputWidget extends StatelessWidget {
     this.obscureText = false,
     this.autoFocus = true,
     this.fieldHeight = 56,
-    this.fieldWidth = 56,
+    this.fieldWidth = 48,
     this.textStyle,
     this.backgroundColor,
     this.focusedBorderColor,
@@ -38,25 +44,30 @@ class OTPInputWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final available =
+            (constraints.maxWidth - _spacing * (length - 1)) / length;
+        return _buildFields(context, min(fieldWidth, available));
+      },
+    );
+  }
+
+  Widget _buildFields(BuildContext context, double width) {
     final defaultPinTheme = PinTheme(
       height: fieldHeight,
-      width: fieldWidth,
-      textStyle:
-          textStyle ??
-          TextStyle(
-            fontSize: 20,
-            color: context.colors.onSurface,
-            fontWeight: FontWeight.w600,
-          ),
+      width: width,
+      textStyle: textStyle ?? context.text.headlineSmall,
       decoration: BoxDecoration(
         color: backgroundColor ?? context.colors.surface,
-        borderRadius: borderRadius ?? BorderRadius.circular(8),
+        borderRadius: borderRadius ?? AppSizes.radiusMd,
         border: Border.all(color: defaultBorderColor ?? context.colors.outline),
       ),
     );
 
     return Pinput(
       length: length,
+      separatorBuilder: (_) => const SizedBox(width: _spacing),
       onCompleted: onCompleted,
       onChanged: onChanged,
       validator: validator,
@@ -67,6 +78,7 @@ class OTPInputWidget extends StatelessWidget {
         decoration: defaultPinTheme.decoration!.copyWith(
           border: Border.all(
             color: focusedBorderColor ?? context.colors.primary,
+            width: 2,
           ),
         ),
       ),

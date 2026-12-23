@@ -1,6 +1,7 @@
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum AppStepState { inactive, active, completed, error }
@@ -75,7 +76,7 @@ class AppStepItem extends StatelessWidget {
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 4),
-                  AppText(subtitle!, color: colors.onSurfaceVariant),
+                  Text(subtitle!, style: context.text.bodySmall),
                 ],
               ],
             ),

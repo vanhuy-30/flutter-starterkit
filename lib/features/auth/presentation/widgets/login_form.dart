@@ -4,7 +4,7 @@ import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_text_
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_form_field.dart';
 import 'package:flutter_starter_kit/shared/design_system/organisms/app_form.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginForm extends StatelessWidget {
@@ -43,9 +43,12 @@ class LoginForm extends StatelessWidget {
           onSubmit: (_) => onSubmit(),
           errorMessage: errorMessage,
           extraWidgets: [
-            AppTextButton(
-              label: context.tr('forgot_password'),
-              onPressed: onForgotPassword,
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: AppTextButton(
+                label: context.tr('forgot_password'),
+                onPressed: onForgotPassword,
+              ),
             ),
           ],
           children: [
@@ -59,29 +62,29 @@ class LoginForm extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 8),
-        Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(
-              context.tr('no_account'),
-              style: AppTextStyles.secondary(context, fontSize: 14),
-            ),
-            TextButton(
-              onPressed: onSignUp,
-              child: Text(
-                context.tr('register_now'),
-                style: AppTextStyles.normal(color: context.colors.primary),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 24),
         SocialLoginWidget(
           onGoogleSignIn: onGoogleSignIn,
           onAppleSignIn: onAppleSignIn,
           onFacebookSignIn: onFacebookSignIn,
           isLoading: isLoading,
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              context.tr('no_account'),
+              style: context.text.bodyMedium.tint(
+                context.colors.onSurfaceVariant,
+              ),
+            ),
+            AppTextButton(
+              label: context.tr('register_now'),
+              onPressed: onSignUp,
+            ),
+          ],
         ),
       ],
     );

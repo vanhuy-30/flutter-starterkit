@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Round avatar. Shows the first letter of [name] while there is no image.
@@ -34,11 +35,10 @@ class AppCircularAvatar extends StatelessWidget {
     final initial = Center(
       child: Text(
         name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-        style: TextStyle(
-          color: colors.onPrimary,
-          fontSize: size * 0.4,
-          fontWeight: FontWeight.bold,
-        ),
+        textScaler: TextScaler.noScaling,
+        style: context.text.titleMedium
+            .tint(colors.onPrimaryContainer)
+            .copyWith(fontSize: size * 0.4, height: 1),
       ),
     );
 
@@ -50,7 +50,7 @@ class AppCircularAvatar extends StatelessWidget {
           Positioned.fill(
             child: ClipOval(
               child: ColoredBox(
-                color: colors.primary,
+                color: colors.primaryContainer,
                 child: image == null
                     ? initial
                     : Image(
@@ -65,20 +65,24 @@ class AppCircularAvatar extends StatelessWidget {
           if (onEditPressed != null)
             // The button is larger than the circle to be easy to tap.
             Positioned(
-              right: -14,
-              bottom: -14,
+              right: -12,
+              bottom: -12,
               child: IconButton(
                 onPressed: onEditPressed,
                 tooltip: context.tr('edit_avatar'),
                 icon: Container(
-                  width: 24,
-                  height: 24,
+                  width: 30,
+                  height: 30,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: colors.primary,
-                    border: Border.all(color: colors.surface, width: 2),
+                    border: Border.all(color: colors.surface, width: 3),
                   ),
-                  child: Icon(Icons.edit, size: 12, color: colors.onPrimary),
+                  child: Icon(
+                    Icons.edit_rounded,
+                    size: 14,
+                    color: colors.onPrimary,
+                  ),
                 ),
               ),
             ),

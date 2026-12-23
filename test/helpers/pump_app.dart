@@ -21,6 +21,13 @@ class _MockAuthRepository extends Mock implements AuthRepository {}
 
 class _MockSecureStorage extends Mock implements SecureStorageService {}
 
+const _user = UserEntity(
+  id: '1',
+  name: 'Ann',
+  email: 'ann@example.com',
+  avatarUrl: '',
+);
+
 /// Starts the whole app with real translations and returns its router.
 ///
 /// With [storedToken] the saved session is not known until it completes.
@@ -30,8 +37,9 @@ Future<GoRouter> pumpApp(
   Future<String?>? storedToken,
   bool onboarded = true,
   String savedLanguage = 'en',
+  Size size = const Size(390, 844),
 }) async {
-  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.physicalSize = size * 3;
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
 
@@ -49,14 +57,20 @@ Future<GoRouter> pumpApp(
       .thenAnswer((_) => storedToken ?? Future.value(signedIn ? 't' : null));
   when(storage.getRefreshToken).thenAnswer((_) async => null);
   when(storage.clearAll).thenAnswer((_) async {});
-  when(storage.getUserData).thenAnswer(
-    (_) async =>
-        const UserEntity(id: '1', name: 'Ann', email: 'a@b.c', avatarUrl: ''),
+  when(storage.getUserData).thenAnswer((_) async => _user);
+
+  registerFallbackValue(_user);
+  final authRepository = _MockAuthRepository();
+  when(() => authRepository.requestPasswordReset(any()))
+      .thenAnswer((_) async {});
+  when(() => authRepository.updateProfile(any())).thenAnswer(
+    (invocation) async => invocation.positionalArguments.first as UserEntity,
   );
+  when(() => storage.saveUserData(any())).thenAnswer((_) async {});
 
   final container = ProviderContainer(
     overrides: [
-      authRepositoryProvider.overrideWithValue(_MockAuthRepository()),
+      authRepositoryProvider.overrideWithValue(authRepository),
       preferencesServiceProvider.overrideWithValue(PreferencesService()),
       secureStorageServiceProvider.overrideWithValue(storage),
     ],

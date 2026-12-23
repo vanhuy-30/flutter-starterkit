@@ -1,10 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter_starter_kit/app/routes/route_paths.dart';
 import 'package:flutter_starter_kit/core/utils/extensions.dart';
 import 'package:flutter_starter_kit/core/utils/validators.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_form_field.dart';
 import 'package:flutter_starter_kit/shared/design_system/organisms/app_form.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RegisterForm extends StatefulWidget {
@@ -70,11 +73,13 @@ class _RegisterFormState extends State<RegisterForm> {
           label: context.tr('password'),
           controller: _passwordController,
           textInputAction: TextInputAction.next,
+          autofillHint: AutofillHints.newPassword,
         ),
         AppPasswordField(
           label: context.tr('confirm_password'),
           hintText: context.tr('enter_confirm_password'),
           controller: _confirmPasswordController,
+          autofillHint: AutofillHints.newPassword,
           validator: (value) => Validators.validateConfirmPassword(
             value,
             password: _passwordController.text,
@@ -85,37 +90,56 @@ class _RegisterFormState extends State<RegisterForm> {
   }
 }
 
-class _TermsCheckbox extends StatelessWidget {
+class _TermsCheckbox extends StatefulWidget {
   final bool value;
   final ValueChanged<bool> onChanged;
 
   const _TermsCheckbox({required this.value, required this.onChanged});
 
   @override
+  State<_TermsCheckbox> createState() => _TermsCheckboxState();
+}
+
+class _TermsCheckboxState extends State<_TermsCheckbox> {
+  /// Opens the document, by the translation key of its name.
+  late final _links = {
+    'terms_and_conditions': TapGestureRecognizer()
+      ..onTap = () => context.push(Routes.terms),
+    'privacy_policy': TapGestureRecognizer()
+      ..onTap = () => context.push(Routes.privacy),
+  };
+
+  @override
+  void dispose() {
+    for (final link in _links.values) {
+      link.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MergeSemantics(
-      child: InkWell(
-        onTap: () => onChanged(!value),
-        child: Row(
-          children: [
-            Checkbox(
-              value: value,
-              onChanged: (value) => onChanged(value ?? false),
-            ),
-            Expanded(
-              child: Text.rich(
-                TextSpan(children: _buildSentence(context)),
-                style: AppTextStyles.secondary(context, fontSize: 14),
-              ),
-            ),
-          ],
+    return Row(
+      children: [
+        Checkbox(
+          value: widget.value,
+          semanticLabel: context.tr('agree'),
+          onChanged: (value) => widget.onChanged(value ?? false),
         ),
-      ),
+        Expanded(
+          child: Text.rich(
+            TextSpan(children: _buildSentence()),
+            style: context.text.bodyMedium.tint(
+              context.colors.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
-  /// Highlights the names of the documents, wherever the language puts them.
-  List<TextSpan> _buildSentence(BuildContext context) {
+  /// Links the names of the documents, wherever the language puts them.
+  List<TextSpan> _buildSentence() {
     final spans = <TextSpan>[];
     context
         .tr('agree_to_terms')
@@ -126,6 +150,7 @@ class _TermsCheckbox extends StatelessWidget {
               TextSpan(
                 text: context.tr(match[1]!),
                 style: TextStyle(color: context.colors.primary),
+                recognizer: _links[match[1]],
               ),
             );
             return '';
