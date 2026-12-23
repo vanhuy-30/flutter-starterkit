@@ -1,5 +1,5 @@
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/sizes.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTextField extends StatelessWidget {
@@ -11,6 +11,8 @@ class AppTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType keyboardType;
   final TextInputAction? textInputAction;
+  final TextCapitalization textCapitalization;
+  final Iterable<String>? autofillHints;
   final VoidCallback? onTap;
   final bool readOnly;
   final bool enabled;
@@ -18,7 +20,6 @@ class AppTextField extends StatelessWidget {
   final int? minLines;
   final String? helperText;
   final String? errorText;
-  final Color? fillColor;
   final FocusNode? focusNode;
   final bool autofocus;
   final void Function(String)? onChanged;
@@ -35,6 +36,8 @@ class AppTextField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType = TextInputType.text,
     this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.autofillHints,
     this.onTap,
     this.readOnly = false,
     this.enabled = true,
@@ -42,7 +45,6 @@ class AppTextField extends StatelessWidget {
     this.minLines,
     this.helperText,
     this.errorText,
-    this.fillColor,
     this.focusNode,
     this.autofocus = false,
     this.onChanged,
@@ -52,14 +54,14 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-
     return TextFormField(
       controller: controller,
       validator: validator,
       obscureText: obscureText,
       keyboardType: keyboardType,
       textInputAction: textInputAction,
+      textCapitalization: textCapitalization,
+      autofillHints: enabled ? autofillHints : null,
       onTap: onTap,
       readOnly: readOnly,
       enabled: enabled,
@@ -70,40 +72,17 @@ class AppTextField extends StatelessWidget {
       onChanged: onChanged,
       onEditingComplete: onEditingComplete,
       onFieldSubmitted: onFieldSubmitted,
-      style: TextStyle(
-        color: enabled ? colors.onSurface : colors.onSurfaceVariant,
-        fontSize: 16,
-      ),
+      style: enabled
+          ? context.text.bodyLarge
+          : context.text.bodyLarge.tint(context.colors.onSurfaceVariant),
+      // The rest of the look is in AppTheme.
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: TextStyle(color: colors.onSurfaceVariant, fontSize: 16),
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
-        filled: true,
-        fillColor: fillColor ?? colors.surface,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 12,
-        ),
-        border: _border(colors.outline),
-        enabledBorder: _border(colors.outline),
-        focusedBorder: _border(colors.primary, width: 2),
-        errorBorder: _border(colors.error),
-        focusedErrorBorder: _border(colors.error, width: 2),
-        disabledBorder: _border(colors.outlineVariant),
         helperText: helperText,
-        helperStyle: TextStyle(color: colors.onSurfaceVariant),
         errorText: errorText,
-        errorStyle: TextStyle(color: colors.error, fontSize: 12),
-        errorMaxLines: 2,
       ),
-    );
-  }
-
-  InputBorder _border(Color color, {double width = 1}) {
-    return OutlineInputBorder(
-      borderRadius: AppSizes.radiusSm,
-      borderSide: BorderSide(color: color, width: width),
     );
   }
 }

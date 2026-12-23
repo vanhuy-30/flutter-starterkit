@@ -1,6 +1,7 @@
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
 import 'package:flutter_starter_kit/shared/pages/not_found_page.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -25,6 +26,6 @@ void main() {
     router.go('/unknown');
     await settle(tester);
 
-    expect(find.text('Back to previous page'), findsNothing);
+    expect(find.byType(BackButton), findsNothing);
   });
 }

@@ -34,9 +34,6 @@ dependencies:
   # navigation:
   go_router: ^18.2.1
 
-  # animations:
-  lottie: ^3.2.0
-
   # automatic text resizing
   auto_size_text: ^3.0.0
 
@@ -113,25 +110,25 @@ flutter:
 
   assets:
     - assets/translations/
-    - assets/animations/
     - assets/icons/
-    - assets/images/
     - assets/env/
   generate: true
 
+# After a change here, run: dart run flutter_native_splash:create
 flutter_native_splash:
   # Same as AppColors.lightBackground and AppColors.darkBackground
-  color: "#ffffff"
-  color_dark: "#121212"
-  image: assets/images/splash_logo.png
-  branding: assets/images/branding.png
-  branding_mode: bottom
+  color: "#F4F6FA"
+  color_dark: "#10141C"
+  image: branding/splash_logo.png
+  image_dark: branding/splash_logo_dark.png
   android: true
   ios: true
   web: false
   android_gravity: center
   ios_content_mode: center
   android_12:
-    color: "#ffffff"
-    color_dark: "#121212"
+    color: "#F4F6FA"
+    color_dark: "#10141C"
+    image: branding/splash_logo_android12.png
+    image_dark: branding/splash_logo_android12_dark.png
   fullscreen: false

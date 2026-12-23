@@ -8,7 +8,8 @@ A Flutter starter project focused on Clean Architecture, Riverpod, Firebase, mul
 
 - Clean Architecture and MVVM pattern utilizing Riverpod.
 - GoRouter navigation integrated with custom route guards and deep link support.
-- Atomic design system (atoms to organisms) with light, dark and device themes and design tokens.
+- Ready-made screens in light and dark: onboarding, login, sign-up, forgot password, home, search, notifications, profile, about and legal pages.
+- Atomic design system (atoms to organisms) in which one line changes the brand color of the whole app.
 - Built-in support for localization, onboarding flows, biometrics, and caching strategies (Hive, SharedPreferences, SecureStorage).
 - Opt-in service wrappers for Firebase Cloud Messaging, Remote Config, Analytics, and Performance Monitoring.
 - Multi-environment configurations using `.env` files (`main_dev`, `main_stg`, `main_prod`).
@@ -20,7 +21,7 @@ A Flutter starter project focused on Clean Architecture, Riverpod, Firebase, mul
 
 - **app/**: Contains the bootstrap logic (`AppBootstrap`), application lifecycle handlers, global Riverpod providers, and the router/guards configuration.
 - **core/**: Houses environment configurations (`Env`, `AppConfig`), networking implementations (Dio API client and interceptors), centralized error handling, dependency injection setup, and core services (analytics, push notifications, remote configuration, storage, biometrics, background tasks, etc.).
-- **features/**: Modular domain implementations (e.g., authentication, onboarding, home, settings, search). Each feature encompasses its own data, domain, and presentation layers along with corresponding Riverpod view models.
+- **features/**: Modular domain implementations (authentication, onboarding, home, tasks, search, notifications, settings). Each feature encompasses its own data, domain, and presentation layers along with corresponding Riverpod view models.
 - **shared/**: Contains the atomic design system and the shared pages (splash, not found).
 - **entrypoints**: Entry files `main.dart`, `main_dev.dart`, `main_stg.dart`, and `main_prod.dart` that load the respective `.env` files and execute the application bootstrap flow.
 
@@ -40,16 +41,15 @@ lib/
 └── main_prod.dart
 
 assets/
-├── animations/
 ├── icons/
-├── images/
 ├── translations/
 └── env/                 # .env.dev, .env.staging, .env.production (untracked)
 
+branding/                # Sources of the splash screen and app icon, not in the app
+
 test/
 ├── helpers/             # pumpApp, which starts the whole app in a test
-├── unit/                # Core, router and feature logic
-└── widget_test.dart
+└── unit/                # Core, router, pages and feature logic
 ```
 
 ---
@@ -62,7 +62,7 @@ test/
 - **Data Persistence**: Integrated with Hive, SharedPreferences, and SecureStorage for robust cache management.
 - **File Handling**: Downloading, uploading and managing files in the folders of the app.
 - **Performance & Monitoring**: Logging with export, background tasks, and application lifecycle management.
-- **UI/UX Infrastructure**: Dynamic theming, localization, splash screens, loading animations (Lottie), shimmer effects, cached images, auto-sizing text, and OTP input formatting.
+- **UI/UX Infrastructure**: Dynamic theming, localization, splash screens, illustrations drawn in the theme colors, shimmer effects, cached images, auto-sizing text, and OTP input formatting.
 
 ---
 
@@ -131,9 +131,14 @@ flutter run --flavor prod -t lib/main_prod.dart
 ### Make it yours
 
 - **App ID**: replace `com.example.flutter_starter_kit` in `android/app/build.gradle` (and the Kotlin package) and `com.example.flutterStarterKit` in the Xcode project.
-- **Splash screen**: replace `splash_logo.png` and `branding.png` in `assets/images`, set the light and dark background in `pubspec.yaml`, then run `dart run flutter_native_splash:create`.
+- **Name**: change `app_name` in `assets/translations`, `app_name` in `android/app/build.gradle`, and `DISPLAY_NAME` in the `.xcconfig` files in `ios`.
+- **Brand color**: change `appBrand` in `lib/shared/design_system/theme/app_brand.dart`. See [Themes](#themes).
+- **Logo**: `AppLogo` in `lib/shared/design_system/art/block_art.dart` draws the logo inside the app. Return your own image or SVG from it.
+- **Splash screen**: replace the `splash_logo` images in `branding`, set the light and dark background in `pubspec.yaml`, then run `dart run flutter_native_splash:create`.
+- **App icon**: replace `app_icon.png` and `app_icon_foreground.png` in `branding`, then see [App icon](#app-icon).
+- **Sample data**: tasks and notifications come from `SampleTaskRepository` and `SampleNotificationRepository`, which keep them in memory. Return your own repository from `taskRepositoryProvider` and `notificationRepositoryProvider`.
+- **Terms and privacy policy**: the texts in `assets/translations` (`terms_*` and `privacy_*`) are placeholders. Replace them before you publish.
 - **iOS device builds**: create `ios/Flutter/Signing.local.xcconfig` (untracked) with `DEVELOPMENT_TEAM = YOUR_TEAM_ID`.
-- **Colors**: change `AppColors.light` and `AppColors.dark`. See [Themes](#themes).
 - **Languages**: see [Languages](#languages).
 - **Android release builds**: they are signed with the debug key. Add your own signing config before you publish.
 - **API**: replace the mock calls in `AuthRepositoryImpl`. `AuthInterceptor` refreshes tokens with `POST /refresh`; change `refreshPath` if your API differs.
@@ -194,7 +199,7 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 | Networking | `dio`, `retrofit`, `json_serializable`, `connectivity_plus` |
 | Storage | `hive_ce`, `hive_ce_flutter`, `shared_preferences` |
 | Localization | `easy_localization` |
-| User Interface | `material_ui`, `google_fonts`, `shimmer`, `cached_network_image`, `flutter_svg`, `auto_size_text`, `lottie`, `pinput` |
+| User Interface | `material_ui`, `google_fonts`, `shimmer`, `cached_network_image`, `flutter_svg`, `auto_size_text`, `pinput` |
 | Firebase | `firebase_core`, `firebase_remote_config`, `firebase_messaging`, `firebase_analytics`, `firebase_performance` |
 | Infrastructure | `go_router`, `flutter_dotenv`, `workmanager`, `upgrader`, `flutter_local_notifications` |
 | Security | `local_auth`, `flutter_secure_storage` |
@@ -317,13 +322,29 @@ Further helper classes for rate limiting, request retries, and application lifec
 
 The user picks light, dark or the theme of the device in the settings.
 
-- Colors are defined once per theme in `lib/shared/design_system/theme/app_colors.dart`.
+- The neutral colors stay the same for every app. Only the brand color changes, in `lib/shared/design_system/theme/app_brand.dart`:
+  ```dart
+  const appBrand = AppBrand.emerald; // blue, emerald, violet, orange or rose
+  ```
+  For your own color, add an `AppBrand` there and to `AppBrand.values`. `test/unit/app/app_brand_test.dart` then checks that it is readable in both themes.
+- The font is Be Vietnam Pro, set in `app_typography.dart`. `google_fonts` downloads it on first use. To use it offline, add the font files to your assets, as the package describes.
+- Use the text styles of the theme, and `weight` to change the weight:
+  ```dart
+  Text('Total', style: context.text.titleLarge);
+  Text('Total', style: context.text.bodyLarge.weight(FontWeight.w600));
+  ```
+- In debug builds, **Profile > Components** shows every component on one page.
+- The other colors are in `app_colors.dart`.
 - Widgets read them from the active theme, so they work in both. Avoid fixed colors such as `Colors.white`:
   ```dart
   Icon(Icons.info, color: context.colors.primary);
   Icon(Icons.check, color: context.statusColors.success);
   ```
 - `test/unit/app/app_theme_test.dart` checks the text contrast of every page in both themes. Add your pages there.
+
+### App icon
+
+The kit does not include an icon generator. To create the icons for all platforms from `branding`, add [`flutter_launcher_icons`](https://pub.dev/packages/flutter_launcher_icons) to your dev dependencies, configure `image_path: branding/app_icon.png` and `adaptive_icon_foreground: branding/app_icon_foreground.png`, and run it.
 
 ### Languages
 
@@ -362,7 +383,7 @@ make build-ipa FLAVOR=prod
 
 - `test/helpers/pump_app.dart`: Starts the whole app with real translations, signed in or not.
 - `test/unit/`: Core, router and feature logic, with fakes for storage and the network.
-- `test/widget_test.dart`: Widget test example.
+- `test/unit/app/app_list_tile_test.dart`: Test of a single widget.
 
 ```bash
 flutter test
@@ -374,6 +395,3 @@ flutter test
 
 This project is licensed under the [MIT License](LICENSE).
 Contributions are welcome. Please run `make hooks` once, and make sure documentation strings are maintained when issuing pull requests.
-
----
-vanhuy-30

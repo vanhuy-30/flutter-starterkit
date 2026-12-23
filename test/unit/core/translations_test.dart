@@ -23,7 +23,15 @@ void main() {
               .map((match) => match[0]!)
               .toSet();
       for (final key in english.keys) {
-        if (english[key] is! String) continue;
+        if (english[key] case final Map<String, dynamic> plural) {
+          // A missing form would show the English text.
+          expect(
+            (translations[key] as Map<String, dynamic>).keys,
+            containsAll(plural.keys),
+            reason: key,
+          );
+          continue;
+        }
         expect(
           placeholders(translations[key]),
           placeholders(english[key]),

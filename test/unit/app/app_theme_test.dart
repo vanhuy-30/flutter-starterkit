@@ -10,7 +10,6 @@ import 'package:flutter_starter_kit/shared/design_system/atoms/badges/status_bad
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_text_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_form_field.dart';
-import 'package:flutter_starter_kit/shared/design_system/molecules/app_info_card.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_list_tile.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_step_item.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_theme.dart';
@@ -24,9 +23,17 @@ void main() {
   const pages = {
     Routes.login: false,
     Routes.register: false,
+    Routes.forgotPassword: false,
+    Routes.terms: false,
+    Routes.privacy: false,
     Routes.home: true,
+    '/home/task/sample_3': true,
     Routes.search: true,
     Routes.settings: true,
+    Routes.editProfile: true,
+    Routes.notifications: true,
+    Routes.about: true,
+    Routes.components: true,
     '/unknown': true,
   };
 
@@ -59,15 +66,33 @@ void main() {
       _expectBackground(tester, brightness);
       await expectLater(tester, meetsGuideline(textContrastGuideline));
 
-      await tester.tap(find.text('Next'));
+      await tester.tap(find.text('Skip'));
       await settle(tester);
-      await tester.tap(find.text('User Interface'));
+      await tester.tap(find.text('Work'));
       await settle(tester);
 
       _expectBackground(tester, brightness);
       await expectLater(tester, meetsGuideline(textContrastGuideline));
     });
   }
+
+  // A small phone with large text, in the language with the longer words.
+  pages.forEach((page, signedIn) {
+    testWidgets('$page fits on a small phone', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final router = await pumpApp(
+        tester,
+        signedIn: signedIn,
+        savedLanguage: 'vi',
+        size: const Size(320, 568),
+      );
+      router.go(page);
+      await settle(tester);
+
+      expect(tester.takeException(), isNull);
+    });
+  });
 
   testWidgets('choosing dark mode changes the app and is remembered', (
     tester,
@@ -79,7 +104,7 @@ void main() {
 
     await tester.tap(find.text('Theme'));
     await settle(tester);
-    await tester.tap(find.text('Dark Mode'));
+    await tester.tap(find.text('Dark'));
     await settle(tester);
 
     _expectBackground(tester, Brightness.dark);
@@ -111,20 +136,25 @@ void main() {
                 ],
                 const AppTag(text: 'Filled'),
                 const AppTag(text: 'Outlined', outlined: true),
-                const AppInfoCard(
-                  title: 'Card',
-                  subtitle: 'Subtitle',
-                  description: 'Description',
-                ),
                 const AppListTile(title: 'Row', subtitle: 'Subtitle'),
                 const AppListTile(title: 'Selected', selected: true),
+                const AppListTile(
+                  title: 'Destructive',
+                  icon: Icons.delete,
+                  isDestructive: true,
+                ),
                 for (final state in AppStepState.values)
                   AppStepItem(title: state.name, subtitle: 's', state: state),
                 const AppErrorMessage(message: 'Error'),
                 const AppEmptyState(message: 'Empty', description: 'Nothing'),
                 const AppSectionHeader(title: 'Section', subtitle: 'Subtitle'),
                 const AppCircularAvatar(name: 'Ann'),
-                AppButton(text: 'Button', onPressed: () {}),
+                for (final variant in AppButtonVariant.values)
+                  AppButton(
+                    text: variant.name,
+                    variant: variant,
+                    onPressed: () {},
+                  ),
                 AppTextButton(label: 'Text button', onPressed: () {}),
                 AppFormField(
                   label: 'Label',

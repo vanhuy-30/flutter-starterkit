@@ -8,8 +8,21 @@ import 'package:go_router/go_router.dart';
 class RouteGuard {
   static const _fromParam = 'from';
 
-  /// Pages that need a signed-in user. Add your own pages here.
-  static const _protectedRoutes = {Routes.home, Routes.search, Routes.settings};
+  /// Pages that need a signed-in user, with all pages below them. Add your own
+  /// pages here.
+  static const _protectedRoutes = {
+    Routes.home,
+    Routes.search,
+    Routes.settings,
+    Routes.notifications,
+  };
+
+  /// Pages that a signed-in user has no use for.
+  static const _guestRoutes = {
+    Routes.login,
+    Routes.register,
+    Routes.forgotPassword,
+  };
 
   final Ref _ref;
 
@@ -42,14 +55,13 @@ class RouteGuard {
 
     if (!auth.isAuthenticated) {
       final needsLogin =
-          location == Routes.onboarding || _protectedRoutes.contains(location);
+          location == Routes.onboarding ||
+          _protectedRoutes.any(
+            (route) => location == route || location.startsWith('$route/'),
+          );
       return needsLogin ? Routes.login : null;
     }
 
-    if (location == Routes.login || location == Routes.register) {
-      return Routes.home;
-    }
-
-    return null;
+    return _guestRoutes.contains(location) ? Routes.home : null;
   }
 }

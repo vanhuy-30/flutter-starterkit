@@ -30,9 +30,9 @@ class AppDialog {
             child: Text(cancelText ?? context.tr('cancel')),
           ),
           TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: isDestructive ? context.colors.error : null,
-            ),
+            style: isDestructive
+                ? TextButton.styleFrom(foregroundColor: context.colors.error)
+                : null,
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(confirmText ?? context.tr('confirm')),
           ),

@@ -1,9 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_starter_kit/core/utils/validators.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/text_fields/app_text_field.dart';
-import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Text field with an optional [label] above it.
@@ -17,6 +16,8 @@ class AppFormField extends StatelessWidget {
   final bool obscureText;
   final TextInputType keyboardType;
   final TextInputAction? textInputAction;
+  final TextCapitalization textCapitalization;
+  final Iterable<String>? autofillHints;
   final VoidCallback? onTap;
   final bool readOnly;
   final bool enabled;
@@ -41,6 +42,8 @@ class AppFormField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType = TextInputType.text,
     this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.autofillHints,
     this.onTap,
     this.readOnly = false,
     this.enabled = true,
@@ -61,20 +64,20 @@ class AppFormField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null) ...[
-          AppText(label!, fontWeight: FontWeight.w500),
+          Text(label!, style: context.text.titleSmall),
           const SizedBox(height: 8),
         ],
         AppTextField(
           hintText: hintText,
           controller: controller,
           validator: validator,
-          prefixIcon: icon == null
-              ? null
-              : AppIcon(icon: icon, color: context.colors.primary),
+          prefixIcon: icon == null ? null : Icon(icon),
           suffixIcon: suffixIcon,
           obscureText: obscureText,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
+          textCapitalization: textCapitalization,
+          autofillHints: autofillHints,
           onTap: onTap,
           readOnly: readOnly,
           enabled: enabled,
@@ -118,6 +121,7 @@ class AppEmailField extends StatelessWidget {
       validator: validator ?? Validators.validateEmail,
       icon: AppIcons.emailOutlined,
       keyboardType: TextInputType.emailAddress,
+      autofillHints: const [AutofillHints.email],
       textInputAction: TextInputAction.next,
       enabled: enabled,
       errorText: errorText,
@@ -150,6 +154,8 @@ class AppNameField extends StatelessWidget {
       validator: validator ?? Validators.validateName,
       icon: AppIcons.profileOutlined,
       keyboardType: TextInputType.name,
+      textCapitalization: TextCapitalization.words,
+      autofillHints: const [AutofillHints.name],
       textInputAction: TextInputAction.next,
       enabled: enabled,
       errorText: errorText,
@@ -182,6 +188,7 @@ class AppPhoneField extends StatelessWidget {
       validator: validator ?? Validators.validatePhone,
       icon: AppIcons.phoneOutlined,
       keyboardType: TextInputType.phone,
+      autofillHints: const [AutofillHints.telephoneNumber],
       textInputAction: TextInputAction.next,
       enabled: enabled,
       errorText: errorText,
@@ -195,6 +202,9 @@ class AppPasswordField extends StatefulWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final TextInputAction textInputAction;
+
+  /// Use [AutofillHints.newPassword] where the user picks a password.
+  final String autofillHint;
   final bool enabled;
   final String? helperText;
   final String? errorText;
@@ -206,6 +216,7 @@ class AppPasswordField extends StatefulWidget {
     required this.controller,
     this.validator,
     this.textInputAction = TextInputAction.done,
+    this.autofillHint = AutofillHints.password,
     this.enabled = true,
     this.helperText,
     this.errorText,
@@ -229,14 +240,12 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
       icon: AppIcons.lockOutlined,
       suffixIcon: IconButton(
         tooltip: context.tr(_obscureText ? 'show_password' : 'hide_password'),
-        icon: AppIcon(
-          icon: _obscureText ? AppIcons.visibilityOff : AppIcons.visibility,
-          color: context.colors.onSurfaceVariant,
-        ),
+        icon: Icon(_obscureText ? AppIcons.visibilityOff : AppIcons.visibility),
         onPressed: () => setState(() => _obscureText = !_obscureText),
       ),
       obscureText: _obscureText,
       textInputAction: widget.textInputAction,
+      autofillHints: [widget.autofillHint],
       enabled: widget.enabled,
       helperText: widget.helperText,
       errorText: widget.errorText,
@@ -273,10 +282,7 @@ class AppSearchField extends StatelessWidget {
             ? null
             : IconButton(
                 tooltip: context.tr('clear'),
-                icon: AppIcon(
-                  icon: AppIcons.clear,
-                  color: context.colors.onSurfaceVariant,
-                ),
+                icon: const Icon(AppIcons.clear),
                 onPressed: () {
                   controller.clear();
                   onChanged?.call('');

@@ -1,5 +1,6 @@
 import 'package:flutter_starter_kit/shared/design_system/atoms/badges/badge_variant.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Count in a pill, such as the number of unread messages. Hidden at zero.
@@ -27,11 +28,9 @@ class CounterBadge extends StatelessWidget {
       ),
       child: Text(
         count > maxCount ? '$maxCount+' : '$count',
-        style: TextStyle(
-          color: context.colors.surface,
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-        ),
+        style: context.text.labelSmall
+            .weight(FontWeight.w600)
+            .tint(context.colors.surface),
       ),
     );
   }

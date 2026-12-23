@@ -1,14 +1,11 @@
+import 'package:flutter_starter_kit/shared/design_system/art/block_art.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_starter_kit/shared/assets/images.dart';
 
 /// Shown while the saved session loads. The router decides what comes next.
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(child: Image.asset(splashLogo, width: 100, height: 100)),
-    );
-  }
+  Widget build(BuildContext context) =>
+      const Scaffold(body: Center(child: AppLogo(size: 120)));
 }
