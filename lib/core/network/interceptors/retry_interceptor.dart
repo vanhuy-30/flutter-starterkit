@@ -4,13 +4,16 @@ import 'package:flutter/foundation.dart';
 import '../../services/retry_service.dart';
 
 class RetryInterceptor extends Interceptor {
+  final Dio _dio;
   final RetryService _retryService;
   final RetryPolicy _defaultPolicy;
 
   RetryInterceptor({
+    required Dio dio,
     RetryService? retryService,
     RetryPolicy? defaultPolicy,
-  })  : _retryService = retryService ?? RetryService(),
+  })  : _dio = dio,
+        _retryService = retryService ?? RetryService(),
         _defaultPolicy = defaultPolicy ?? const RetryPolicy();
 
   @override
@@ -40,7 +43,7 @@ class RetryInterceptor extends Interceptor {
 
         // Retry request
         try {
-          final response = await _retryRequest(err.requestOptions);
+          final response = await _dio.fetch<dynamic>(err.requestOptions);
           handler.resolve(response);
           return;
         } on DioException catch (e) {
@@ -73,28 +76,5 @@ class RetryInterceptor extends Interceptor {
         err.type == DioExceptionType.receiveTimeout ||
         err.type == DioExceptionType.sendTimeout ||
         err.type == DioExceptionType.connectionError;
-  }
-
-  Future<Response<dynamic>> _retryRequest(RequestOptions requestOptions) async {
-    final options = Options(
-      method: requestOptions.method,
-      headers: requestOptions.headers,
-      extra: requestOptions.extra,
-      validateStatus: requestOptions.validateStatus,
-      receiveDataWhenStatusError: requestOptions.receiveDataWhenStatusError,
-      followRedirects: requestOptions.followRedirects,
-      maxRedirects: requestOptions.maxRedirects,
-      responseType: requestOptions.responseType,
-      contentType: requestOptions.contentType,
-      receiveTimeout: requestOptions.receiveTimeout,
-      sendTimeout: requestOptions.sendTimeout,
-    );
-
-    return Dio().request<dynamic>(
-      requestOptions.path,
-      data: requestOptions.data,
-      queryParameters: requestOptions.queryParameters,
-      options: options,
-    );
   }
 }

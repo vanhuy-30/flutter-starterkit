@@ -103,7 +103,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                               .read(loginNotifierProvider.notifier)
                               .loginWithFacebook();
                         },
-                        onSignUp: () => context.push(Routes.register),
+                        onSignUp: () {
+                          // Both pages show the shared auth error.
+                          ref.read(authNotifierProvider.notifier).clearError();
+                          context.push(Routes.register);
+                        },
                         isLoading: loginState.isLoading,
                         errorMessage: loginState.error,
                       ),

@@ -89,7 +89,6 @@ dependencies:
 
   # security
   flutter_secure_storage: ^9.0.0
-  crypto: ^3.0.3
   jwt_decoder: ^2.0.1
   local_auth: ^2.1.8
 
@@ -100,7 +99,7 @@ dependencies:
   app_links: ^6.4.0
 
   # background tasks
-  workmanager: ^0.5.2
+  workmanager: ^0.7.0
 
   # app update
   upgrader: ^11.3.1

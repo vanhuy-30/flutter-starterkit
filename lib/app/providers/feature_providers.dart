@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/providers/core_providers.dart';
 import 'package:flutter_starter_kit/core/di/di_providers.dart';
@@ -44,7 +46,11 @@ final authNotifierProvider =
     StateNotifierProvider<AuthNotifier, AuthState>((ref) {
   final authRepository = ref.watch(authRepositoryProvider);
   final secureStorage = ref.watch(secureStorageServiceProvider);
-  return AuthNotifier(authRepository, secureStorage);
+  final notifier = AuthNotifier(authRepository, secureStorage);
+  ref.listen(sessionExpiredProvider, (_, __) {
+    unawaited(notifier.clearAuthenticationState());
+  });
+  return notifier;
 });
 
 final isAuthenticatedProvider = Provider<bool>((ref) {

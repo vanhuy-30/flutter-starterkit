@@ -57,7 +57,7 @@ class _MyAppState extends ConsumerState<MyApp> {
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: themeState.themeMode,
-        routerConfig: appRouter,
+        routerConfig: ref.watch(appRouterProvider),
         localizationsDelegates: context.localizationDelegates,
         supportedLocales: context.supportedLocales,
         locale: languageState.currentLocale,

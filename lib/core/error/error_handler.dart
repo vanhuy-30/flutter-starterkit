@@ -45,9 +45,8 @@ class ErrorHandler {
 
   /// Convert AppException to corresponding Failure
   static Failure _convertAppExceptionToFailure(AppException exception) {
-    switch (exception.runtimeType) {
-      case ServerException _:
-        final serverEx = exception as ServerException;
+    switch (exception) {
+      case final ServerException serverEx:
         return ServerFailure(
           message: serverEx.message,
           code: serverEx.code,
@@ -55,8 +54,7 @@ class ErrorHandler {
           endpoint: serverEx.endpoint,
           data: serverEx.data,
         );
-      case NetworkException _:
-        final networkEx = exception as NetworkException;
+      case final NetworkException networkEx:
         return NetworkFailure(
           message: networkEx.message,
           code: networkEx.code,
@@ -64,8 +62,7 @@ class ErrorHandler {
           timeout: networkEx.timeout,
           data: networkEx.data,
         );
-      case CacheException _:
-        final cacheEx = exception as CacheException;
+      case final CacheException cacheEx:
         return CacheFailure(
           message: cacheEx.message,
           code: cacheEx.code,
@@ -73,16 +70,14 @@ class ErrorHandler {
           operation: cacheEx.operation,
           data: cacheEx.data,
         );
-      case ValidationException _:
-        final validationEx = exception as ValidationException;
+      case final ValidationException validationEx:
         return ValidationFailure(
           message: validationEx.message,
           code: validationEx.code,
           fieldErrors: validationEx.fieldErrors,
           data: validationEx.data,
         );
-      case AuthenticationException _:
-        final authEx = exception as AuthenticationException;
+      case final AuthenticationException authEx:
         return AuthenticationFailure(
           message: authEx.message,
           code: authEx.code,
@@ -90,8 +85,7 @@ class ErrorHandler {
           refreshToken: authEx.refreshToken,
           data: authEx.data,
         );
-      case AuthorizationException _:
-        final authzEx = exception as AuthorizationException;
+      case final AuthorizationException authzEx:
         return AuthorizationFailure(
           message: authzEx.message,
           code: authzEx.code,
@@ -99,8 +93,7 @@ class ErrorHandler {
           userRole: authzEx.userRole,
           data: authzEx.data,
         );
-      case TimeoutException _:
-        final timeoutEx = exception as TimeoutException;
+      case final TimeoutException timeoutEx:
         return TimeoutFailure(
           message: timeoutEx.message,
           code: timeoutEx.code,
@@ -108,8 +101,7 @@ class ErrorHandler {
           endpoint: timeoutEx.endpoint,
           data: timeoutEx.data,
         );
-      case NotFoundException _:
-        final notFoundEx = exception as NotFoundException;
+      case final NotFoundException notFoundEx:
         return NotFoundFailure(
           message: notFoundEx.message,
           code: notFoundEx.code,
@@ -119,8 +111,7 @@ class ErrorHandler {
         );
       case NoInternetException _:
         return const NoInternetFailure();
-      case ParsingException _:
-        final parsingEx = exception as ParsingException;
+      case final ParsingException parsingEx:
         return ParsingFailure(
           message: parsingEx.message,
           code: parsingEx.code,
@@ -268,7 +259,7 @@ class ErrorHandler {
 
   /// Get user-friendly error message
   static String getErrorMessage(Failure failure) {
-    switch (failure.runtimeType) {
+    switch (failure) {
       case NoInternetFailure _:
         return 'Please check your internet connection';
       case TimeoutFailure _:
@@ -292,7 +283,7 @@ class ErrorHandler {
 
   /// Check if error is retryable
   static bool isRetryable(Failure failure) {
-    switch (failure.runtimeType) {
+    switch (failure) {
       case NetworkFailure _:
       case TimeoutFailure _:
       case ServerFailure _:

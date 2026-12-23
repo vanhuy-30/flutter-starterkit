@@ -55,8 +55,10 @@ Environment get currentEnvironment {
   switch (envString) {
     case 'dev':
       return Environment.dev;
+    case 'stg':
     case 'staging':
       return Environment.staging;
+    case 'prod':
     case 'production':
       return Environment.production;
     default:
