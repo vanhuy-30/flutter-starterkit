@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_form_field.dart';
 import 'package:flutter_starter_kit/shared/design_system/organisms/app_form.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
@@ -44,8 +44,10 @@ class _RegisterFormState extends State<RegisterForm> {
   }
 
   String? _validateConfirmPassword(String? value) {
-    return Validators.validateConfirmPassword(value,
-        password: _passwordController.text);
+    return Validators.validateConfirmPassword(
+      value,
+      password: _passwordController.text,
+    );
   }
 
   Future<void> _handleSubmit(Map<String, String> data) async {
@@ -78,7 +80,8 @@ class _RegisterFormState extends State<RegisterForm> {
               color: AppColors.errorColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                  color: AppColors.errorColor.withValues(alpha: 0.3)),
+                color: AppColors.errorColor.withValues(alpha: 0.3),
+              ),
             ),
             child: AppText(
               widget.errorMessage!,
@@ -141,14 +144,8 @@ class _RegisterFormState extends State<RegisterForm> {
             const SizedBox(height: 16),
           ],
           children: [
-            AppNameField(
-              label: 'Name',
-              controller: _nameController,
-            ),
-            AppEmailField(
-              label: 'Email Address',
-              controller: _emailController,
-            ),
+            AppNameField(label: 'Name', controller: _nameController),
+            AppEmailField(label: 'Email Address', controller: _emailController),
             AppPasswordField(
               label: 'Password',
               controller: _passwordController,

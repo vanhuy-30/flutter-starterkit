@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -108,10 +108,7 @@ class AppSocialLoginButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           backgroundColor: backgroundColor ?? Colors.white,
           foregroundColor: textColor ?? AppColors.textPrimaryColor,
-          side: const BorderSide(
-            color: AppColors.borderColor,
-            width: 1,
-          ),
+          side: const BorderSide(color: AppColors.borderColor, width: 1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),

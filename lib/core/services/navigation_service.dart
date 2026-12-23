@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
 import 'package:flutter_starter_kit/app/routes/route_guard.dart';
 import 'package:go_router/go_router.dart';
@@ -67,10 +67,7 @@ class NavigationService {
     Map<String, String> queryParams, {
     Object? extra,
   }) {
-    final uri = Uri(
-      path: route,
-      queryParameters: queryParams,
-    );
+    final uri = Uri(path: route, queryParameters: queryParams);
     push(context, uri.toString(), extra: extra);
   }
 

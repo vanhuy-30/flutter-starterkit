@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/features/auth/domain/models/login_request.dart';
 import 'package:flutter_starter_kit/features/auth/presentation/state/auth_notifier.dart';
 import 'package:flutter_starter_kit/features/auth/presentation/state/auth_providers.dart';
@@ -40,15 +41,15 @@ class LoginNotifier extends StateNotifier<LoginState> {
   final Ref _ref;
 
   LoginNotifier(this._ref)
-      : super(LoginState(
+    : super(
+        LoginState(
           usernameController: TextEditingController(),
           passwordController: TextEditingController(),
-        ));
+        ),
+      );
 
   void togglePasswordVisibility() {
-    state = state.copyWith(
-      obscurePassword: !state.obscurePassword,
-    );
+    state = state.copyWith(obscurePassword: !state.obscurePassword);
   }
 
   Future<void> login() async {
@@ -98,5 +99,5 @@ class LoginNotifier extends StateNotifier<LoginState> {
 // autoDispose so that the typed password does not outlive the login page.
 final loginNotifierProvider =
     StateNotifierProvider.autoDispose<LoginNotifier, LoginState>((ref) {
-  return LoginNotifier(ref);
-});
+      return LoginNotifier(ref);
+    });

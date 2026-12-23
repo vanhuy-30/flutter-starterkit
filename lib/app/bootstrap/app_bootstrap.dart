@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:ui';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,9 +17,7 @@ import 'package:flutter_starter_kit/core/services/preferences_service.dart';
 
 /// Bootstrap class to handle app initialization
 class AppBootstrap {
-  static Future<void> run({
-    required String envFile,
-  }) async {
+  static Future<void> run({required String envFile}) async {
     final logger = CodeQualityService();
 
     FlutterError.onError = (FlutterErrorDetails details) {
@@ -30,47 +29,47 @@ class AppBootstrap {
       FlutterError.presentError(details);
     };
 
-    PlatformDispatcher.instance.onError =
-        (Object error, StackTrace stackTrace) {
-      logger.logError(
-        'Unhandled platform dispatcher error',
-        error,
-        stackTrace,
-      );
+    PlatformDispatcher
+        .instance
+        .onError = (Object error, StackTrace stackTrace) {
+      logger.logError('Unhandled platform dispatcher error', error, stackTrace);
       return true;
     };
 
-    await runZonedGuarded(() async {
-      try {
-        // Load environment variables
-        await dotenv.load(fileName: envFile);
-        configureAppConfig();
+    await runZonedGuarded(
+      () async {
+        try {
+          // Load environment variables
+          await dotenv.load(fileName: envFile);
+          configureAppConfig();
 
-        // Initialize app
-        await AppInitializer.initialize();
+          // Initialize app
+          await AppInitializer.initialize();
 
-        // Initialize localization
-        await EasyLocalization.ensureInitialized();
+          // Initialize localization
+          await EasyLocalization.ensureInitialized();
 
-        // Initialize services
-        await _initializeServices();
+          // Initialize services
+          await _initializeServices();
 
-        // Run the app
-        runApp(_buildApp());
-      } catch (e, stackTrace) {
-        // Handle initialization errors
-        logger.logError('App initialization failed', e, stackTrace);
-        runApp(
-          _buildErrorApp(
-            kDebugMode
-                ? '$e\n\nIf $envFile is missing, run "make setup".'
-                : 'Application failed to start.',
-          ),
-        );
-      }
-    }, (Object error, StackTrace stackTrace) {
-      logger.logError('Uncaught zone error', error, stackTrace);
-    });
+          // Run the app
+          runApp(_buildApp());
+        } catch (e, stackTrace) {
+          // Handle initialization errors
+          logger.logError('App initialization failed', e, stackTrace);
+          runApp(
+            _buildErrorApp(
+              kDebugMode
+                  ? '$e\n\nIf $envFile is missing, run "make setup".'
+                  : 'Application failed to start.',
+            ),
+          );
+        }
+      },
+      (Object error, StackTrace stackTrace) {
+        logger.logError('Uncaught zone error', error, stackTrace);
+      },
+    );
   }
 
   static Future<void> _initializeServices() async {

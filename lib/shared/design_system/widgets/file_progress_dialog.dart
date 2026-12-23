@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 class FileProgressDialog extends StatelessWidget {
@@ -42,10 +42,7 @@ class FileProgressDialog extends StatelessWidget {
       ),
       actions: [
         if (onCancel != null)
-          TextButton(
-            onPressed: onCancel,
-            child: Text('cancel'.tr()),
-          ),
+          TextButton(onPressed: onCancel, child: Text('cancel'.tr())),
       ],
     );
   }

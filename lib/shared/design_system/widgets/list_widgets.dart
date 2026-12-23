@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -52,7 +52,8 @@ class AppListItem extends StatelessWidget {
               maxFontSize: 14,
             )
           : null,
-      trailing: trailing ??
+      trailing:
+          trailing ??
           (showArrow ? const AppIcon(icon: AppIcons.arrowForwardIos) : null),
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -104,7 +105,7 @@ class AppSwitchItem extends StatelessWidget {
       trailing: Switch(
         value: value,
         onChanged: onChanged,
-        activeColor: AppColors.primaryColor,
+        activeThumbColor: AppColors.primaryColor,
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     );
@@ -197,11 +198,14 @@ class AppMenuItem extends StatelessWidget {
         color: titleColor ?? AppColors.textPrimaryColor,
         fontWeight: FontWeight.w500,
       ),
-      trailing: trailing ??
+      trailing:
+          trailing ??
           (badgeCount != null && badgeCount! > 0
               ? Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.primaryColor,
                     borderRadius: BorderRadius.circular(12),

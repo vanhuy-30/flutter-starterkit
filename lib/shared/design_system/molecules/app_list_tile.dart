@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
@@ -51,7 +51,8 @@ class AppListTile extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     return Material(
-      color: backgroundColor ??
+      color:
+          backgroundColor ??
           (selected
               ? (selectedColor ?? AppColors.primaryColor.withValues(alpha: 0.1))
               : (isDark ? AppColors.darkSurface : Colors.white)),
@@ -59,7 +60,8 @@ class AppListTile extends StatelessWidget {
         onTap: enabled ? onTap : null,
         onLongPress: enabled ? onLongPress : null,
         child: Container(
-          padding: contentPadding ??
+          padding:
+              contentPadding ??
               EdgeInsets.symmetric(
                 horizontal: 16,
                 vertical: minVerticalPadding ?? (dense ? 8 : 16),
@@ -86,10 +88,7 @@ class AppListTile extends StatelessWidget {
   Widget _buildDefaultTile() {
     return Row(
       children: [
-        if (leading != null) ...[
-          leading!,
-          const SizedBox(width: 16),
-        ],
+        if (leading != null) ...[leading!, const SizedBox(width: 16)],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,10 +111,7 @@ class AppListTile extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) ...[
-          const SizedBox(width: 16),
-          trailing!,
-        ],
+        if (trailing != null) ...[const SizedBox(width: 16), trailing!],
       ],
     );
   }
@@ -123,10 +119,7 @@ class AppListTile extends StatelessWidget {
   Widget _buildCompactTile() {
     return Row(
       children: [
-        if (leading != null) ...[
-          leading!,
-          const SizedBox(width: 12),
-        ],
+        if (leading != null) ...[leading!, const SizedBox(width: 12)],
         Expanded(
           child: AppText(
             title,
@@ -136,7 +129,7 @@ class AppListTile extends StatelessWidget {
                 : AppColors.textSecondaryColor,
           ),
         ),
-        if (trailing != null) trailing!,
+        ?trailing,
       ],
     );
   }
@@ -144,10 +137,7 @@ class AppListTile extends StatelessWidget {
   Widget _buildAvatarTile() {
     return Row(
       children: [
-        if (leading != null) ...[
-          leading!,
-          const SizedBox(width: 16),
-        ],
+        if (leading != null) ...[leading!, const SizedBox(width: 16)],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,10 +160,7 @@ class AppListTile extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) ...[
-          const SizedBox(width: 16),
-          trailing!,
-        ],
+        if (trailing != null) ...[const SizedBox(width: 16), trailing!],
       ],
     );
   }
@@ -181,10 +168,7 @@ class AppListTile extends StatelessWidget {
   Widget _buildSwitchTile() {
     return Row(
       children: [
-        if (leading != null) ...[
-          leading!,
-          const SizedBox(width: 16),
-        ],
+        if (leading != null) ...[leading!, const SizedBox(width: 16)],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,10 +191,7 @@ class AppListTile extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) ...[
-          const SizedBox(width: 16),
-          trailing!,
-        ],
+        if (trailing != null) ...[const SizedBox(width: 16), trailing!],
       ],
     );
   }
@@ -247,7 +228,8 @@ class AppSettingsTile extends StatelessWidget {
         color: iconColor ?? AppColors.primaryColor,
         size: 24,
       ),
-      trailing: trailing ??
+      trailing:
+          trailing ??
           (showArrow
               ? const AppIcon(
                   icon: Icons.arrow_forward_ios,
@@ -294,7 +276,8 @@ class AppProfileTile extends StatelessWidget {
               )
             : null,
       ),
-      trailing: trailing ??
+      trailing:
+          trailing ??
           const AppIcon(
             icon: Icons.arrow_forward_ios,
             size: 16,
@@ -339,10 +322,11 @@ class _AppSwitchTileState extends State<AppSwitchTile> {
       trailing: Switch(
         value: widget.value,
         onChanged: widget.enabled ? widget.onChanged : null,
-        activeColor: AppColors.primaryColor,
+        activeThumbColor: AppColors.primaryColor,
       ),
-      onTap:
-          widget.enabled ? () => widget.onChanged?.call(!widget.value) : null,
+      onTap: widget.enabled
+          ? () => widget.onChanged?.call(!widget.value)
+          : null,
       variant: AppListTileVariant.switchTile,
     );
   }
@@ -398,9 +382,4 @@ class AppMenuTile extends StatelessWidget {
 }
 
 /// List tile variants
-enum AppListTileVariant {
-  defaultTile,
-  compactTile,
-  avatarTile,
-  switchTile,
-}
+enum AppListTileVariant { defaultTile, compactTile, avatarTile, switchTile }

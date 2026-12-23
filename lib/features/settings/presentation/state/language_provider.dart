@@ -1,5 +1,7 @@
 import 'dart:ui';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/app/providers/app_providers.dart';
 import 'package:flutter_starter_kit/core/services/preferences_service.dart';
 import 'package:flutter_starter_kit/core/utils/extensions.dart';
@@ -23,15 +25,9 @@ class LanguageState {
   final Locale currentLocale;
   final bool isLoading;
 
-  const LanguageState({
-    required this.currentLocale,
-    this.isLoading = false,
-  });
+  const LanguageState({required this.currentLocale, this.isLoading = false});
 
-  LanguageState copyWith({
-    Locale? currentLocale,
-    bool? isLoading,
-  }) {
+  LanguageState copyWith({Locale? currentLocale, bool? isLoading}) {
     return LanguageState(
       currentLocale: currentLocale ?? this.currentLocale,
       isLoading: isLoading ?? this.isLoading,
@@ -44,20 +40,15 @@ class LanguageNotifier extends StateNotifier<LanguageState> {
   final PreferencesService _preferencesService;
 
   LanguageNotifier(this._preferencesService)
-      : super(
-          LanguageState(
-            currentLocale:
-                _preferencesService.getLocale() ?? const Locale('en'),
-          ),
-        );
+    : super(
+        LanguageState(
+          currentLocale: _preferencesService.getLocale() ?? const Locale('en'),
+        ),
+      );
 
   // Available languages
   static const List<LanguageModel> availableLanguages = [
-    LanguageModel(
-      locale: Locale('en'),
-      name: 'English',
-      flagPath: englandFlag,
-    ),
+    LanguageModel(locale: Locale('en'), name: 'English', flagPath: englandFlag),
     LanguageModel(
       locale: Locale('vi'),
       name: 'Vietnamese',
@@ -84,10 +75,7 @@ class LanguageNotifier extends StateNotifier<LanguageState> {
       await _preferencesService.setLocale(newLocale);
 
       // Update state
-      state = state.copyWith(
-        currentLocale: newLocale,
-        isLoading: false,
-      );
+      state = state.copyWith(currentLocale: newLocale, isLoading: false);
     } catch (e) {
       // Handle error
       state = state.copyWith(isLoading: false);
@@ -110,7 +98,8 @@ class LanguageNotifier extends StateNotifier<LanguageState> {
       final deviceLocale = PlatformDispatcher.instance.locale;
       final supportedLocale = availableLanguages
           .where(
-              (lang) => lang.locale.languageCode == deviceLocale.languageCode)
+            (lang) => lang.locale.languageCode == deviceLocale.languageCode,
+          )
           .toList()
           .firstOrNull;
 
@@ -122,11 +111,12 @@ class LanguageNotifier extends StateNotifier<LanguageState> {
 }
 
 /// Language provider
-final languageProvider =
-    StateNotifierProvider<LanguageNotifier, LanguageState>((ref) {
-  final preferencesService = ref.watch(preferencesServiceProvider);
-  return LanguageNotifier(preferencesService);
-});
+final languageProvider = StateNotifierProvider<LanguageNotifier, LanguageState>(
+  (ref) {
+    final preferencesService = ref.watch(preferencesServiceProvider);
+    return LanguageNotifier(preferencesService);
+  },
+);
 
 /// Current language model provider
 final currentLanguageProvider = Provider<LanguageModel>((ref) {

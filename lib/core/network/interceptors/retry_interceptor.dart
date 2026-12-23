@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+
 import '../../services/retry_service.dart';
 
 class RetryInterceptor extends Interceptor {
@@ -9,12 +11,11 @@ class RetryInterceptor extends Interceptor {
   final RetryPolicy _defaultPolicy;
 
   RetryInterceptor({
-    required Dio dio,
+    required this._dio,
     RetryService? retryService,
     RetryPolicy? defaultPolicy,
-  })  : _dio = dio,
-        _retryService = retryService ?? RetryService(),
-        _defaultPolicy = defaultPolicy ?? const RetryPolicy();
+  }) : _retryService = retryService ?? RetryService(),
+       _defaultPolicy = defaultPolicy ?? const RetryPolicy();
 
   @override
   Future<void> onError(

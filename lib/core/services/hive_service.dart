@@ -1,5 +1,6 @@
 import 'package:flutter_starter_kit/features/auth/data/models/user_model.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:flutter_starter_kit/hive_registrar.g.dart';
+import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
 class HiveService {
   static final HiveService _instance = HiveService._internal();
@@ -15,7 +16,7 @@ class HiveService {
   /// initial Hive
   Future<void> init() async {
     await Hive.initFlutter();
-    Hive.registerAdapter(UserModelAdapter());
+    Hive.registerAdapters();
 
     if (!Hive.isBoxOpen(userBoxName)) {
       await Hive.openBox<UserModel>(userBoxName);

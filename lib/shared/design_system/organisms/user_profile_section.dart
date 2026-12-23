@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_info_card.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_list_tile.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
@@ -141,19 +141,17 @@ class UserProfileSection extends StatelessWidget {
           ),
         ],
 
-        ...profileItems.map((item) => Column(
-              children: [
-                const Divider(height: 1),
-                _buildProfileItem(item),
-              ],
-            )),
+        ...profileItems.map(
+          (item) => Column(
+            children: [const Divider(height: 1), _buildProfileItem(item)],
+          ),
+        ),
 
-        ...actions.map((action) => Column(
-              children: [
-                const Divider(height: 1),
-                _buildActionItem(action),
-              ],
-            )),
+        ...actions.map(
+          (action) => Column(
+            children: [const Divider(height: 1), _buildActionItem(action)],
+          ),
+        ),
       ],
     );
   }
@@ -174,17 +172,11 @@ class UserProfileSection extends StatelessWidget {
               ),
               if (email != null) ...[
                 const SizedBox(height: 4),
-                AppText(
-                  email!,
-                  color: AppColors.textSecondaryColor,
-                ),
+                AppText(email!, color: AppColors.textSecondaryColor),
               ],
               if (phone != null) ...[
                 const SizedBox(height: 4),
-                AppText(
-                  phone!,
-                  color: AppColors.textSecondaryColor,
-                ),
+                AppText(phone!, color: AppColors.textSecondaryColor),
               ],
             ],
           ),
@@ -287,11 +279,7 @@ class UserProfileAction {
 }
 
 /// User profile styles
-enum UserProfileStyle {
-  card,
-  list,
-  compact,
-}
+enum UserProfileStyle { card, list, compact }
 
 /// Specialized profile for settings
 class UserSettingsProfile extends StatelessWidget {

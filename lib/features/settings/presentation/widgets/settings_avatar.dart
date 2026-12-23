@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/assets/images.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/avatar_images/app_circular_avatar.dart';
@@ -47,15 +47,9 @@ class SettingsAvatar extends StatelessWidget {
             editButtonSize: 22,
             editIconSize: 16,
           ),
-          AppText(
-            name,
-            style: AppTextStyles.bold(),
-          ),
+          AppText(name, style: AppTextStyles.bold()),
           const SizedBox(height: 4),
-          AppText(
-            '@$username',
-            style: AppTextStyles.normal(),
-          ),
+          AppText('@$username', style: AppTextStyles.normal()),
         ],
       ),
     );

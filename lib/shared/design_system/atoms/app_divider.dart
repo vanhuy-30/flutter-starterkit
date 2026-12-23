@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppDivider extends StatelessWidget {
   final double? height;
@@ -26,42 +26,55 @@ class AppDivider extends StatelessWidget {
     final dividerMargin = horizontalMargin ?? 0;
 
     return Padding(
-        padding: EdgeInsets.symmetric(horizontal: dividerPadding),
-        child: Container(
-          margin: EdgeInsets.symmetric(horizontal: dividerMargin),
-          child: LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints constraints) {
+      padding: EdgeInsets.symmetric(horizontal: dividerPadding),
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: dividerMargin),
+        child: LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
             return SizedBox(
-                height: height,
-                child: Row(
-                  children: _buildDividerLine(
-                      constraints.maxWidth, dividerColor, dividerThickness),
-                ));
-          }),
-        ));
+              height: height,
+              child: Row(
+                children: _buildDividerLine(
+                  constraints.maxWidth,
+                  dividerColor,
+                  dividerThickness,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
   }
 
   List<Widget> _buildDividerLine(
-      double maxWidth, Color dividerColor, double dividerThickness) {
+    double maxWidth,
+    Color dividerColor,
+    double dividerThickness,
+  ) {
     if (type == DividerType.normal) {
       return [
         Expanded(
           child: Container(height: dividerThickness, color: dividerColor),
-        )
+        ),
       ];
     } else {
       return [
         Expanded(
-            child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children:
-                    _buildPattern(maxWidth, dividerColor, dividerThickness)))
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: _buildPattern(maxWidth, dividerColor, dividerThickness),
+          ),
+        ),
       ];
     }
   }
 
   List<Widget> _buildPattern(
-      double maxWidth, Color dividerColor, double dividerThickness) {
+    double maxWidth,
+    Color dividerColor,
+    double dividerThickness,
+  ) {
     const patternLength = 4.0;
     const patternSpace = 4.0;
     const double dividerSpace = patternLength + patternSpace;
@@ -70,8 +83,13 @@ class AppDivider extends StatelessWidget {
     final dividers = [];
 
     for (int i = 0; i < numberOfPattern; i++) {
-      dividers.add(Container(
-          width: patternLength, height: dividerThickness, color: dividerColor));
+      dividers.add(
+        Container(
+          width: patternLength,
+          height: dividerThickness,
+          color: dividerColor,
+        ),
+      );
 
       if (i < numberOfPattern - 1) {
         dividers.add(const SizedBox(width: patternSpace));

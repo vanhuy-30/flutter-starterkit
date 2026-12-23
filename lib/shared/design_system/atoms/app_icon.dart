@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 
 class AppIcons {
@@ -149,8 +149,8 @@ class AppIcon extends StatelessWidget {
     this.showBackground = false,
     this.backgroundRadius,
     this.padding,
-  })  : color = AppColors.primaryColor,
-        backgroundColor = null;
+  }) : color = AppColors.primaryColor,
+       backgroundColor = null;
 
   /// Create an icon with secondary color
   const AppIcon.secondary({
@@ -163,8 +163,8 @@ class AppIcon extends StatelessWidget {
     this.showBackground = false,
     this.backgroundRadius,
     this.padding,
-  })  : color = AppColors.textSecondaryColor,
-        backgroundColor = null;
+  }) : color = AppColors.textSecondaryColor,
+       backgroundColor = null;
 
   /// Create an icon with success color
   const AppIcon.success({
@@ -177,8 +177,8 @@ class AppIcon extends StatelessWidget {
     this.showBackground = false,
     this.backgroundRadius,
     this.padding,
-  })  : color = AppColors.successColor,
-        backgroundColor = null;
+  }) : color = AppColors.successColor,
+       backgroundColor = null;
 
   /// Create an icon with error color
   const AppIcon.error({
@@ -191,8 +191,8 @@ class AppIcon extends StatelessWidget {
     this.showBackground = false,
     this.backgroundRadius,
     this.padding,
-  })  : color = AppColors.errorColor,
-        backgroundColor = null;
+  }) : color = AppColors.errorColor,
+       backgroundColor = null;
 
   /// Create an icon with warning color
   const AppIcon.warning({
@@ -205,8 +205,8 @@ class AppIcon extends StatelessWidget {
     this.showBackground = false,
     this.backgroundRadius,
     this.padding,
-  })  : color = AppColors.warningColor,
-        backgroundColor = null;
+  }) : color = AppColors.warningColor,
+       backgroundColor = null;
 
   /// Create an icon with background
   const AppIcon.withBackground({
@@ -228,7 +228,8 @@ class AppIcon extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     final defaultSize = size ?? 24;
-    final defaultColor = color ??
+    final defaultColor =
+        color ??
         (isDark ? AppColors.darkThemeTextColor : AppColors.lightThemeTextColor);
 
     Widget iconWidget;
@@ -261,7 +262,8 @@ class AppIcon extends StatelessWidget {
       iconWidget = Container(
         padding: padding ?? const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: backgroundColor ??
+          color:
+              backgroundColor ??
               (isDark ? AppColors.darkSurface : AppColors.backgroundColor),
           borderRadius: BorderRadius.circular(backgroundRadius ?? 8),
         ),
@@ -271,10 +273,7 @@ class AppIcon extends StatelessWidget {
 
     // Add tap functionality
     return onTap != null
-        ? GestureDetector(
-            onTap: onTap,
-            child: iconWidget,
-          )
+        ? GestureDetector(onTap: onTap, child: iconWidget)
         : iconWidget;
   }
 }

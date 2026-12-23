@@ -9,7 +9,10 @@ abstract class OnboardingError {
 
 /// Error when unable to save onboarding state
 @freezed
-class OnboardingSaveError extends OnboardingError with _$OnboardingSaveError {
+abstract class OnboardingSaveError extends OnboardingError
+    with _$OnboardingSaveError {
+  const OnboardingSaveError._();
+
   const factory OnboardingSaveError({
     required String message,
     String? details,
@@ -18,7 +21,10 @@ class OnboardingSaveError extends OnboardingError with _$OnboardingSaveError {
 
 /// Error when unable to load onboarding state
 @freezed
-class OnboardingLoadError extends OnboardingError with _$OnboardingLoadError {
+abstract class OnboardingLoadError extends OnboardingError
+    with _$OnboardingLoadError {
+  const OnboardingLoadError._();
+
   const factory OnboardingLoadError({
     required String message,
     String? details,
@@ -27,17 +33,20 @@ class OnboardingLoadError extends OnboardingError with _$OnboardingLoadError {
 
 /// Error when unable to save interests
 @freezed
-class InterestsSaveError extends OnboardingError with _$InterestsSaveError {
-  const factory InterestsSaveError({
-    required String message,
-    String? details,
-  }) = _InterestsSaveError;
+abstract class InterestsSaveError extends OnboardingError
+    with _$InterestsSaveError {
+  const InterestsSaveError._();
+
+  const factory InterestsSaveError({required String message, String? details}) =
+      _InterestsSaveError;
 }
 
 /// Validation error
 @freezed
-class OnboardingValidationError extends OnboardingError
+abstract class OnboardingValidationError extends OnboardingError
     with _$OnboardingValidationError {
+  const OnboardingValidationError._();
+
   const factory OnboardingValidationError({
     required String message,
     String? field,

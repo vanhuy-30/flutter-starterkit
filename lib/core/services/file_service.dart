@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:isolate';
+
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:dio/dio.dart';
@@ -86,11 +87,7 @@ class FileService {
       final filePath = path.join(targetDirectoryPath, fileName);
 
       // Download file
-      await _dio.download(
-        url,
-        filePath,
-        onReceiveProgress: onProgress,
-      );
+      await _dio.download(url, filePath, onReceiveProgress: onProgress);
 
       return filePath;
     } catch (e) {
@@ -179,7 +176,7 @@ class FileService {
   // Check if file exists
   Future<bool> fileExists(String filePath) async {
     try {
-      return _runFileOperation(() => File(filePath).existsSync());
+      return await _runFileOperation(() => File(filePath).existsSync());
     } catch (e) {
       debugPrint('Error checking file existence: $e');
       return false;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 
@@ -83,11 +83,7 @@ class AppCircularAvatar extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                       maxFontSize: radius * 0.6,
                     )
-                  : Icon(
-                      Icons.person,
-                      size: radius,
-                      color: Colors.grey,
-                    ));
+                  : Icon(Icons.person, size: radius, color: Colors.grey));
         },
         loadingBuilder: (context, child, loadingProgress) {
           if (loadingProgress == null) return child;
@@ -95,7 +91,7 @@ class AppCircularAvatar extends StatelessWidget {
               CircularProgressIndicator(
                 value: loadingProgress.expectedTotalBytes != null
                     ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
+                          loadingProgress.expectedTotalBytes!
                     : null,
               );
         },
@@ -130,13 +126,11 @@ class AppCircularAvatar extends StatelessWidget {
                           spreadRadius: 2,
                           blurRadius: 5,
                           offset: const Offset(0, 3),
-                        )
+                        ),
                   ]
                 : null,
           ),
-          child: ClipOval(
-            child: avatarContent,
-          ),
+          child: ClipOval(child: avatarContent),
         ),
         if (isEditable)
           Positioned(
@@ -150,12 +144,10 @@ class AppCircularAvatar extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: editIconBackgroundColor ?? AppColors.primaryColor,
-                  border: Border.all(
-                    color: Colors.white,
-                    width: 2,
-                  ),
+                  border: Border.all(color: Colors.white, width: 2),
                 ),
-                child: editIcon ??
+                child:
+                    editIcon ??
                     Icon(
                       Icons.edit,
                       size: editIconSize,

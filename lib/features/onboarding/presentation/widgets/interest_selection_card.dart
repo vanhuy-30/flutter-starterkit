@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
 
 class InterestSelectionCard extends StatelessWidget {
@@ -43,17 +43,14 @@ class InterestSelectionCard extends StatelessWidget {
                     style: AppTextStyles.customTextStyle(
                       baseStyle: AppTextStyles.normal(),
                       color: Colors.black,
-                      fontWeight:
-                          isSelected ? FontWeight.w600 : FontWeight.normal,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
                     ),
                   ),
                 ),
                 if (isSelected)
-                  const Icon(
-                    Icons.check,
-                    color: Colors.blue,
-                    size: 20,
-                  ),
+                  const Icon(Icons.check, color: Colors.blue, size: 20),
               ],
             ),
           ),

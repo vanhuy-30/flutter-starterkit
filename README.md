@@ -103,7 +103,7 @@ flutter run --flavor prod -t lib/main_prod.dart
 ### Requirements
 
 - Flutter, at the version in `.fvmrc`. With [FVM](https://fvm.app) installed, `make setup` installs it; prefix the commands below with `fvm`.
-- **Android**: Android Studio or the Android SDK. Any recent JDK can start the build. Gradle then runs on JDK 17, and downloads it if you do not have it.
+- **Android**: Android Studio or the Android SDK. The minimum Android version is 7.0 (API 24). Any recent JDK can start the build. Gradle then runs on JDK 21, and downloads it if you do not have it.
 - **iOS**: macOS with Xcode and CocoaPods. The minimum iOS version is 15.0.
 
 ### Steps
@@ -142,7 +142,7 @@ flutter run --flavor prod -t lib/main_prod.dart
 ## State Management
 
 - Global providers are located in `lib/app/providers` and feature-specific providers in `features/**/presentation/state`.
-- Use `StateNotifierProvider` or code-generated providers for business logic (MVVM).
+- The kit runs on Riverpod 3. Existing notifiers use `StateNotifierProvider`, which Riverpod keeps in `package:flutter_riverpod/legacy.dart`. Prefer `NotifierProvider` or code-generated providers for new code.
 - Override dependencies when necessary using `ProviderScope`.
 - Designed to integrate seamlessly with the internal design system widgets and GoRouter navigation.
 
@@ -189,9 +189,9 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 |---------|----------|
 | State Management | `flutter_riverpod`, `riverpod_generator` |
 | Networking | `dio`, `retrofit`, `json_serializable`, `connectivity_plus` |
-| Storage | `hive`, `hive_flutter`, `shared_preferences`, `flutter_secure_storage` |
+| Storage | `hive_ce`, `hive_ce_flutter`, `shared_preferences`, `flutter_secure_storage` |
 | Localization | `easy_localization` |
-| User Interface | `google_fonts`, `shimmer`, `cached_network_image`, `flutter_svg`, `auto_size_text`, `calendar_date_picker2`, `lottie` |
+| User Interface | `material_ui`, `google_fonts`, `shimmer`, `cached_network_image`, `flutter_svg`, `auto_size_text`, `calendar_date_picker2`, `lottie` |
 | Firebase | `firebase_core`, `firebase_remote_config`, `firebase_messaging`, `firebase_analytics`, `firebase_performance` |
 | Infrastructure | `go_router`, `flutter_dotenv`, `app_links`, `workmanager`, `upgrader`, `flutter_local_notifications` |
 | Security & System | `local_auth`, `permission_handler`, `device_info_plus`, `package_info_plus`, `jwt_decoder` |

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_text_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_form_field.dart';
 import 'package:flutter_starter_kit/shared/design_system/organisms/app_form.dart';
@@ -90,10 +90,7 @@ class _LoginFormState extends State<LoginForm> {
             ),
           ],
           children: [
-            AppEmailField(
-              label: 'Email',
-              controller: _emailController,
-            ),
+            AppEmailField(label: 'Email', controller: _emailController),
             AppPasswordField(
               label: 'Password',
               controller: _passwordController,
@@ -118,7 +115,9 @@ class _LoginFormState extends State<LoginForm> {
               child: Text(
                 'Register now',
                 style: AppTextStyles.secondary(
-                    fontSize: 14, color: AppColors.primaryColor),
+                  fontSize: 14,
+                  color: AppColors.primaryColor,
+                ),
               ),
             ),
           ],

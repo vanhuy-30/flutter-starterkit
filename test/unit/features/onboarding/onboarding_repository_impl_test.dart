@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_starter_kit/core/services/preferences_service.dart';
 import 'package:flutter_starter_kit/features/onboarding/data/repositories/onboarding_repository_impl.dart';
@@ -106,15 +106,17 @@ void main() {
         expect(result, false);
       });
 
-      test('should throw OnboardingLoadError when preferences service throws',
-          () async {
-        mockPreferencesService.setShouldThrowError = true;
+      test(
+        'should throw OnboardingLoadError when preferences service throws',
+        () async {
+          mockPreferencesService.setShouldThrowError = true;
 
-        expect(
-          () => repository.isOnboardingCompleted(),
-          throwsA(isA<OnboardingLoadError>()),
-        );
-      });
+          expect(
+            () => repository.isOnboardingCompleted(),
+            throwsA(isA<OnboardingLoadError>()),
+          );
+        },
+      );
     });
 
     group('setOnboardingCompleted', () {
@@ -124,15 +126,17 @@ void main() {
         expect(mockPreferencesService.getOnboardingCompleted(), true);
       });
 
-      test('should throw OnboardingSaveError when preferences service throws',
-          () async {
-        mockPreferencesService.setShouldThrowError = true;
+      test(
+        'should throw OnboardingSaveError when preferences service throws',
+        () async {
+          mockPreferencesService.setShouldThrowError = true;
 
-        expect(
-          () => repository.setOnboardingCompleted(true),
-          throwsA(isA<OnboardingSaveError>()),
-        );
-      });
+          expect(
+            () => repository.setOnboardingCompleted(true),
+            throwsA(isA<OnboardingSaveError>()),
+          );
+        },
+      );
     });
 
     group('getAvailableInterests', () {
@@ -152,20 +156,24 @@ void main() {
 
         await repository.saveSelectedInterests(interests);
 
-        expect(mockPreferencesService.getString('onboarding_interests'),
-            isNotNull);
-      });
-
-      test('should throw InterestsSaveError when preferences service throws',
-          () async {
-        mockPreferencesService.setShouldThrowError = true;
-        final interests = {'User Interface'};
-
         expect(
-          () => repository.saveSelectedInterests(interests),
-          throwsA(isA<InterestsSaveError>()),
+          mockPreferencesService.getString('onboarding_interests'),
+          isNotNull,
         );
       });
+
+      test(
+        'should throw InterestsSaveError when preferences service throws',
+        () async {
+          mockPreferencesService.setShouldThrowError = true;
+          final interests = {'User Interface'};
+
+          expect(
+            () => repository.saveSelectedInterests(interests),
+            throwsA(isA<InterestsSaveError>()),
+          );
+        },
+      );
     });
 
     group('saveSelectedGoals', () {
@@ -177,16 +185,18 @@ void main() {
         expect(mockPreferencesService.getString('onboarding_goals'), isNotNull);
       });
 
-      test('should throw InterestsSaveError when preferences service throws',
-          () async {
-        mockPreferencesService.setShouldThrowError = true;
-        final goals = {'Learn New Skills'};
+      test(
+        'should throw InterestsSaveError when preferences service throws',
+        () async {
+          mockPreferencesService.setShouldThrowError = true;
+          final goals = {'Learn New Skills'};
 
-        expect(
-          () => repository.saveSelectedGoals(goals),
-          throwsA(isA<InterestsSaveError>()),
-        );
-      });
+          expect(
+            () => repository.saveSelectedGoals(goals),
+            throwsA(isA<InterestsSaveError>()),
+          );
+        },
+      );
     });
 
     group('getSavedInterests', () {
@@ -206,15 +216,17 @@ void main() {
         expect(interests, expectedInterests);
       });
 
-      test('should throw OnboardingLoadError when preferences service throws',
-          () async {
-        mockPreferencesService.setShouldThrowError = true;
+      test(
+        'should throw OnboardingLoadError when preferences service throws',
+        () async {
+          mockPreferencesService.setShouldThrowError = true;
 
-        expect(
-          () => repository.getSavedInterests(),
-          throwsA(isA<OnboardingLoadError>()),
-        );
-      });
+          expect(
+            () => repository.getSavedInterests(),
+            throwsA(isA<OnboardingLoadError>()),
+          );
+        },
+      );
     });
 
     group('getSavedGoals', () {
@@ -234,15 +246,17 @@ void main() {
         expect(goals, expectedGoals);
       });
 
-      test('should throw OnboardingLoadError when preferences service throws',
-          () async {
-        mockPreferencesService.setShouldThrowError = true;
+      test(
+        'should throw OnboardingLoadError when preferences service throws',
+        () async {
+          mockPreferencesService.setShouldThrowError = true;
 
-        expect(
-          () => repository.getSavedGoals(),
-          throwsA(isA<OnboardingLoadError>()),
-        );
-      });
+          expect(
+            () => repository.getSavedGoals(),
+            throwsA(isA<OnboardingLoadError>()),
+          );
+        },
+      );
     });
   });
 }

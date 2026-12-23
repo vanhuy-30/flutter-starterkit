@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class MainShellPage extends StatelessWidget {
@@ -8,8 +8,10 @@ class MainShellPage extends StatelessWidget {
 
   void _onItemTapped(int index) {
     // Keep each tab state when switching
-    navigationShell.goBranch(index,
-        initialLocation: index == navigationShell.currentIndex);
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
+    );
   }
 
   @override

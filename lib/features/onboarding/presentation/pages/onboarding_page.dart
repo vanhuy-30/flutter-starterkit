@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/errors/onboarding_errors.dart';
 import 'package:flutter_starter_kit/features/onboarding/presentation/state/onboarding_providers.dart';
@@ -9,10 +9,7 @@ import 'package:flutter_starter_kit/features/onboarding/presentation/widgets/onb
 class OnboardingPage extends ConsumerStatefulWidget {
   final VoidCallback onComplete;
 
-  const OnboardingPage({
-    super.key,
-    required this.onComplete,
-  });
+  const OnboardingPage({super.key, required this.onComplete});
 
   @override
   ConsumerState<OnboardingPage> createState() => _OnboardingPageState();
@@ -77,15 +74,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             controller: _pageController,
             physics: const NeverScrollableScrollPhysics(),
             children: [
-              WelcomePage(
-                onNext: _nextStep,
-              ),
-              OnboardingStep1(
-                onNext: _nextStep,
-              ),
-              OnboardingStep2(
-                onComplete: _completeOnboarding,
-              ),
+              WelcomePage(onNext: _nextStep),
+              OnboardingStep1(onNext: _nextStep),
+              OnboardingStep2(onComplete: _completeOnboarding),
             ],
           ),
         );

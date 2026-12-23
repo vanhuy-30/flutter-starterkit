@@ -1,11 +1,14 @@
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 /// Displays a SnackBar with a custom message and optional styling.
-void showAppSnackBar(BuildContext context, String message,
-    {Color backgroundColor = Colors.black,
-    Duration duration = const Duration(seconds: 2)}) {
+void showAppSnackBar(
+  BuildContext context,
+  String message, {
+  Color backgroundColor = Colors.black,
+  Duration duration = const Duration(seconds: 2),
+}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(message),
@@ -35,7 +38,7 @@ Future<void> showAppDialog({
             if (onConfirm != null) onConfirm();
           },
           child: Text(confirmText.tr()),
-        )
+        ),
       ],
     ),
   );
@@ -97,7 +100,7 @@ Future<DateTime?> pickSingleDate({
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, [
-            ...[initialDate ?? DateTime.now()]
+            ...[initialDate ?? DateTime.now()],
           ]),
           child: Text('select'.tr()),
         ),

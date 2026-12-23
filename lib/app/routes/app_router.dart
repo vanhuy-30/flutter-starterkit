@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
 import 'package:flutter_starter_kit/app/routes/route_guard.dart';
@@ -21,9 +21,10 @@ final navigatorKey = GlobalKey<NavigatorState>();
 final appRouterProvider = Provider<GoRouter>((ref) {
   final sessionChanges = ValueNotifier<int>(0);
   ref.listen(
-    authNotifierProvider
-        .select((auth) => (auth.isInitialized, auth.isAuthenticated)),
-    (_, __) => sessionChanges.value++,
+    authNotifierProvider.select(
+      (auth) => (auth.isInitialized, auth.isAuthenticated),
+    ),
+    (_, _) => sessionChanges.value++,
   );
 
   final router = GoRouter(

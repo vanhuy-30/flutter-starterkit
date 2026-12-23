@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
@@ -13,9 +13,7 @@ import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart'
 import 'package:go_router/go_router.dart';
 
 class RegisterPage extends ConsumerStatefulWidget {
-  const RegisterPage({
-    super.key,
-  });
+  const RegisterPage({super.key});
 
   @override
   ConsumerState<RegisterPage> createState() => _RegisterPageState();
@@ -33,9 +31,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         context.go(Routes.home);
       }
     });
-    SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.edgeToEdge,
-    );
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -50,9 +46,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       ),
       body: SingleChildScrollView(
         child: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-          ),
+          decoration: const BoxDecoration(color: Colors.white),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
             child: Column(

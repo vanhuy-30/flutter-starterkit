@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_starter_kit/core/configs/app_config.dart';
 import 'package:flutter_starter_kit/core/configs/constants.dart';
 import 'package:flutter_starter_kit/core/network/api_service.dart';
@@ -23,9 +24,7 @@ final dioClientProvider = Provider<Dio>((ref) {
       baseUrl: appConfig.baseUrl,
       connectTimeout: AppConstants.requestTimeout,
       receiveTimeout: AppConstants.requestTimeout,
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: {'Content-Type': 'application/json'},
     ),
   );
 

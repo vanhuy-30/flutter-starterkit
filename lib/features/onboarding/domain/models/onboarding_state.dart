@@ -4,7 +4,7 @@ import 'package:flutter_starter_kit/features/onboarding/domain/errors/onboarding
 part 'onboarding_state.freezed.dart';
 
 @freezed
-class OnboardingState with _$OnboardingState {
+abstract class OnboardingState with _$OnboardingState {
   const factory OnboardingState({
     @Default(false) bool isLoading,
     @Default(false) bool isCompleted,

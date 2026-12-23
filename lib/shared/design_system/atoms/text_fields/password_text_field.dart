@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/core/utils/validators.dart';
@@ -81,8 +81,8 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
         style: TextStyle(
           color: widget.enabled
               ? (isDark
-                  ? AppColors.darkThemeTextColor
-                  : AppColors.lightThemeTextColor)
+                    ? AppColors.darkThemeTextColor
+                    : AppColors.lightThemeTextColor)
               : AppColors.textSecondaryColor,
           fontSize: 16,
         ),
@@ -108,9 +108,11 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
             },
           ),
           filled: true,
-          fillColor: widget.fillColor ??
+          fillColor:
+              widget.fillColor ??
               (isDark ? AppColors.darkSurface : Colors.white),
-          contentPadding: widget.contentPadding ??
+          contentPadding:
+              widget.contentPadding ??
               const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           border: widget.border ?? _getDefaultBorder(isDark),
           enabledBorder:
@@ -118,7 +120,8 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
           focusedBorder:
               widget.focusedBorder ?? _getDefaultFocusedBorder(isDark),
           errorBorder: widget.errorBorder ?? _getDefaultErrorBorder(isDark),
-          focusedErrorBorder: widget.focusedErrorBorder ??
+          focusedErrorBorder:
+              widget.focusedErrorBorder ??
               _getDefaultFocusedErrorBorder(isDark),
           disabledBorder:
               widget.disabledBorder ?? _getDefaultDisabledBorder(isDark),
@@ -155,30 +158,21 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
   InputBorder _getDefaultFocusedBorder(bool isDark) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
-      borderSide: const BorderSide(
-        color: AppColors.primaryColor,
-        width: 2,
-      ),
+      borderSide: const BorderSide(color: AppColors.primaryColor, width: 2),
     );
   }
 
   InputBorder _getDefaultErrorBorder(bool isDark) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
-      borderSide: const BorderSide(
-        color: AppColors.errorColor,
-        width: 1,
-      ),
+      borderSide: const BorderSide(color: AppColors.errorColor, width: 1),
     );
   }
 
   InputBorder _getDefaultFocusedErrorBorder(bool isDark) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
-      borderSide: const BorderSide(
-        color: AppColors.errorColor,
-        width: 2,
-      ),
+      borderSide: const BorderSide(color: AppColors.errorColor, width: 2),
     );
   }
 

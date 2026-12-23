@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pinput/pinput.dart';
 
 class OTPInputWidget extends StatelessWidget {
@@ -40,7 +40,8 @@ class OTPInputWidget extends StatelessWidget {
     final defaultPinTheme = PinTheme(
       height: fieldHeight,
       width: fieldWidth,
-      textStyle: textStyle ??
+      textStyle:
+          textStyle ??
           const TextStyle(
             fontSize: 20,
             color: Colors.black,
@@ -64,7 +65,8 @@ class OTPInputWidget extends StatelessWidget {
       focusedPinTheme: defaultPinTheme.copyWith(
         decoration: defaultPinTheme.decoration!.copyWith(
           border: Border.all(
-              color: focusedBorderColor ?? Theme.of(context).primaryColor),
+            color: focusedBorderColor ?? Theme.of(context).primaryColor,
+          ),
         ),
       ),
       errorPinTheme: defaultPinTheme.copyWith(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
@@ -70,7 +70,8 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
       actions: _buildActions(context),
       backgroundColor:
           backgroundColor ?? (isDark ? AppColors.darkSurface : Colors.white),
-      foregroundColor: foregroundColor ??
+      foregroundColor:
+          foregroundColor ??
           (isDark
               ? AppColors.darkThemeTextColor
               : AppColors.lightThemeTextColor),
@@ -100,8 +101,9 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
           AppAutoSizeText(
             subtitle!,
             maxFontSize: 12,
-            color: (foregroundColor ?? AppColors.textPrimaryColor)
-                .withValues(alpha: 0.7),
+            color: (foregroundColor ?? AppColors.textPrimaryColor).withValues(
+              alpha: 0.7,
+            ),
           ),
         ],
       ],
@@ -114,20 +116,14 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
     if (showBackButton) {
       return IconButton(
         onPressed: onBackPressed ?? () => Navigator.of(context).pop(),
-        icon: const AppIcon(
-          icon: AppIcons.back,
-          color: AppColors.primaryColor,
-        ),
+        icon: const AppIcon(icon: AppIcons.back, color: AppColors.primaryColor),
       );
     }
 
     if (showMenuButton) {
       return IconButton(
         onPressed: onMenuPressed,
-        icon: const AppIcon(
-          icon: AppIcons.menu,
-          color: AppColors.primaryColor,
-        ),
+        icon: const AppIcon(icon: AppIcons.menu, color: AppColors.primaryColor),
       );
     }
 
@@ -196,8 +192,9 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: CircleAvatar(
               radius: 16,
-              backgroundImage:
-                  profileImage != null ? NetworkImage(profileImage!) : null,
+              backgroundImage: profileImage != null
+                  ? NetworkImage(profileImage!)
+                  : null,
               child: profileImage == null
                   ? const AppIcon(
                       icon: AppIcons.profile,
@@ -234,9 +231,8 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(
-        kToolbarHeight + (bottom?.preferredSize.height ?? 0),
-      );
+  Size get preferredSize =>
+      Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0));
 }
 
 /// Specialized header bar for main app
@@ -352,10 +348,7 @@ class _AppSearchHeaderBarState extends State<AppSearchHeaderBar> {
             ),
       leading: IconButton(
         onPressed: widget.onBackPressed ?? () => Navigator.of(context).pop(),
-        icon: const AppIcon(
-          icon: AppIcons.back,
-          color: AppColors.primaryColor,
-        ),
+        icon: const AppIcon(icon: AppIcons.back, color: AppColors.primaryColor),
       ),
       actions: widget.showFilterButton
           ? [
@@ -463,8 +456,4 @@ class AppDetailHeaderBar extends StatelessWidget {
 }
 
 /// Header bar styles
-enum AppHeaderBarStyle {
-  standard,
-  gradient,
-  transparent,
-}
+enum AppHeaderBarStyle { standard, gradient, transparent }

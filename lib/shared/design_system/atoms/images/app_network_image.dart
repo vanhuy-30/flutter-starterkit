@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppNetworkImage extends StatelessWidget {
   final String imageUrl;
@@ -34,8 +34,8 @@ class AppNetworkImage extends StatelessWidget {
         fit: fit,
         width: width,
         height: height,
-        loadingBuilder: (context, child, loadingProgress) => loadingProgress ==
-                null
+        loadingBuilder: (context, child, loadingProgress) =>
+            loadingProgress == null
             ? child
             : placeholder ?? const Center(child: CircularProgressIndicator()),
         errorBuilder: (context, error, stackTrace) =>

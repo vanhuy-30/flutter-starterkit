@@ -6,7 +6,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.4.1
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
@@ -14,22 +14,25 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
+  # Material widgets, no longer part of the Flutter SDK
+  material_ui: ^1.14.0
+
   # localization:
   easy_localization: ^3.0.7
-  intl: ^0.19.0
+  intl: ^0.20.3
 
   # fonts:
-  google_fonts: ^6.2.1
+  google_fonts: ^9.0.0
 
   # loader:
-  shimmer: ^3.0.0
+  shimmer: ^4.0.0
 
   # image:
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.1.2
   flutter_svg: ^2.0.16
 
   # navigation:
-  go_router: ^14.6.0
+  go_router: ^18.2.1
 
   # animations:
   lottie: ^3.2.0
@@ -38,91 +41,92 @@ dependencies:
   auto_size_text: ^3.0.0
 
   # date time picker
-  calendar_date_picker2: ^2.0.1
+  calendar_date_picker2: ^4.0.0
   # refer: flutter_datetime_picker_plus, syncfusion_flutter_datepicker
 
   # splash:
   flutter_native_splash: ^2.4.2
 
   # env
-  flutter_dotenv: ^5.2.0
+  flutter_dotenv: ^6.0.2
 
   # otp
-  pinput: ^5.0.1
+  pinput: ^7.0.0
 
   # data
-  freezed_annotation: ^2.4.1
-  equatable: ^2.0.5
+  freezed_annotation: ^3.1.0
+  equatable: ^3.0.0
 
   # local storage:
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
+  hive_ce: ^2.26.2
+  hive_ce_flutter: ^2.6.2
   shared_preferences: ^2.3.4
   path_provider: ^2.1.5
 
   # state management:
-  flutter_riverpod: ^2.6.1
+  flutter_riverpod: ^3.5.0
 
   # networking
   dio: ^5.5.0
   retrofit: ^4.4.0
-  connectivity_plus: ^6.1.3
+  connectivity_plus: ^7.3.2
   json_annotation: ^4.9.0
 
   # firebase services
-  firebase_core: ^3.13.0
-  firebase_remote_config: ^5.4.0
-  firebase_messaging: ^15.2.0
-  firebase_analytics: ^11.0.0
-  firebase_performance: ^0.10.0
+  firebase_core: ^5.3.0
+  firebase_remote_config: ^7.2.0
+  firebase_messaging: ^17.2.0
+  firebase_analytics: ^13.2.0
+  firebase_performance: ^0.12.3
 
   # performance monitoring
-  device_info_plus: ^9.1.2
-  package_info_plus: ^4.2.0
+  device_info_plus: ^13.3.0
+  package_info_plus: ^10.2.2
 
   # local notification
-  flutter_local_notifications: ^18.0.0
+  flutter_local_notifications: ^23.2.0
 
   # logging & crash reporting
   logger: ^2.0.2
   # sentry_flutter: ^8.14.2
 
   # security
-  flutter_secure_storage: ^9.0.0
+  flutter_secure_storage: ^11.2.0
   jwt_decoder: ^2.0.1
-  local_auth: ^2.1.8
+  local_auth: ^3.0.4
 
   # documentation
   markdown: ^7.3.0
 
   # deep linking
-  app_links: ^6.4.0
+  app_links: ^7.2.2
 
   # background tasks
-  workmanager: ^0.7.0
+  workmanager: ^0.10.10
 
   # app update
-  upgrader: ^11.3.1
+  upgrader: ^14.0.0
 
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
 
   # file handling
-  permission_handler: ^11.4.0
+  permission_handler: ^13.1.1
   path: ^1.9.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^4.0.0
-  hive_generator: ^2.0.0
+  flutter_lints: ^6.0.0
+  hive_ce_generator: ^1.13.0
   build_runner: ^2.3.3
-  retrofit_generator: ^8.0.0
+  retrofit_generator: ^10.3.4
   json_serializable: ^6.9.0
-  riverpod_generator: ^2.6.1
-  freezed: ^2.4.1
+  riverpod_generator: ^4.0.10
+  freezed: ^4.0.3
 
   # Testing
+  local_auth_platform_interface: ^1.1.0
   mocktail: ^1.0.4
   bloc_test: ^10.0.0
   integration_test:

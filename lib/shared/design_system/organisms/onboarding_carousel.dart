@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
@@ -118,8 +118,9 @@ class _OnboardingCarouselState extends State<OnboardingCarousel> {
               width: 120,
               height: 120,
               decoration: BoxDecoration(
-                color: (page.iconColor ?? AppColors.primaryColor)
-                    .withValues(alpha: 0.1),
+                color: (page.iconColor ?? AppColors.primaryColor).withValues(
+                  alpha: 0.1,
+                ),
                 shape: BoxShape.circle,
               ),
               child: AppIcon(
@@ -184,7 +185,7 @@ class _OnboardingCarouselState extends State<OnboardingCarousel> {
             color: index == _currentPage
                 ? (widget.activeIndicatorColor ?? AppColors.primaryColor)
                 : (widget.indicatorColor ??
-                    AppColors.textSecondaryColor.withValues(alpha: 0.3)),
+                      AppColors.textSecondaryColor.withValues(alpha: 0.3)),
           ),
         ),
       ),
@@ -198,10 +199,7 @@ class _OnboardingCarouselState extends State<OnboardingCarousel> {
       children: [
         if (!isLastPage && widget.showNextButton) ...[
           Expanded(
-            child: AppButton(
-              text: widget.nextText,
-              onPressed: _nextPage,
-            ),
+            child: AppButton(text: widget.nextText, onPressed: _nextPage),
           ),
         ] else if (isLastPage && widget.showGetStartedButton) ...[
           Expanded(
@@ -247,11 +245,7 @@ class AppOnboardingCarousel extends StatelessWidget {
   final VoidCallback? onComplete;
   final VoidCallback? onSkip;
 
-  const AppOnboardingCarousel({
-    super.key,
-    this.onComplete,
-    this.onSkip,
-  });
+  const AppOnboardingCarousel({super.key, this.onComplete, this.onSkip});
 
   @override
   Widget build(BuildContext context) {
@@ -259,22 +253,19 @@ class AppOnboardingCarousel extends StatelessWidget {
       pages: const [
         OnboardingPage(
           title: 'Welcome to the App',
-          description:
-              'Discover amazing features and enjoy the best service experience.',
+          description: 'Discover amazing features and enjoy the best service experience.',
           icon: AppIcons.home,
           iconColor: AppColors.primaryColor,
         ),
         OnboardingPage(
           title: 'Easy to use',
-          description:
-              'A friendly and intuitive interface helps you use the app with ease.',
+          description: 'A friendly and intuitive interface helps you use the app with ease.',
           icon: AppIcons.settings,
           iconColor: AppColors.successColor,
         ),
         OnboardingPage(
           title: 'Security cao',
-          description:
-              'Your information is protected with advanced encryption technology.',
+          description: 'Your information is protected with advanced encryption technology.',
           icon: AppIcons.security,
           iconColor: AppColors.warningColor,
         ),

@@ -13,7 +13,7 @@ void main() {
 
   cases.forEach((value, expected) {
     test('ENV=$value selects $expected', () {
-      dotenv.testLoad(fileInput: 'ENV=$value');
+      dotenv.loadFromString(envString: 'ENV=$value');
       expect(currentEnvironment, expected);
     });
   });

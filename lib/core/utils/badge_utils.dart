@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Enum for badge variants
 enum BadgeVariant { primary, secondary, success, warning, error, info }

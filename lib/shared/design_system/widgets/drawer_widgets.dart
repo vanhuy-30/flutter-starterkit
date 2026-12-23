@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/avatar_images/app_circular_avatar.dart';
@@ -114,8 +114,9 @@ class AppDrawerMenuItem extends StatelessWidget {
     return ListTile(
       leading: AppIcon(
         icon: icon,
-        color:
-            isSelected ? AppColors.primaryColor : AppColors.textSecondaryColor,
+        color: isSelected
+            ? AppColors.primaryColor
+            : AppColors.textSecondaryColor,
         size: 24,
       ),
       title: AppText(
@@ -123,12 +124,10 @@ class AppDrawerMenuItem extends StatelessWidget {
         color: isSelected ? AppColors.primaryColor : AppColors.textPrimaryColor,
         fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
       ),
-      trailing: trailing ??
+      trailing:
+          trailing ??
           (badgeCount != null && badgeCount! > 0
-              ? CounterBadge(
-                  value: badgeCount!,
-                  variant: BadgeVariant.error,
-                )
+              ? CounterBadge(value: badgeCount!, variant: BadgeVariant.error)
               : null),
       onTap: onTap,
       selected: isSelected,
@@ -142,10 +141,7 @@ class AppDrawerMenuItem extends StatelessWidget {
 class AppDrawerLogoutButton extends StatelessWidget {
   final VoidCallback? onLogoutTap;
 
-  const AppDrawerLogoutButton({
-    super.key,
-    this.onLogoutTap,
-  });
+  const AppDrawerLogoutButton({super.key, this.onLogoutTap});
 
   @override
   Widget build(BuildContext context) {

@@ -11,8 +11,11 @@ class PushNotificationService {
 
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       const android = AndroidInitializationSettings('@mipmap/ic_launcher');
-      const settings = InitializationSettings(android: android);
-      await _localNotificationsPlugin.initialize(settings);
+      const settings = InitializationSettings(
+        android: android,
+        iOS: DarwinInitializationSettings(),
+      );
+      await _localNotificationsPlugin.initialize(settings: settings);
 
       FirebaseMessaging.onMessage.listen(_showNotification);
     }
@@ -28,10 +31,10 @@ class PushNotificationService {
     const platform = NotificationDetails(android: android);
 
     await _localNotificationsPlugin.show(
-      0,
-      message.notification?.title ?? '',
-      message.notification?.body ?? '',
-      platform,
+      id: 0,
+      title: message.notification?.title ?? '',
+      body: message.notification?.body ?? '',
+      notificationDetails: platform,
     );
   }
 }

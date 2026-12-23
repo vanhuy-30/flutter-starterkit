@@ -1,5 +1,5 @@
 // lib/services/preferences_service.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/core/configs/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

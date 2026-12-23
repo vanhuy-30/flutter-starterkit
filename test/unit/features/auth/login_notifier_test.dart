@@ -53,10 +53,10 @@ void main() {
   }
 
   test('shows the reason when login fails', () async {
-    when(() => repository.login(any())).thenThrow(
-      const AuthServerException(message: 'Wrong email or password'),
-    );
-    container.listen(loginNotifierProvider, (_, __) {});
+    when(
+      () => repository.login(any()),
+    ).thenThrow(const AuthServerException(message: 'Wrong email or password'));
+    container.listen(loginNotifierProvider, (_, _) {});
     enterCredentials();
 
     await container.read(loginNotifierProvider.notifier).login();
@@ -67,7 +67,7 @@ void main() {
   });
 
   test('forgets the password once the login page is gone', () async {
-    final page = container.listen(loginNotifierProvider, (_, __) {});
+    final page = container.listen(loginNotifierProvider, (_, _) {});
     enterCredentials();
 
     page.close();
@@ -76,26 +76,28 @@ void main() {
     expect(container.read(loginNotifierProvider).passwordController.text, '');
   });
 
-  test('completes safely when the page closes during a successful login',
-      () async {
-    when(() => repository.login(any())).thenAnswer(
-      (_) async => const AuthResponse(
-        user: _user,
-        accessToken: 'access-token-1',
-        refreshToken: 'refresh-token-1',
-        expiresIn: 3600,
-      ),
-    );
-    final page = container.listen(loginNotifierProvider, (_, __) {});
-    enterCredentials();
+  test(
+    'completes safely when the page closes during a successful login',
+    () async {
+      when(() => repository.login(any())).thenAnswer(
+        (_) async => const AuthResponse(
+          user: _user,
+          accessToken: 'access-token-1',
+          refreshToken: 'refresh-token-1',
+          expiresIn: 3600,
+        ),
+      );
+      final page = container.listen(loginNotifierProvider, (_, _) {});
+      enterCredentials();
 
-    final login = container.read(loginNotifierProvider.notifier).login();
-    page.close();
-    await container.pump();
+      final login = container.read(loginNotifierProvider.notifier).login();
+      page.close();
+      await container.pump();
 
-    await expectLater(login, completes);
-    expect(container.read(authNotifierProvider).isAuthenticated, isTrue);
-  });
+      await expectLater(login, completes);
+      expect(container.read(authNotifierProvider).isAuthenticated, isTrue);
+    },
+  );
 
   test('an expired session signs the user out', () async {
     when(() => storage.getAccessToken()).thenAnswer((_) async => 'token');

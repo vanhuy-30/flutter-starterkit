@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/providers/app_providers.dart';
 import 'package:flutter_starter_kit/app/routes/app_router.dart';
@@ -71,8 +71,9 @@ void main() {
 
   String location() => router.routerDelegate.currentConfiguration.uri.path;
 
-  testWidgets('waits on splash until the saved session is known',
-      (tester) async {
+  testWidgets('waits on splash until the saved session is known', (
+    tester,
+  ) async {
     await pumpApp(tester);
     expect(location(), Routes.splash);
 
@@ -99,8 +100,9 @@ void main() {
     expect(location(), Routes.onboarding);
   });
 
-  testWidgets('keeps the requested page while the session loads',
-      (tester) async {
+  testWidgets('keeps the requested page while the session loads', (
+    tester,
+  ) async {
     await pumpApp(tester);
     router.go(Routes.search);
     await tester.pump();

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_list_tile.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_info_card.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
@@ -88,10 +88,7 @@ class AppListSection extends StatelessWidget {
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 4),
-                  AppText(
-                    subtitle!,
-                    color: AppColors.textSecondaryColor,
-                  ),
+                  AppText(subtitle!, color: AppColors.textSecondaryColor),
                 ],
               ],
             ),
@@ -169,9 +166,7 @@ class AppListSection extends StatelessWidget {
         itemCount: items.length,
         itemBuilder: (context, index) {
           return Padding(
-            padding: EdgeInsets.only(
-              right: index < items.length - 1 ? 16 : 0,
-            ),
+            padding: EdgeInsets.only(right: index < items.length - 1 ? 16 : 0),
             child: _buildHorizontalItem(items[index]),
           );
         },
@@ -184,10 +179,12 @@ class AppListSection extends StatelessWidget {
       padding: padding ?? const EdgeInsets.all(16),
       child: Column(
         children: items
-            .map((item) => Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: _buildCardItem(item),
-                ))
+            .map(
+              (item) => Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: _buildCardItem(item),
+              ),
+            )
             .toList(),
       ),
     );
@@ -293,11 +290,10 @@ class AppListSection extends StatelessWidget {
     return Container(
       margin: margin,
       padding: padding ?? const EdgeInsets.all(16),
-      child: loadingWidget ??
+      child:
+          loadingWidget ??
           const Center(
-            child: CircularProgressIndicator(
-              color: AppColors.primaryColor,
-            ),
+            child: CircularProgressIndicator(color: AppColors.primaryColor),
           ),
     );
   }
@@ -306,7 +302,8 @@ class AppListSection extends StatelessWidget {
     return Container(
       margin: margin,
       padding: padding ?? const EdgeInsets.all(32),
-      child: emptyWidget ??
+      child:
+          emptyWidget ??
           const Column(
             children: [
               AppIcon(
@@ -346,12 +343,7 @@ class AppListItem {
 }
 
 /// List section styles
-enum AppListSectionStyle {
-  list,
-  grid,
-  horizontal,
-  cards,
-}
+enum AppListSectionStyle { list, grid, horizontal, cards }
 
 /// Specialized list section for settings
 class AppSettingsSection extends StatelessWidget {
@@ -371,25 +363,28 @@ class AppSettingsSection extends StatelessWidget {
     return AppListSection(
       title: title,
       items: items
-          .map((item) => AppListItem(
-                title: item.title,
-                subtitle: item.subtitle,
-                leading: AppIcon(
-                  icon: item.icon,
-                  color: item.iconColor ?? AppColors.primaryColor,
-                  size: 24,
-                ),
-                trailing: item.trailing ??
-                    (item.showArrow
-                        ? const AppIcon(
-                            icon: AppIcons.forwardIos,
-                            color: AppColors.textSecondaryColor,
-                            size: 16,
-                          )
-                        : null),
-                onTap: item.onTap,
-                variant: AppListTileVariant.defaultTile,
-              ))
+          .map(
+            (item) => AppListItem(
+              title: item.title,
+              subtitle: item.subtitle,
+              leading: AppIcon(
+                icon: item.icon,
+                color: item.iconColor ?? AppColors.primaryColor,
+                size: 24,
+              ),
+              trailing:
+                  item.trailing ??
+                  (item.showArrow
+                      ? const AppIcon(
+                          icon: AppIcons.forwardIos,
+                          color: AppColors.textSecondaryColor,
+                          size: 16,
+                        )
+                      : null),
+              onTap: item.onTap,
+              variant: AppListTileVariant.defaultTile,
+            ),
+          )
           .toList(),
       showDivider: showDivider,
     );
@@ -435,47 +430,52 @@ class AppMenuSection extends StatelessWidget {
     return AppListSection(
       title: title,
       items: items
-          .map((item) => AppListItem(
-                title: item.title,
-                subtitle: item.subtitle,
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: (item.iconColor ?? AppColors.primaryColor)
-                        .withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
+          .map(
+            (item) => AppListItem(
+              title: item.title,
+              subtitle: item.subtitle,
+              leading: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: (item.iconColor ?? AppColors.primaryColor).withValues(
+                    alpha: 0.1,
                   ),
-                  child: AppIcon(
-                    icon: item.icon,
-                    color: item.iconColor ?? AppColors.primaryColor,
-                    size: 20,
-                  ),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                trailing: item.badgeCount != null
-                    ? Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.errorColor,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: AppAutoSizeText(
-                          '${item.badgeCount}',
-                          color: Colors.white,
-                          maxFontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      )
-                    : (item.showArrow
+                child: AppIcon(
+                  icon: item.icon,
+                  color: item.iconColor ?? AppColors.primaryColor,
+                  size: 20,
+                ),
+              ),
+              trailing: item.badgeCount != null
+                  ? Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.errorColor,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: AppAutoSizeText(
+                        '${item.badgeCount}',
+                        color: Colors.white,
+                        maxFontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  : (item.showArrow
                         ? const AppIcon(
                             icon: AppIcons.forwardIos,
                             color: AppColors.textSecondaryColor,
                             size: 16,
                           )
                         : null),
-                onTap: item.onTap,
-                variant: AppListTileVariant.defaultTile,
-              ))
+              onTap: item.onTap,
+              variant: AppListTileVariant.defaultTile,
+            ),
+          )
           .toList(),
       showDivider: showDivider,
     );

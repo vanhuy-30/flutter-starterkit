@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'dart:async';
 
 class AppLifecycleService {
@@ -65,7 +66,8 @@ class AppLifecycleService {
     if (_backgroundTime != null) {
       _backgroundDuration = DateTime.now().difference(_backgroundTime!);
       debugPrint(
-          'App was in background for: ${_backgroundDuration?.inSeconds} seconds');
+        'App was in background for: ${_backgroundDuration?.inSeconds} seconds',
+      );
       _backgroundTime = null;
     }
   }
