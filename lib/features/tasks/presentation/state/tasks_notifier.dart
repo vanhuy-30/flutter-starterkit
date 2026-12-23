@@ -22,20 +22,47 @@ class TasksNotifier extends AsyncNotifier<List<Task>> {
   Future<List<Task>> build() async =>
       _sorted(await ref.watch(taskRepositoryProvider).fetchTasks());
 
+  /// Changes the list once the task is saved. Throws when that fails.
   Future<void> save(Task task) async {
     await _repository.saveTask(task);
-    _update((tasks) => [...tasks.where((t) => t.id != task.id), task]);
+    _replace(task.id, task);
   }
 
-  Future<void> toggle(Task task) => save(task.copyWith(isDone: !task.isDone));
+  /// Changes the list at once. Takes it back and throws when saving fails.
+  Future<void> toggle(Task task) async {
+    final toggled = task.copyWith(isDone: !task.isDone);
+    _replace(task.id, toggled);
+    try {
+      await _repository.saveTask(toggled);
+    } catch (_) {
+      _replace(task.id, task);
+      rethrow;
+    }
+  }
 
+  /// Changes the list at once. Takes it back and throws when deleting fails.
   Future<void> delete(Task task) async {
-    await _repository.deleteTask(task.id);
-    _update((tasks) => [...tasks.where((t) => t.id != task.id)]);
+    _replace(task.id, null);
+    try {
+      await _repository.deleteTask(task.id);
+    } catch (_) {
+      _replace(task.id, task);
+      rethrow;
+    }
   }
 
-  void _update(List<Task> Function(List<Task> tasks) change) =>
-      state = AsyncData(_sorted(change(state.value ?? [])));
+  /// Puts [task] in the place of the task with this [id], or removes it.
+  void _replace(String id, Task? task) {
+    // The user may have signed out while the request was running.
+    if (!ref.mounted) return;
+    state = AsyncData(
+      _sorted([
+        for (final other in state.value ?? <Task>[])
+          if (other.id != id) other,
+        ?task,
+      ]),
+    );
+  }
 
   static List<Task> _sorted(List<Task> tasks) =>
       tasks..sort((a, b) => a.dueAt.compareTo(b.dueAt));

@@ -55,4 +55,41 @@ void main() {
 
     expect(router.state.uri.path, Routes.login);
   });
+
+  testWidgets('changes the password when both entries match', (tester) async {
+    final router = await pumpApp(tester);
+    router.go(Routes.changePassword);
+    await settle(tester);
+    final fields = find.byType(EditableText);
+    await tester.enterText(fields.at(0), 'secret1');
+    await tester.enterText(fields.at(1), 'secret2');
+    await tester.enterText(fields.at(2), 'secret3');
+    final submit = find.widgetWithText(FilledButton, 'Change password');
+    await tester.tap(submit);
+    await settle(tester);
+    expect(router.state.uri.path, Routes.changePassword);
+
+    await tester.enterText(fields.at(2), 'secret2');
+    await tester.tap(submit);
+    await settle(tester);
+    expect(router.state.uri.path, Routes.settings);
+    expect(find.text('Password changed'), findsOneWidget);
+  });
+
+  testWidgets('deletes the account only after the user agrees', (tester) async {
+    final router = await pumpApp(tester);
+    router.go(Routes.deleteAccount);
+    await settle(tester);
+    final delete = find.widgetWithText(FilledButton, 'Delete account');
+    await tester.tap(delete);
+    await settle(tester);
+    expect(router.state.uri.path, Routes.deleteAccount);
+
+    await tester.tap(find.byType(Checkbox));
+    await tester.pump();
+    await tester.tap(delete);
+    await settle(tester);
+    expect(router.state.uri.path, Routes.login);
+    expect(find.text('Your account was deleted'), findsOneWidget);
+  });
 }

@@ -34,7 +34,9 @@ class AppCheckbox extends StatelessWidget {
             checkColor: checkColor ?? context.colors.onPrimary,
           ),
           if (label != null)
-            Text(label!, style: labelStyle ?? context.text.bodyLarge),
+            Flexible(
+              child: Text(label!, style: labelStyle ?? context.text.bodyLarge),
+            ),
         ],
       ),
     );

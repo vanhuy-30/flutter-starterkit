@@ -25,17 +25,23 @@ extension BuildContextExtension on BuildContext {
 
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 
-  void showSnackBar(String message, {Duration? duration}) {
-    final messenger = ScaffoldMessenger.of(this)..hideCurrentSnackBar();
-    messenger.showSnackBar(
+  void showSnackBar(String message, {Duration? duration}) =>
+      ScaffoldMessenger.of(this).showMessage(message, duration: duration);
+
+  void hideKeyboard() => FocusScope.of(this).unfocus();
+}
+
+extension ScaffoldMessengerExtension on ScaffoldMessengerState {
+  /// Replaces the message on screen, if there is one.
+  void showMessage(String message, {Duration? duration}) {
+    hideCurrentSnackBar();
+    showSnackBar(
       SnackBar(
         content: Text(message),
         duration: duration ?? const Duration(seconds: 3),
       ),
     );
   }
-
-  void hideKeyboard() => FocusScope.of(this).unfocus();
 }
 
 extension DateTimeExtension on DateTime {

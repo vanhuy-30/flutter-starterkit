@@ -60,6 +60,7 @@ class AppTheme {
       colorScheme: colors,
       scaffoldBackgroundColor: background,
       canvasColor: colors.surface,
+      fontFamily: AppTypography.fontFamily,
       textTheme: text,
       extensions: [statusColors],
       dividerTheme: DividerThemeData(
@@ -93,6 +94,15 @@ class AppTheme {
               ? text.labelSmall.weight(FontWeight.w600)
               : text.labelSmall.tint(colors.onSurfaceVariant),
         ),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: colors.surface,
+        minWidth: 88,
+        indicatorColor: colors.primaryContainer,
+        selectedIconTheme: IconThemeData(color: colors.onPrimaryContainer),
+        unselectedIconTheme: IconThemeData(color: colors.onSurfaceVariant),
+        selectedLabelTextStyle: text.labelSmall.weight(FontWeight.w600),
+        unselectedLabelTextStyle: text.labelSmall.tint(colors.onSurfaceVariant),
       ),
       cardTheme: CardThemeData(
         color: colors.surface,

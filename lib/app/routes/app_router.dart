@@ -12,6 +12,8 @@ import 'package:flutter_starter_kit/features/notifications/presentation/pages/no
 import 'package:flutter_starter_kit/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:flutter_starter_kit/features/search/presentation/pages/search_page.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/pages/about_page.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/pages/change_password_page.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/pages/delete_account_page.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/pages/edit_profile_page.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/pages/legal_page.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/pages/settings_page.dart';
@@ -142,6 +144,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     name: 'editProfile',
                     parentNavigatorKey: navigatorKey,
                     builder: (context, state) => const EditProfilePage(),
+                  ),
+                  GoRoute(
+                    path: 'password',
+                    name: 'changePassword',
+                    parentNavigatorKey: navigatorKey,
+                    builder: (context, state) => const ChangePasswordPage(),
+                  ),
+                  GoRoute(
+                    path: 'delete-account',
+                    name: 'deleteAccount',
+                    parentNavigatorKey: navigatorKey,
+                    builder: (context, state) => const DeleteAccountPage(),
                   ),
                 ],
               ),

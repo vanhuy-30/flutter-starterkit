@@ -107,6 +107,12 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(user: saved);
   }
 
+  /// Deletes the account and signs out. Throws when it could not be deleted.
+  Future<void> deleteAccount() async {
+    await _authRepository.deleteAccount();
+    await clearAuthenticationState();
+  }
+
   /// Ends the session on this device.
   Future<void> clearAuthenticationState() async {
     try {

@@ -6,9 +6,9 @@ import 'package:flutter_starter_kit/features/tasks/presentation/state/tasks_noti
 import 'package:flutter_starter_kit/features/tasks/presentation/widgets/task_category_style.dart';
 import 'package:flutter_starter_kit/features/tasks/presentation/widgets/task_tile.dart';
 import 'package:flutter_starter_kit/shared/design_system/art/block_art.dart';
-import 'package:flutter_starter_kit/shared/design_system/molecules/app_card.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_form_field.dart';
 import 'package:flutter_starter_kit/shared/design_system/organisms/app_page_body.dart';
+import 'package:flutter_starter_kit/shared/design_system/organisms/app_sliver_list.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_typography.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/sizes.dart';
 import 'package:flutter_starter_kit/shared/design_system/widgets/common_widgets.dart';
@@ -43,41 +43,50 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final tasks = ref.watch(tasksProvider);
 
     return Scaffold(
-      body: AppPageBody(
+      body: AppSliverPageBody(
         padding: const EdgeInsets.all(AppSizes.page),
-        children: [
-          Text(context.tr('search'), style: context.text.headlineMedium),
-          const SizedBox(height: AppSizes.md),
-          AppSearchField(
-            controller: _controller,
-            hintText: context.tr('search_tasks_hint'),
-            onChanged: (_) => setState(() {}),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: AppSizes.sm,
+        slivers: [
+          SliverList.list(
             children: [
-              for (final category in TaskCategory.values)
-                FilterChip(
-                  showCheckmark: false,
-                  avatar: Icon(category.icon),
-                  label: Text(context.tr(category.labelKey)),
-                  selected: category == _category,
-                  onSelected: (selected) =>
-                      setState(() => _category = selected ? category : null),
-                ),
+              Text(context.tr('search'), style: context.text.headlineMedium),
+              const SizedBox(height: AppSizes.md),
+              AppSearchField(
+                controller: _controller,
+                hintText: context.tr('search_tasks_hint'),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: AppSizes.sm,
+                children: [
+                  for (final category in TaskCategory.values)
+                    FilterChip(
+                      showCheckmark: false,
+                      avatar: Icon(category.icon),
+                      label: Text(context.tr(category.labelKey)),
+                      selected: category == _category,
+                      onSelected: (selected) => setState(
+                        () => _category = selected ? category : null,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSizes.md),
             ],
           ),
-          const SizedBox(height: AppSizes.md),
           switch (tasks) {
             AsyncValue(:final value?) => _buildResults(
               value.where(_matches).toList(),
             ),
-            AsyncValue(:final error?) => AppErrorMessage(
-              message: ErrorHandler.getMessageFromError(error),
-              onRetry: () => ref.invalidate(tasksProvider),
+            AsyncValue(:final error?) => SliverToBoxAdapter(
+              child: AppErrorMessage(
+                message: ErrorHandler.getMessageFromError(error),
+                onRetry: () => ref.invalidate(tasksProvider),
+              ),
             ),
-            _ => const Center(child: CircularProgressIndicator()),
+            _ => const SliverToBoxAdapter(
+              child: Center(child: CircularProgressIndicator()),
+            ),
           },
         ],
       ),
@@ -86,17 +95,17 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
   Widget _buildResults(List<Task> tasks) {
     if (tasks.isEmpty) {
-      return AppEmptyState(
-        art: BlockArts.search,
-        message: context.tr('search_empty'),
-        description: context.tr('search_empty_description'),
+      return SliverToBoxAdapter(
+        child: AppEmptyState(
+          art: BlockArts.search,
+          message: context.tr('search_empty'),
+          description: context.tr('search_empty_description'),
+        ),
       );
     }
-    return AppCard.list(
-      children: [
-        for (final task in tasks)
-          TaskTile(key: ValueKey(task.id), task: task, showDate: true),
-      ],
+    return AppSliverCardList(
+      itemCount: tasks.length,
+      itemBuilder: (_, index) => TaskTile(task: tasks[index], showDate: true),
     );
   }
 }

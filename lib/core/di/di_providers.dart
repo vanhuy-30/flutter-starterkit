@@ -6,6 +6,7 @@ import 'package:flutter_starter_kit/core/configs/constants.dart';
 import 'package:flutter_starter_kit/core/network/api_service.dart';
 import 'package:flutter_starter_kit/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_starter_kit/core/network/interceptors/logging_interceptor.dart';
+import 'package:flutter_starter_kit/core/network/network_info.dart';
 import 'package:flutter_starter_kit/core/services/secure_storage_service.dart';
 
 /// Dependency Injection providers
@@ -16,6 +17,13 @@ import 'package:flutter_starter_kit/core/services/secure_storage_service.dart';
 /// Lets the network layer end the session without depending on the auth
 /// feature, which listens to this provider.
 final sessionExpiredProvider = StateProvider<int>((ref) => 0);
+
+final networkInfoProvider = Provider<NetworkInfo>((ref) => NetworkInfo());
+
+/// Has no value until the state is known.
+final isOnlineProvider = StreamProvider<bool>(
+  (ref) => ref.watch(networkInfoProvider).watchConnected(),
+);
 
 // Network providers
 final dioClientProvider = Provider<Dio>((ref) {

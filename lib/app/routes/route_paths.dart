@@ -14,6 +14,8 @@ class Routes {
   static const search = '/search';
   static const settings = '/settings';
   static const editProfile = '$settings/profile';
+  static const changePassword = '$settings/password';
+  static const deleteAccount = '$settings/delete-account';
   static const notifications = '/notifications';
 
   static String task(String id) => '$home/task/${Uri.encodeComponent(id)}';

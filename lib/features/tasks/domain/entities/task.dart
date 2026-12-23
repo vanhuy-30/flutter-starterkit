@@ -1,6 +1,8 @@
+import 'package:equatable/equatable.dart';
+
 enum TaskCategory { work, personal, health, study }
 
-class Task {
+class Task extends Equatable {
   final String id;
   final String title;
   final String note;
@@ -25,4 +27,7 @@ class Task {
     dueAt: dueAt,
     isDone: isDone ?? this.isDone,
   );
+
+  @override
+  List<Object?> get props => [id, title, note, category, dueAt, isDone];
 }
