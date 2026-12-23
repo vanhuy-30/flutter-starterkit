@@ -1,111 +1,40 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
-class OnboardingProgressIndicator extends StatefulWidget {
-  final int currentStepCompleted;
+class OnboardingProgressIndicator extends StatelessWidget {
+  final int completedSteps;
   final int totalSteps;
 
   const OnboardingProgressIndicator({
     super.key,
-    required this.currentStepCompleted,
+    required this.completedSteps,
     required this.totalSteps,
   });
-
-  @override
-  State<OnboardingProgressIndicator> createState() =>
-      _OnboardingProgressIndicatorState();
-}
-
-class _OnboardingProgressIndicatorState
-    extends State<OnboardingProgressIndicator>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-  late Animation<double> _progressAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 500),
-      vsync: this,
-    );
-
-    final calculatedProgress = widget.currentStepCompleted / widget.totalSteps;
-    _progressAnimation = Tween<double>(begin: 0, end: calculatedProgress)
-        .animate(
-          CurvedAnimation(
-            parent: _animationController,
-            curve: Curves.easeInOut,
-          ),
-        );
-
-    _animationController.forward();
-  }
-
-  @override
-  void didUpdateWidget(OnboardingProgressIndicator oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.currentStepCompleted != widget.currentStepCompleted ||
-        oldWidget.totalSteps != widget.totalSteps) {
-      final calculatedProgress =
-          widget.currentStepCompleted / widget.totalSteps;
-      _progressAnimation =
-          Tween<double>(
-            begin: _progressAnimation.value,
-            end: calculatedProgress,
-          ).animate(
-            CurvedAnimation(
-              parent: _animationController,
-              curve: Curves.easeInOut,
-            ),
-          );
-
-      _animationController.reset();
-      _animationController.forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Container(
-            height: 8,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.grey.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(3),
-            ),
-            child: AnimatedBuilder(
-              animation: _progressAnimation,
-              builder: (context, child) {
-                return FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
-                  widthFactor: _progressAnimation.value,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: widget.currentStepCompleted >= widget.totalSteps
-                          ? Colors.blue
-                          : Colors.blue.withValues(alpha: 0.7),
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                  ),
-                );
-              },
-            ),
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: completedSteps / totalSteps),
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeInOut,
+          builder: (context, value, _) => LinearProgressIndicator(
+            value: value,
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(4),
+            color: context.colors.primary,
+            backgroundColor: context.colors.surfaceContainerHighest,
           ),
         ),
         const SizedBox(height: 12),
         Text(
-          '${widget.currentStepCompleted}/${widget.totalSteps} step completed',
+          context.tr(
+            'steps_completed',
+            args: ['$completedSteps', '$totalSteps'],
+          ),
           style: AppTextStyles.normal(),
         ),
       ],

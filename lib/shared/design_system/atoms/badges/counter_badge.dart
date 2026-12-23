@@ -1,49 +1,35 @@
+import 'package:flutter_starter_kit/shared/design_system/atoms/badges/badge_variant.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_starter_kit/core/utils/badge_utils.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 
+/// Count in a pill, such as the number of unread messages. Hidden at zero.
 class CounterBadge extends StatelessWidget {
-  final int value;
+  final int count;
+  final int maxCount;
   final BadgeVariant variant;
-  final bool isZeroVisible;
-  final double? width;
-  final double? height;
-  final double? fontSize;
-  final Color? textColor;
-  final EdgeInsetsGeometry? padding;
-  final BorderRadius? borderRadius;
 
   const CounterBadge({
     super.key,
-    required this.value,
+    required this.count,
+    this.maxCount = 99,
     this.variant = BadgeVariant.error,
-    this.isZeroVisible = false,
-    this.width,
-    this.height,
-    this.fontSize,
-    this.textColor,
-    this.padding,
-    this.borderRadius,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (value == 0 && !isZeroVisible) return const SizedBox.shrink();
+    if (count <= 0) return const SizedBox.shrink();
 
     return Container(
-      width: width ?? 24,
-      height: height ?? 24,
-      padding:
-          padding ?? const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: BadgeUtils.getVariantColor(variant),
-        borderRadius: borderRadius ?? BorderRadius.circular(12),
+        color: variant.color(context),
+        borderRadius: BorderRadius.circular(12),
       ),
-      child: Center(
-        child: AppAutoSizeText(
-          '${value > 99 ? '99+' : value}',
-          color: textColor ?? Colors.white,
-          maxFontSize: fontSize ?? 12,
+      child: Text(
+        count > maxCount ? '$maxCount+' : '$count',
+        style: TextStyle(
+          color: context.colors.surface,
+          fontSize: 12,
           fontWeight: FontWeight.bold,
         ),
       ),

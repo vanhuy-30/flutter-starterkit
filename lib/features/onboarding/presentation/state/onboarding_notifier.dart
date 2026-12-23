@@ -3,17 +3,20 @@ import 'package:flutter_starter_kit/features/onboarding/domain/errors/onboarding
 import 'package:flutter_starter_kit/features/onboarding/domain/models/onboarding_state.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/usecases/complete_onboarding_usecase.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/usecases/get_onboarding_status_usecase.dart';
+import 'package:flutter_starter_kit/features/onboarding/domain/usecases/save_goals_usecase.dart';
 import 'package:flutter_starter_kit/features/onboarding/domain/usecases/save_interests_usecase.dart';
 
 class OnboardingNotifier extends StateNotifier<OnboardingState> {
   final GetOnboardingStatusUseCase _getStatusUseCase;
   final CompleteOnboardingUseCase _completeUseCase;
   final SaveInterestsUseCase _saveInterestsUseCase;
+  final SaveGoalsUseCase _saveGoalsUseCase;
 
   OnboardingNotifier(
     this._getStatusUseCase,
     this._completeUseCase,
     this._saveInterestsUseCase,
+    this._saveGoalsUseCase,
   ) : super(const OnboardingState());
 
   /// Initialize onboarding status
@@ -68,6 +71,10 @@ class OnboardingNotifier extends StateNotifier<OnboardingState> {
       // Save selected interests if any
       if (state.selectedInterests.isNotEmpty) {
         await _saveInterestsUseCase.execute(state.selectedInterests);
+      }
+
+      if (state.selectedGoals.isNotEmpty) {
+        await _saveGoalsUseCase.execute(state.selectedGoals);
       }
 
       // Mark onboarding as completed

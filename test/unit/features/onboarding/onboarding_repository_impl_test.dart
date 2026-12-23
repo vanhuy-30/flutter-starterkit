@@ -30,20 +30,10 @@ class MockPreferencesService implements PreferencesService {
   Future<void> init() async {}
 
   @override
-  Future<void> setDarkMode(bool isDarkMode) async {
-    if (_shouldThrowError) throw Exception('Test error');
-  }
+  Future<void> setThemeMode(ThemeMode mode) async {}
 
   @override
-  bool getDarkMode() => false;
-
-  @override
-  Future<void> setLocale(dynamic locale) async {
-    if (_shouldThrowError) throw Exception('Test error');
-  }
-
-  @override
-  Locale? getLocale() => null;
+  ThemeMode getThemeMode() => ThemeMode.system;
 
   @override
   Future<void> setOnboardingCompleted(bool isCompleted) async {
@@ -137,17 +127,6 @@ void main() {
           );
         },
       );
-    });
-
-    group('getAvailableInterests', () {
-      test('should return list of available interests', () async {
-        final interests = await repository.getAvailableInterests();
-
-        expect(interests, isA<List<String>>());
-        expect(interests.length, greaterThan(0));
-        expect(interests, contains('User Interface'));
-        expect(interests, contains('User Experience'));
-      });
     });
 
     group('saveSelectedInterests', () {

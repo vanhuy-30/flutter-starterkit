@@ -7,14 +7,12 @@ import 'package:flutter_starter_kit/features/auth/presentation/state/auth_provid
 
 class LoginState {
   final bool isLoading;
-  final bool obscurePassword;
   final String? error;
   final TextEditingController usernameController;
   final TextEditingController passwordController;
 
   const LoginState({
     this.isLoading = false,
-    this.obscurePassword = true,
     this.error,
     required this.usernameController,
     required this.passwordController,
@@ -22,14 +20,12 @@ class LoginState {
 
   LoginState copyWith({
     bool? isLoading,
-    bool? obscurePassword,
     String? error,
     TextEditingController? usernameController,
     TextEditingController? passwordController,
   }) {
     return LoginState(
       isLoading: isLoading ?? this.isLoading,
-      obscurePassword: obscurePassword ?? this.obscurePassword,
       error: error,
       usernameController: usernameController ?? this.usernameController,
       passwordController: passwordController ?? this.passwordController,
@@ -47,10 +43,6 @@ class LoginNotifier extends StateNotifier<LoginState> {
           passwordController: TextEditingController(),
         ),
       );
-
-  void togglePasswordVisibility() {
-    state = state.copyWith(obscurePassword: !state.obscurePassword);
-  }
 
   Future<void> login() async {
     if (state.usernameController.text.isEmpty ||

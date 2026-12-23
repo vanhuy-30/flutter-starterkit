@@ -106,9 +106,6 @@ class AppIcons {
   static const IconData google = Icons.g_mobiledata;
   static const IconData facebook = Icons.facebook;
   static const IconData apple = Icons.apple;
-
-  // Navigation icons
-  static const IconData arrowForwardIos = Icons.arrow_forward_ios;
 }
 
 /// App Icon Widget
@@ -138,76 +135,6 @@ class AppIcon extends StatelessWidget {
     this.padding,
   });
 
-  /// Create an icon with primary color
-  const AppIcon.primary({
-    super.key,
-    required this.icon,
-    this.size,
-    this.onTap,
-    this.fit = BoxFit.contain,
-    this.semanticLabel,
-    this.showBackground = false,
-    this.backgroundRadius,
-    this.padding,
-  }) : color = AppColors.primaryColor,
-       backgroundColor = null;
-
-  /// Create an icon with secondary color
-  const AppIcon.secondary({
-    super.key,
-    required this.icon,
-    this.size,
-    this.onTap,
-    this.fit = BoxFit.contain,
-    this.semanticLabel,
-    this.showBackground = false,
-    this.backgroundRadius,
-    this.padding,
-  }) : color = AppColors.textSecondaryColor,
-       backgroundColor = null;
-
-  /// Create an icon with success color
-  const AppIcon.success({
-    super.key,
-    required this.icon,
-    this.size,
-    this.onTap,
-    this.fit = BoxFit.contain,
-    this.semanticLabel,
-    this.showBackground = false,
-    this.backgroundRadius,
-    this.padding,
-  }) : color = AppColors.successColor,
-       backgroundColor = null;
-
-  /// Create an icon with error color
-  const AppIcon.error({
-    super.key,
-    required this.icon,
-    this.size,
-    this.onTap,
-    this.fit = BoxFit.contain,
-    this.semanticLabel,
-    this.showBackground = false,
-    this.backgroundRadius,
-    this.padding,
-  }) : color = AppColors.errorColor,
-       backgroundColor = null;
-
-  /// Create an icon with warning color
-  const AppIcon.warning({
-    super.key,
-    required this.icon,
-    this.size,
-    this.onTap,
-    this.fit = BoxFit.contain,
-    this.semanticLabel,
-    this.showBackground = false,
-    this.backgroundRadius,
-    this.padding,
-  }) : color = AppColors.warningColor,
-       backgroundColor = null;
-
   /// Create an icon with background
   const AppIcon.withBackground({
     super.key,
@@ -224,13 +151,8 @@ class AppIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
     final defaultSize = size ?? 24;
-    final defaultColor =
-        color ??
-        (isDark ? AppColors.darkThemeTextColor : AppColors.lightThemeTextColor);
+    final defaultColor = color ?? context.colors.onSurface;
 
     Widget iconWidget;
 
@@ -262,9 +184,7 @@ class AppIcon extends StatelessWidget {
       iconWidget = Container(
         padding: padding ?? const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color:
-              backgroundColor ??
-              (isDark ? AppColors.darkSurface : AppColors.backgroundColor),
+          color: backgroundColor ?? context.colors.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(backgroundRadius ?? 8),
         ),
         child: iconWidget,

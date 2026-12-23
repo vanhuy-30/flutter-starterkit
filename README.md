@@ -8,7 +8,7 @@ A Flutter starter project focused on Clean Architecture, Riverpod, Firebase, mul
 
 - Clean Architecture and MVVM pattern utilizing Riverpod.
 - GoRouter navigation integrated with custom route guards and deep link support.
-- Atomic design system (atoms to organisms) featuring theme switching and design tokens.
+- Atomic design system (atoms to organisms) with light, dark and device themes and design tokens.
 - Built-in support for localization, onboarding flows, biometrics, and caching strategies (Hive, SharedPreferences, SecureStorage).
 - Opt-in service wrappers for Firebase Cloud Messaging, Remote Config, Analytics, and Performance Monitoring.
 - Multi-environment configurations using `.env` files (`main_dev`, `main_stg`, `main_prod`).
@@ -19,9 +19,9 @@ A Flutter starter project focused on Clean Architecture, Riverpod, Firebase, mul
 ## Architecture & Layers
 
 - **app/**: Contains the bootstrap logic (`AppBootstrap`), application lifecycle handlers, global Riverpod providers, and the router/guards configuration.
-- **core/**: Houses environment configurations (`Env`, `AppConfig`), networking implementations (Dio API client and interceptors), centralized error handling, dependency injection setup, and core services (analytics, push notifications, remote configuration, storage, security, background tasks, etc.).
+- **core/**: Houses environment configurations (`Env`, `AppConfig`), networking implementations (Dio API client and interceptors), centralized error handling, dependency injection setup, and core services (analytics, push notifications, remote configuration, storage, biometrics, background tasks, etc.).
 - **features/**: Modular domain implementations (e.g., authentication, onboarding, home, settings, search). Each feature encompasses its own data, domain, and presentation layers along with corresponding Riverpod view models.
-- **shared/**: Contains the atomic design system, reusable mixins (cache, biometrics, update), common UI components (splash, not-found pages), and shared view models.
+- **shared/**: Contains the atomic design system and the shared pages (splash, not found).
 - **entrypoints**: Entry files `main.dart`, `main_dev.dart`, `main_stg.dart`, and `main_prod.dart` that load the respective `.env` files and execute the application bootstrap flow.
 
 ---
@@ -33,7 +33,7 @@ lib/
 ├── app/                 # Bootstrap, routes, global providers, lifecycle
 ├── core/                # Configs, env, DI, network, services, utils
 ├── features/            # Domain modules (auth, onboarding, settings, ...)
-├── shared/              # Design system, mixins, shared pages/viewmodels
+├── shared/              # Design system, shared pages
 ├── main.dart            # Default (production) entry point
 ├── main_dev.dart
 ├── main_stg.dart
@@ -47,6 +47,7 @@ assets/
 └── env/                 # .env.dev, .env.staging, .env.production (untracked)
 
 test/
+├── helpers/             # pumpApp, which starts the whole app in a test
 ├── unit/                # Core, router and feature logic
 └── widget_test.dart
 ```
@@ -57,10 +58,10 @@ test/
 
 - **State Management**: Clean Architecture principles paired with MVVM and Riverpod.
 - **Firebase Services**: Remote Config, Cloud Messaging, Analytics, and Performance tracking. Not initialized until you add your own Firebase project.
-- **Security**: Biometric authentication, secure storage, JWT handling, API rate limiting, and request retry mechanisms.
+- **Security**: Biometric authentication, secure storage, API rate limiting, and request retry mechanisms.
 - **Data Persistence**: Integrated with Hive, SharedPreferences, and SecureStorage for robust cache management.
-- **File Handling**: Utilities for managing file permissions, path resolution, and generic file downloading/uploading.
-- **Performance & Monitoring**: Code-quality hooks, background task execution, and application lifecycle management.
+- **File Handling**: Downloading, uploading and managing files in the folders of the app.
+- **Performance & Monitoring**: Logging with export, background tasks, and application lifecycle management.
 - **UI/UX Infrastructure**: Dynamic theming, localization, splash screens, loading animations (Lottie), shimmer effects, cached images, auto-sizing text, and OTP input formatting.
 
 ---
@@ -130,19 +131,21 @@ flutter run --flavor prod -t lib/main_prod.dart
 ### Make it yours
 
 - **App ID**: replace `com.example.flutter_starter_kit` in `android/app/build.gradle` (and the Kotlin package) and `com.example.flutterStarterKit` in the Xcode project.
-- **Splash screen**: replace `splash_logo.png` and `branding.png` in `assets/images`, then run `dart run flutter_native_splash:create`.
+- **Splash screen**: replace `splash_logo.png` and `branding.png` in `assets/images`, set the light and dark background in `pubspec.yaml`, then run `dart run flutter_native_splash:create`.
 - **iOS device builds**: create `ios/Flutter/Signing.local.xcconfig` (untracked) with `DEVELOPMENT_TEAM = YOUR_TEAM_ID`.
+- **Colors**: change `AppColors.light` and `AppColors.dark`. See [Themes](#themes).
+- **Languages**: see [Languages](#languages).
 - **Android release builds**: they are signed with the debug key. Add your own signing config before you publish.
 - **API**: replace the mock calls in `AuthRepositoryImpl`. `AuthInterceptor` refreshes tokens with `POST /refresh`; change `refreshPath` if your API differs.
 - **Firebase**: run `flutterfire configure`, then call `FirebaseService.initialize()` in `AppBootstrap`.
-- **Universal links on iOS**: change the domain in `DeepLinkConfig`, then add the Associated Domains capability in Xcode. It needs a paid Apple Developer account.
+- **Deep links**: go_router opens them. Change the scheme and domain in `AndroidManifest.xml` and `Info.plist`. For universal links on iOS, also add the Associated Domains capability in Xcode, which needs a paid Apple Developer account.
 
 ---
 
 ## State Management
 
 - Global providers are located in `lib/app/providers` and feature-specific providers in `features/**/presentation/state`.
-- The kit runs on Riverpod 3. Existing notifiers use `StateNotifierProvider`, which Riverpod keeps in `package:flutter_riverpod/legacy.dart`. Prefer `NotifierProvider` or code-generated providers for new code.
+- The kit runs on Riverpod 3. Existing notifiers use `StateNotifierProvider`, which Riverpod keeps in `package:flutter_riverpod/legacy.dart`. Prefer `NotifierProvider` for new code, as in `ThemeNotifier`.
 - Override dependencies when necessary using `ProviderScope`.
 - Designed to integrate seamlessly with the internal design system widgets and GoRouter navigation.
 
@@ -187,14 +190,14 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 | Domain | Packages |
 |---------|----------|
-| State Management | `flutter_riverpod`, `riverpod_generator` |
+| State Management | `flutter_riverpod` |
 | Networking | `dio`, `retrofit`, `json_serializable`, `connectivity_plus` |
-| Storage | `hive_ce`, `hive_ce_flutter`, `shared_preferences`, `flutter_secure_storage` |
+| Storage | `hive_ce`, `hive_ce_flutter`, `shared_preferences` |
 | Localization | `easy_localization` |
-| User Interface | `material_ui`, `google_fonts`, `shimmer`, `cached_network_image`, `flutter_svg`, `auto_size_text`, `calendar_date_picker2`, `lottie` |
+| User Interface | `material_ui`, `google_fonts`, `shimmer`, `cached_network_image`, `flutter_svg`, `auto_size_text`, `lottie`, `pinput` |
 | Firebase | `firebase_core`, `firebase_remote_config`, `firebase_messaging`, `firebase_analytics`, `firebase_performance` |
-| Infrastructure | `go_router`, `flutter_dotenv`, `app_links`, `workmanager`, `upgrader`, `flutter_local_notifications` |
-| Security & System | `local_auth`, `permission_handler`, `device_info_plus`, `package_info_plus`, `jwt_decoder` |
+| Infrastructure | `go_router`, `flutter_dotenv`, `workmanager`, `upgrader`, `flutter_local_notifications` |
+| Security | `local_auth`, `flutter_secure_storage` |
 
 ---
 
@@ -205,7 +208,6 @@ These services are opt-in: nothing starts them until you call them.
 ### App Update Service
 ```dart
 final updateService = AppUpdateService();
-await updateService.initialize();
 
 class MyApp extends ConsumerWidget {
   const MyApp({super.key});
@@ -221,19 +223,21 @@ class MyApp extends ConsumerWidget {
 }
 ```
 
-### Security Service
+### Biometric & Secure Storage Services
 ```dart
-final securityService = SecurityService();
-final authenticated = await securityService.authenticateWithBiometrics();
-await securityService.saveSecureData('key', 'value');
-final value = await securityService.getSecureData('key');
+final authenticated = await BiometricService().authenticate();
+// Or with a dialog that lets the user retry:
+final confirmed = await BiometricAuthDialog.show(context);
+
+final storage = ref.read(secureStorageServiceProvider);
+await storage.saveAccessToken('token');
 ```
 
 ### File Service
 ```dart
 final fileService = FileService();
-await fileService.initialize();
 
+// Saved in the documents folder of the app, which needs no permission.
 await fileService.downloadFile(
   url: 'https://example.com/file.pdf',
   fileName: 'document.pdf',
@@ -262,9 +266,7 @@ await cacheService.clearCache();
 ### Performance Service
 ```dart
 final performanceService = PerformanceService();
-final trace = await performanceService.startCustomTrace('screen_load');
-// Work to measure
-await trace.stop();
+final user = await performanceService.measure('load_user', loadUser);
 ```
 
 ### Background Task Service
@@ -289,33 +291,47 @@ await analyticsService.logEvent(
 );
 ```
 
-### Error Handling Service
+### Error Messages
 ```dart
-final errorHandler = ErrorHandlingService();
-
 try {
   // Executable code
-} catch (e, s) {
-  await errorHandler.handleError(
-    e,
-    s,
-    context: {'operation': 'API_CALL'},
-  );
+} catch (e) {
+  // Translated, without technical details
+  context.showSnackBar(ErrorHandler.getMessageFromError(e));
 }
 ```
 
 ### Additional Utilities
-Further helper classes for documentation generation, rate limiting, request retries, and application lifecycle tracking are available in the `lib/core/services/` directory.
+Further helper classes for rate limiting, request retries, and application lifecycle tracking are available in the `lib/core/services/` directory.
 
 ---
 
 ## Design System & Navigation
 
 - **Riverpod Global State**: Found in `lib/app/providers/app_providers.dart` and `features/**/presentation/state`.
-- **Navigation & Guards**: Implemented using GoRouter under `lib/app/routes`. The app stays on the splash page until the saved session is read. The `RouteGuard` orchestrates onboarding and authentication redirects, exposing methods like `navigateWithGuard` and `pushWithGuard`.
+- **Navigation & Guards**: Implemented using GoRouter under `lib/app/routes`. The app stays on the splash page until the saved session is read. `RouteGuard` redirects to onboarding or login when needed; add pages that need a signed-in user to its `_protectedRoutes`.
 - **Atomic Components**: Accessible internally at `lib/shared/design_system`. Includes `AppTheme`, standardized colors, typography, buttons (atoms), formatting blocks (molecules), and complex layouts (organisms).
-- **Localization**: Uses `EasyLocalization` layered within `AppBootstrap`. Define keys in `assets/translations` and implement `.tr()` in UI.
-- **Data Stores**: Use `SecureStorageService` for tokens, `HiveService` for standard caching, and `PreferencesService` for application settings such as theme and locale preferences.
+- **Data Stores**: Use `SecureStorageService` for tokens, `HiveService` for standard caching, and `PreferencesService` for application settings such as the theme.
+
+### Themes
+
+The user picks light, dark or the theme of the device in the settings.
+
+- Colors are defined once per theme in `lib/shared/design_system/theme/app_colors.dart`.
+- Widgets read them from the active theme, so they work in both. Avoid fixed colors such as `Colors.white`:
+  ```dart
+  Icon(Icons.info, color: context.colors.primary);
+  Icon(Icons.check, color: context.statusColors.success);
+  ```
+- `test/unit/app/app_theme_test.dart` checks the text contrast of every page in both themes. Add your pages there.
+
+### Languages
+
+The app starts in the language of the device, and the user can change it in the settings.
+
+- Texts are in `assets/translations`. Use `context.tr('key')` in widgets, so they follow a change of language, and `'key'.tr()` where there is no `BuildContext`.
+- To add a language, create its file in `assets/translations`, add it to `appLanguages` in `lib/core/configs/app_languages.dart`, and to `CFBundleLocalizations` in `ios/Runner/Info.plist`.
+- `test/unit/core/translations_test.dart` fails when a key is missing in a language or no longer used.
 
 ---
 
@@ -327,7 +343,7 @@ Further helper classes for documentation generation, rate limiting, request retr
 | Pre-commit Hook | `make hooks` | Optional. Formats staged files, runs `flutter analyze`, and flags prints/TODOs. |
 | Code Analysis | `flutter analyze` | Executes internal lint rules via `analysis_options.yaml`. |
 | Run Test Suites | `./test_coverage.sh` | Runs all tests and writes `coverage/lcov.info`, plus an HTML report if `lcov` is installed. |
-| Generate Assets | `make gen-code` | Runs build_runner to auto-generate providers and serializations. |
+| Generate Assets | `make gen-code` | Runs build_runner to generate the Retrofit, Freezed and Hive code. |
 | Watch Definitions | `make gen-code-watch` | Development watch mode for code generation. |
 | Android Build | `make build-apk FLAVOR=dev` | Compiles APK target (`dev`, `stg`, or `prod`). |
 | iOS Build | `make build-ipa FLAVOR=dev` | Compiles IPA target (`dev`, `stg`, or `prod`) on macOS endpoints. |
@@ -344,6 +360,7 @@ make build-ipa FLAVOR=prod
 
 ## Testing Implementation
 
+- `test/helpers/pump_app.dart`: Starts the whole app with real translations, signed in or not.
 - `test/unit/`: Core, router and feature logic, with fakes for storage and the network.
 - `test/widget_test.dart`: Widget test example.
 

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,10 +23,19 @@ class MainShellPage extends StatelessWidget {
         currentIndex: navigationShell.currentIndex,
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        items: [
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.home),
+            label: context.tr('home'),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.search),
+            label: context.tr('search'),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.person),
+            label: context.tr('profile'),
+          ),
         ],
       ),
     );

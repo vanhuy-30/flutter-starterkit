@@ -9,13 +9,6 @@ class BiometricService {
   BiometricService._internal();
 
   final LocalAuthentication _localAuth = LocalAuthentication();
-  bool _isInitialized = false;
-
-  // Initialize service
-  Future<void> initialize() async {
-    if (_isInitialized) return;
-    _isInitialized = true;
-  }
 
   // Check if device supports biometrics
   Future<bool> isBiometricsAvailable() async {
@@ -53,16 +46,6 @@ class BiometricService {
     }
   }
 
-  // Check if device has biometrics enrolled
-  Future<bool> hasEnrolledBiometrics() async {
-    try {
-      return await _localAuth.isDeviceSupported();
-    } on PlatformException catch (e) {
-      debugPrint('Error checking enrolled biometrics: $e');
-      return false;
-    }
-  }
-
   // Stop authentication
   Future<void> stopAuthentication() async {
     try {
@@ -72,17 +55,7 @@ class BiometricService {
     }
   }
 
-  // Get device supported biometrics
-  Future<List<BiometricType>> getDeviceSupportedBiometrics() async {
-    try {
-      return await _localAuth.getAvailableBiometrics();
-    } on PlatformException catch (e) {
-      debugPrint('Error getting supported biometrics: $e');
-      return [];
-    }
-  }
-
-  // Check if device supports strong authentication
+  // Check if device supports biometrics or a passcode
   Future<bool> isDeviceSupported() async {
     try {
       return await _localAuth.isDeviceSupported();

@@ -9,12 +9,10 @@ class AppConstants {
   static const Duration requestTimeout = Duration(seconds: 30);
 
   // Localization constants
-  static const List<Locale> supportedLocales = [Locale('en'), Locale('vi')];
   static const String translationsPath = 'assets/translations';
   static const Locale fallbackLocale = Locale('en');
 
   // Storage keys
-  static const String themeKey = 'app_theme_mode';
-  static const String localeKey = 'app_locale';
+  static const String themeKey = 'theme_mode';
   static const String onboardingKey = 'onboarding_completed';
 }

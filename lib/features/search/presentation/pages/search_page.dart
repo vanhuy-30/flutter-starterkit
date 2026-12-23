@@ -1,31 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
+import 'package:flutter_starter_kit/shared/design_system/widgets/common_widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 
-class SearchPage extends ConsumerWidget {
+class SearchPage extends StatelessWidget {
   const SearchPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: AppText(
-          'search'.tr(),
-          style: Theme.of(context).textTheme.headlineSmall
-              ?.copyWith(fontWeight: FontWeight.bold),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.search, size: 64, color: Colors.grey),
-            SizedBox(height: 16),
-            AppText('Search functionality coming soon...'),
-          ],
-        ),
+      appBar: AppBar(title: Text(context.tr('search'))),
+      body: AppEmptyState(
+        icon: AppIcons.search,
+        message: context.tr('search_coming_soon'),
       ),
     );
   }

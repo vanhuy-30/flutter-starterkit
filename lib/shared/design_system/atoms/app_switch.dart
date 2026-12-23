@@ -26,15 +26,13 @@ class AppSwitch extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (label != null)
-          Text(label!, style: labelStyle ?? AppTextStyles.normal())
-        else
-          const SizedBox.shrink(),
+          Text(label!, style: labelStyle ?? AppTextStyles.normal()),
         Switch(
           value: value,
           onChanged: onChanged,
-          activeThumbColor: activeColor ?? AppColors.primaryColor,
+          activeThumbColor: activeColor ?? context.colors.primary,
           activeTrackColor:
-              activeTrackColor ?? AppColors.primaryColor.withValues(alpha: 0.5),
+              activeTrackColor ?? context.colors.primary.withValues(alpha: 0.5),
         ),
       ],
     );

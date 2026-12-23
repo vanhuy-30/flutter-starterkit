@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.flutter_starter_kit"
-    // Required by flutter_local_notifications and permission_handler.
+    // Required by flutter_local_notifications.
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 

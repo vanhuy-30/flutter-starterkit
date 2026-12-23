@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
+/// Main button. Uses the primary color of the theme unless [color] is set.
 class AppButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
@@ -9,18 +10,18 @@ class AppButton extends StatelessWidget {
   final Color? textColor;
   final double? width;
   final double? height;
-  final double? borderRadius;
+  final double borderRadius;
 
   const AppButton({
     super.key,
     required this.text,
     this.onPressed,
     this.isDisabled = false,
-    this.color = AppColors.buttonColor,
-    this.textColor = AppColors.buttonTextColor,
+    this.color,
+    this.textColor,
     this.width = double.infinity,
-    this.height = 50.0,
-    this.borderRadius = 12.0,
+    this.height = 50,
+    this.borderRadius = 12,
   });
 
   @override
@@ -31,24 +32,17 @@ class AppButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isDisabled ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: isDisabled ? AppColors.lightBorder : color,
-          textStyle: TextStyle(
-            color: isDisabled ? AppColors.textSecondaryColor : textColor,
-          ),
+          backgroundColor: color ?? context.colors.primary,
+          foregroundColor: textColor ?? context.colors.onPrimary,
+          disabledBackgroundColor: context.colors.surfaceContainerHighest,
+          disabledForegroundColor: context.colors.onSurfaceVariant,
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadius!),
+            borderRadius: BorderRadius.circular(borderRadius),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 15),
-          elevation: isDisabled ? 0 : 5,
+          elevation: 2,
         ),
-        child: Text(
-          text,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: isDisabled ? AppColors.textSecondaryColor : textColor,
-          ),
-        ),
+        child: Text(text, textAlign: TextAlign.center),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -39,7 +40,7 @@ class AppCachedNetworkImage extends StatelessWidget {
             placeholder ?? const Center(child: CircularProgressIndicator()),
         errorWidget: (context, url, error) =>
             errorWidget ??
-            const Center(child: Icon(Icons.error, color: Colors.red)),
+            Center(child: Icon(Icons.error, color: context.colors.error)),
       ),
     );
   }

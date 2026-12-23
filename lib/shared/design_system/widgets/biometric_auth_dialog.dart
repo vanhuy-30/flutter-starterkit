@@ -1,24 +1,28 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_starter_kit/core/services/navigation_service.dart';
+import 'package:flutter_starter_kit/core/services/biometric_service.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/services/biometric_service.dart';
-
+/// Asks for a fingerprint or face as soon as it opens, and lets the user retry.
 class BiometricAuthDialog extends StatefulWidget {
-  final String title;
-  final String message;
-  final VoidCallback? onSuccess;
-  final VoidCallback? onFailure;
-  final bool showCancelButton;
+  final String? title;
+  final String? message;
 
-  const BiometricAuthDialog({
-    super.key,
-    this.title = 'biometric_auth_title',
-    this.message = 'biometric_auth_message',
-    this.onSuccess,
-    this.onFailure,
-    this.showCancelButton = true,
-  });
+  const BiometricAuthDialog({super.key, this.title, this.message});
+
+  /// Completes with true when the user is authenticated.
+  static Future<bool> show(
+    BuildContext context, {
+    String? title,
+    String? message,
+  }) async {
+    final authenticated = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => BiometricAuthDialog(title: title, message: message),
+    );
+    return authenticated ?? false;
+  }
 
   @override
   State<BiometricAuthDialog> createState() => _BiometricAuthDialogState();
@@ -27,83 +31,66 @@ class BiometricAuthDialog extends StatefulWidget {
 class _BiometricAuthDialogState extends State<BiometricAuthDialog> {
   final _biometricService = BiometricService();
   bool _isAuthenticating = false;
-  String? _errorMessage;
+  String? _errorKey;
 
   @override
   void initState() {
     super.initState();
-    _checkBiometrics();
-  }
-
-  Future<void> _checkBiometrics() async {
-    final isAvailable = await _biometricService.isBiometricsAvailable();
-    if (!isAvailable) {
-      setState(() {
-        _errorMessage = 'device_not_support_biometric'.tr();
-      });
-    } else {
-      await _authenticate();
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _authenticate());
   }
 
   Future<void> _authenticate() async {
-    if (_isAuthenticating) return; // Prevent multiple calls
-
-    _updateState(isAuthenticating: true, errorMessage: null);
-
-    try {
-      final success = await _biometricService.authenticate(
-        localizedReason: widget.message,
-      );
-
-      if (success) {
-        widget.onSuccess?.call();
-        if (mounted) context.nav.pop(context, true);
-      } else {
-        _updateState(errorMessage: 'authentication_failed'.tr());
-        widget.onFailure?.call();
-      }
-    } on Exception catch (e) {
-      _updateState(errorMessage: '${'error'.tr()}: ${e.toString()}');
-      widget.onFailure?.call();
-    } finally {
-      if (mounted) {
-        _updateState(isAuthenticating: false);
-      }
-    }
-  }
-
-  void _updateState({bool? isAuthenticating, String? errorMessage}) {
-    if (!mounted) return;
+    if (_isAuthenticating || !mounted) return;
+    final reason = widget.message ?? context.tr('biometric_auth_message');
     setState(() {
-      if (isAuthenticating != null) _isAuthenticating = isAuthenticating;
-      if (errorMessage != null) _errorMessage = errorMessage;
+      _isAuthenticating = true;
+      _errorKey = null;
+    });
+
+    final isAvailable = await _biometricService.isBiometricsAvailable();
+    final success =
+        isAvailable &&
+        await _biometricService.authenticate(localizedReason: reason);
+    if (!mounted) return;
+
+    if (success) {
+      Navigator.of(context).pop(true);
+      return;
+    }
+    setState(() {
+      _isAuthenticating = false;
+      _errorKey = isAvailable
+          ? 'authentication_failed'
+          : 'device_not_support_biometric';
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.title.tr()),
+      title: Text(widget.title ?? context.tr('biometric_auth_title')),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (_isAuthenticating)
+          if (_errorKey == null)
             const CircularProgressIndicator()
-          else if (_errorMessage != null)
-            Text(_errorMessage!, style: const TextStyle(color: Colors.red))
           else
-            Text(widget.message.tr()),
+            Text(
+              context.tr(_errorKey!),
+              style: TextStyle(color: context.colors.error),
+            ),
         ],
       ),
       actions: [
-        if (widget.showCancelButton)
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(context.tr('cancel')),
+        ),
+        if (_errorKey != null)
           TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text('cancel'.tr()),
+            onPressed: _authenticate,
+            child: Text(context.tr('try_again')),
           ),
-        if (!_isAuthenticating && _errorMessage != null)
-          TextButton(onPressed: _authenticate, child: Text('try_again'.tr())),
       ],
     );
   }
