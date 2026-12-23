@@ -128,8 +128,10 @@ class Formatters {
   }
 
   /// Format international phone number
-  static String formatInternationalPhone(String phone,
-      {String countryCode = '+84'}) {
+  static String formatInternationalPhone(
+    String phone, {
+    String countryCode = '+84',
+  }) {
     final cleaned = phone.replaceAll(RegExp(r'[^\d]'), '');
     if (cleaned.startsWith('0')) {
       return '$countryCode${cleaned.substring(1)}';
@@ -165,9 +167,11 @@ class Formatters {
 
     return name
         .split(' ')
-        .map((word) => word.isNotEmpty
-            ? '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}'
-            : '')
+        .map(
+          (word) => word.isNotEmpty
+              ? '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}'
+              : '',
+        )
         .join(' ')
         .trim();
   }

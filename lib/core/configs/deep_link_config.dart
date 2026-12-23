@@ -40,10 +40,7 @@ class DeepLinkConfig {
         return null;
       }
 
-      return {
-        'path': uri.path,
-        'queryParams': uri.queryParameters,
-      };
+      return {'path': uri.path, 'queryParams': uri.queryParameters};
     } catch (e) {
       return null;
     }

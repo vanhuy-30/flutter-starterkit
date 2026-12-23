@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:flutter_starter_kit/features/settings/domain/repositories/settings_repository.dart';
 
 /// Use case for changing language

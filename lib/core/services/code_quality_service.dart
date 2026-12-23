@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:logger/logger.dart';
+
 import 'dart:io';
+
 import 'package:path_provider/path_provider.dart';
 
 class CodeQualityService {
@@ -10,12 +12,13 @@ class CodeQualityService {
 
   final Logger _logger = Logger(
     printer: PrettyPrinter(
-        methodCount: 2,
-        errorMethodCount: 8,
-        lineLength: 120,
-        colors: true,
-        printEmojis: true,
-        dateTimeFormat: DateTimeFormat.onlyTimeAndSinceStart),
+      methodCount: 2,
+      errorMethodCount: 8,
+      lineLength: 120,
+      colors: true,
+      printEmojis: true,
+      dateTimeFormat: DateTimeFormat.onlyTimeAndSinceStart,
+    ),
   );
 
   final List<Map<String, dynamic>> _logBuffer = [];
@@ -48,8 +51,12 @@ class CodeQualityService {
     _logger.t(message, error: error, stackTrace: stackTrace);
   }
 
-  void _addToBuffer(String level, String message,
-      [dynamic error, StackTrace? stackTrace]) {
+  void _addToBuffer(
+    String level,
+    String message, [
+    dynamic error,
+    StackTrace? stackTrace,
+  ]) {
     _logBuffer.add({
       'timestamp': DateTime.now().toIso8601String(),
       'level': level,
@@ -78,7 +85,11 @@ class CodeQualityService {
 
   // Network requests
   void logNetworkRequest(
-      String url, String method, int statusCode, Duration duration) {
+    String url,
+    String method,
+    int statusCode,
+    Duration duration,
+  ) {
     final message =
         'Network: $method $url - $statusCode (${duration.inMilliseconds}ms)';
     logInfo(message);
@@ -181,8 +192,9 @@ class CodeQualityService {
 
       final buffer = StringBuffer();
       for (final log in _logBuffer) {
-        buffer
-            .writeln('${log['timestamp']} [${log['level']}] ${log['message']}');
+        buffer.writeln(
+          '${log['timestamp']} [${log['level']}] ${log['message']}',
+        );
         if (log['error'] != null) {
           buffer.writeln('Error: ${log['error']}');
         }
