@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:path_provider/path_provider.dart' as path_provider;
-import 'package:permission_handler/permission_handler.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as path;
@@ -13,25 +12,9 @@ class FileService {
   FileService._internal();
 
   final Dio _dio = Dio();
-  bool _isInitialized = false;
 
   Future<T> _runFileOperation<T>(T Function() operation) {
     return Isolate.run(operation);
-  }
-
-  // Initialize service
-  Future<void> initialize() async {
-    if (_isInitialized) return;
-    _isInitialized = true;
-  }
-
-  // Request storage permission
-  Future<bool> requestStoragePermission() async {
-    if (Platform.isAndroid) {
-      final status = await Permission.storage.request();
-      return status.isGranted;
-    }
-    return true;
   }
 
   // Get temporary directory
@@ -54,7 +37,8 @@ class FileService {
     return path_provider.getExternalStorageDirectory();
   }
 
-  // Download file
+  // Download file into the app's documents directory, or [directory].
+  // Neither needs a storage permission.
   Future<String> downloadFile({
     required String url,
     required String fileName,
@@ -62,12 +46,6 @@ class FileService {
     void Function(int, int)? onProgress,
   }) async {
     try {
-      // Request storage permission
-      final hasPermission = await requestStoragePermission();
-      if (!hasPermission) {
-        throw Exception('Storage permission denied');
-      }
-
       // Get download directory
       final targetDirectoryPath =
           directory ?? (await getApplicationDocumentsDirectory()).path;
@@ -86,7 +64,8 @@ class FileService {
       // Create file path
       final filePath = path.join(targetDirectoryPath, fileName);
 
-      // Download file
+      // Download file into the app's documents directory, or [directory].
+      // Neither needs a storage permission.
       await _dio.download(url, filePath, onReceiveProgress: onProgress);
 
       return filePath;

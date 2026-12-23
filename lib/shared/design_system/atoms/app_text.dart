@@ -38,7 +38,7 @@ class AppText extends StatelessWidget {
           style ??
           TextStyle(
             fontWeight: fontWeight ?? FontWeight.normal,
-            color: color ?? Colors.black,
+            color: color,
             letterSpacing: letterSpacing,
             decoration: decoration,
           ),
@@ -89,7 +89,7 @@ class AppAutoSizeText extends StatelessWidget {
           style ??
           TextStyle(
             fontWeight: fontWeight ?? FontWeight.normal,
-            color: color ?? Colors.black,
+            color: color,
             letterSpacing: letterSpacing,
             decoration: decoration,
           ),

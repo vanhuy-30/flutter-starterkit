@@ -1,5 +1,4 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
 import 'package:flutter_starter_kit/core/utils/extensions.dart';
@@ -8,109 +7,64 @@ import 'package:flutter_starter_kit/features/auth/presentation/state/login_notif
 import 'package:flutter_starter_kit/features/auth/presentation/widgets/login_form.dart';
 import 'package:flutter_starter_kit/shared/assets/icons.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
-class LoginPage extends ConsumerStatefulWidget {
+/// The router opens the home page once the user is signed in.
+class LoginPage extends ConsumerWidget {
   const LoginPage({super.key});
 
   @override
-  ConsumerState<LoginPage> createState() => _LoginPageState();
-}
-
-class _LoginPageState extends ConsumerState<LoginPage> {
-  @override
-  void initState() {
-    super.initState();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final loginState = ref.watch(loginNotifierProvider);
-
-    // Listen to auth state changes
-    ref.listen(authNotifierProvider, (previous, next) {
-      if (next.isAuthenticated && (previous?.isAuthenticated != true)) {
-        // User successfully logged in, navigate to home
-        context.go(Routes.home);
-      }
-    });
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(loginNotifierProvider);
+    final notifier = ref.read(loginNotifierProvider.notifier);
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      backgroundColor: Colors.white,
       body: Column(
         children: [
           Container(
             height: context.screenHeight * 0.35,
             width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.blue.withValues(alpha: 0.2),
+            color: context.colors.primary.withValues(alpha: 0.15),
+            alignment: Alignment.center,
+            child: AppIcon(
+              icon: imageIcon,
+              color: context.colors.onSurfaceVariant,
             ),
-            child: const Center(child: AppIcon(icon: imageIcon)),
           ),
           Expanded(
             child: SingleChildScrollView(
-              child: Container(
-                decoration: const BoxDecoration(color: Colors.white),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 10,
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 10,
+                children: [
+                  Text(
+                    context.tr('welcome'),
+                    style: AppTextStyles.bold(
+                      fontSize: context.responsiveFontSize(24),
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 16),
-                      // Title
-                      AppText(
-                        'Welcome!',
-                        style: AppTextStyles.bold(
-                          color: AppColors.textPrimaryColor,
-                          fontSize: context.responsiveFontSize(24),
-                        ),
-                        textAlign: TextAlign.left,
-                      ),
-                      const SizedBox(height: 10),
-                      // Login Form with integrated state management
-                      LoginForm(
-                        emailController: loginState.usernameController,
-                        passwordController: loginState.passwordController,
-                        onSubmit: (data) async {
-                          await ref
-                              .read(loginNotifierProvider.notifier)
-                              .login();
-                        },
-                        onGoogleSignIn: () async {
-                          await ref
-                              .read(loginNotifierProvider.notifier)
-                              .loginWithGoogle();
-                        },
-                        onAppleSignIn: () async {
-                          await ref
-                              .read(loginNotifierProvider.notifier)
-                              .loginWithApple();
-                        },
-                        onFacebookSignIn: () async {
-                          await ref
-                              .read(loginNotifierProvider.notifier)
-                              .loginWithFacebook();
-                        },
-                        onSignUp: () {
-                          // Both pages show the shared auth error.
-                          ref.read(authNotifierProvider.notifier).clearError();
-                          context.push(Routes.register);
-                        },
-                        isLoading: loginState.isLoading,
-                        errorMessage: loginState.error,
-                      ),
-                      const SizedBox(height: 16),
-                    ],
+                  LoginForm(
+                    emailController: state.usernameController,
+                    passwordController: state.passwordController,
+                    onSubmit: notifier.login,
+                    onForgotPassword: () =>
+                        context.showSnackBar(context.tr('feature_coming_soon')),
+                    onGoogleSignIn: notifier.loginWithGoogle,
+                    onAppleSignIn: notifier.loginWithApple,
+                    onFacebookSignIn: notifier.loginWithFacebook,
+                    onSignUp: () {
+                      // Both pages show the shared auth error.
+                      ref.read(authNotifierProvider.notifier).clearError();
+                      context.push(Routes.register);
+                    },
+                    isLoading: state.isLoading,
+                    errorMessage: state.error,
                   ),
-                ),
+                ],
               ),
             ),
           ),

@@ -1,53 +1,98 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Colors of the light and dark theme.
+///
+/// Widgets do not use these directly. They read the color of the active theme
+/// with `context.colors` or `context.statusColors`.
 class AppColors {
   AppColors._();
 
-  // Primary colors
-  static const Color primaryColor = Color(0xFF006FFD);
-  static const Color secondaryColor = Color(0xFF6FBAFF);
-  static const Color accentColor = Color(0xFFB4DBFF);
+  static const light = ColorScheme.light(
+    primary: Color(0xFF006CF7),
+    onPrimary: Colors.white,
+    secondary: Color(0xFF006CF7),
+    onSecondary: Colors.white,
+    surface: Colors.white,
+    onSurface: Color(0xFF1F2029),
+    onSurfaceVariant: Color(0xFF666666),
+    surfaceContainerHighest: Color(0xFFEFF1F5),
+    outline: Color(0xFFBDBDBD),
+    outlineVariant: Color(0xFFE0E0E0),
+    error: Color(0xFFC62828),
+    onError: Colors.white,
+  );
 
-  // Light theme colors
-  static const Color lightPrimary = Color(0xFF8C6E5A);
-  static const Color lightSecondary = Color(0xFFFDF6E7);
-  static const Color lightAccent = Color(0xFFEBD4C3);
-  static const Color lightSurface = Color(0xFFF5EDE7);
-  static const Color lightBorder = Color(0xFFE5D9CE);
-  static const Color lightDisabled = Color(0xFFCEC6BE);
+  static const dark = ColorScheme.dark(
+    primary: Color(0xFF7AB2FF),
+    onPrimary: Color(0xFF00264F),
+    secondary: Color(0xFF7AB2FF),
+    onSecondary: Color(0xFF00264F),
+    surface: Color(0xFF1E1E1E),
+    onSurface: Color(0xFFF5F5F5),
+    onSurfaceVariant: Color(0xFFB3B3B3),
+    surfaceContainerHighest: Color(0xFF333333),
+    outline: Color(0xFF6B6B6B),
+    outlineVariant: Color(0xFF444444),
+    error: Color(0xFFFF8A80),
+    onError: Color(0xFF4A0505),
+  );
 
-  // Dark theme colors
-  static const Color darkPrimary = Color(0xFF5A3D2D);
-  static const Color darkSecondary = Color(0xFF3A2E24);
-  static const Color darkAccent = Color(0xFF9E846D);
-  static const Color darkSurface = Color(0xFF3E3E3E);
-  static const Color darkBorder = Color(0xFF444444);
-  static const Color darkDisabled = Color(0xFF5C5C5C);
+  /// Page background. The dark splash screen uses the same color.
+  static const lightBackground = Colors.white;
+  static const darkBackground = Color(0xFF121212);
+}
 
-  // Background colors
-  static const Color backgroundColor = Color(0xFFDED4CE);
+/// Status colors that [ColorScheme] does not have.
+@immutable
+class StatusColors extends ThemeExtension<StatusColors> {
+  final Color success;
+  final Color onSuccess;
+  final Color warning;
 
-  // Text colors
-  static const Color textPrimaryColor = Color(0xFF1F2029);
-  static const Color textSecondaryColor = Color(0xFF797979);
-  static const Color lightThemeTextColor = Color(0xFF3A3A3A);
-  static const Color darkThemeTextColor = Color(0xFFF5F5F5);
+  const StatusColors({
+    required this.success,
+    required this.onSuccess,
+    required this.warning,
+  });
 
-  // Notify colors
-  static const Color errorColor = Color(0xFFE63737);
-  static const Color successColor = Color(0xFF88AB87);
-  static const Color warningColor = Color(0xFFFF9800);
+  static const light = StatusColors(
+    success: Color(0xFF2E7D32),
+    onSuccess: Colors.white,
+    warning: Color(0xFF9A5B00),
+  );
 
-  // Button colors
-  static const Color buttonColor = Color(0xFF704F38);
-  static const Color buttonTextColor = Color(0xFFEDEDED);
+  static const dark = StatusColors(
+    success: Color(0xFF81C995),
+    onSuccess: Color(0xFF00260C),
+    warning: Color(0xFFFFB74D),
+  );
 
-  // AppBar and NavigationBar colors
-  static const Color appBarColor = Colors.white;
-  static const Color navigationBarColor = Color(0xFF121212);
+  @override
+  StatusColors copyWith({Color? success, Color? onSuccess, Color? warning}) {
+    return StatusColors(
+      success: success ?? this.success,
+      onSuccess: onSuccess ?? this.onSuccess,
+      warning: warning ?? this.warning,
+    );
+  }
 
-  // Other colors
-  static const Color dividerColor = Color(0xFFEDEDED);
-  static const Color borderColor = Color(0xFFE0E0E0);
-  static const Color cardColor = Colors.white;
+  @override
+  StatusColors lerp(StatusColors? other, double t) {
+    if (other == null) return this;
+    return StatusColors(
+      success: Color.lerp(success, other.success, t)!,
+      onSuccess: Color.lerp(onSuccess, other.onSuccess, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+    );
+  }
+}
+
+extension ThemeColorsExtension on BuildContext {
+  ColorScheme get colors => Theme.of(this).colorScheme;
+
+  StatusColors get statusColors =>
+      Theme.of(this).extension<StatusColors>() ??
+      (Theme.of(this).brightness == Brightness.dark
+          ? StatusColors.dark
+          : StatusColors.light);
 }

@@ -23,20 +23,18 @@ class AppCheckbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => onChanged?.call(!value),
+      onTap: onChanged == null ? null : () => onChanged!(!value),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Checkbox(
             value: value,
             onChanged: onChanged,
-            activeColor: activeColor ?? AppColors.primaryColor,
-            checkColor: checkColor ?? Colors.white,
+            activeColor: activeColor ?? context.colors.primary,
+            checkColor: checkColor ?? context.colors.onPrimary,
           ),
           if (label != null)
-            Text(label!, style: labelStyle ?? AppTextStyles.normal())
-          else
-            const SizedBox.shrink(),
+            Text(label!, style: labelStyle ?? AppTextStyles.normal()),
         ],
       ),
     );

@@ -4,7 +4,7 @@ import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart'
 
 class AppTextButton extends StatelessWidget {
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color? backgroundColor;
   final Color? textColor;
   final EdgeInsetsGeometry? padding;
@@ -33,7 +33,7 @@ class AppTextButton extends StatelessWidget {
       onPressed: onPressed,
       child: Text(
         label,
-        style: AppTextStyles.normal(color: textColor ?? AppColors.primaryColor),
+        style: AppTextStyles.normal(color: textColor ?? context.colors.primary),
         textAlign: textAlign ?? TextAlign.start,
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pinput/pinput.dart';
 
@@ -42,15 +43,15 @@ class OTPInputWidget extends StatelessWidget {
       width: fieldWidth,
       textStyle:
           textStyle ??
-          const TextStyle(
+          TextStyle(
             fontSize: 20,
-            color: Colors.black,
+            color: context.colors.onSurface,
             fontWeight: FontWeight.w600,
           ),
       decoration: BoxDecoration(
-        color: backgroundColor ?? Colors.grey.shade200,
+        color: backgroundColor ?? context.colors.surface,
         borderRadius: borderRadius ?? BorderRadius.circular(8),
-        border: Border.all(color: defaultBorderColor ?? Colors.grey.shade400),
+        border: Border.all(color: defaultBorderColor ?? context.colors.outline),
       ),
     );
 
@@ -65,13 +66,13 @@ class OTPInputWidget extends StatelessWidget {
       focusedPinTheme: defaultPinTheme.copyWith(
         decoration: defaultPinTheme.decoration!.copyWith(
           border: Border.all(
-            color: focusedBorderColor ?? Theme.of(context).primaryColor,
+            color: focusedBorderColor ?? context.colors.primary,
           ),
         ),
       ),
       errorPinTheme: defaultPinTheme.copyWith(
         decoration: defaultPinTheme.decoration!.copyWith(
-          border: Border.all(color: errorBorderColor ?? Colors.red),
+          border: Border.all(color: errorBorderColor ?? context.colors.error),
         ),
       ),
       showCursor: true,

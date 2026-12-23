@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'exceptions.dart';
 import 'failures.dart';
@@ -28,7 +29,7 @@ class ErrorHandler {
       );
     } else {
       return UnknownFailure(
-        message: 'Unknown error: ${error.toString()}',
+        message: 'error_unknown'.tr(),
         code: 'UNKNOWN_ERROR',
         data: error,
       );
@@ -259,28 +260,20 @@ class ErrorHandler {
     return null;
   }
 
-  /// Get user-friendly error message
+  /// Message for the user, in the language of the app. Hides technical details.
   static String getErrorMessage(Failure failure) {
-    switch (failure) {
-      case NoInternetFailure _:
-        return 'Please check your internet connection';
-      case TimeoutFailure _:
-        return 'Request timed out. Please try again';
-      case ServerFailure _:
-        return 'A server error occurred. Please try again later';
-      case ValidationFailure _:
-        return failure.message;
-      case AuthenticationFailure _:
-        return 'Session has expired. Please sign in again';
-      case AuthorizationFailure _:
-        return 'You do not have permission to perform this action';
-      case NotFoundFailure _:
-        return 'Requested data not found';
-      case RateLimitFailure _:
-        return 'Too many requests sent. Please wait a moment';
-      default:
-        return failure.message;
-    }
+    return switch (failure) {
+      NoInternetFailure() => 'error_no_internet'.tr(),
+      NetworkFailure() => 'error_network'.tr(),
+      TimeoutFailure() => 'error_timeout'.tr(),
+      ServerFailure() => 'error_server'.tr(),
+      AuthenticationFailure() => 'error_session_expired'.tr(),
+      AuthorizationFailure() => 'error_permission'.tr(),
+      NotFoundFailure() => 'error_not_found'.tr(),
+      RateLimitFailure() => 'error_rate_limit'.tr(),
+      CacheFailure() || ParsingFailure() => 'error_unknown'.tr(),
+      _ => failure.message,
+    };
   }
 
   /// Check if error is retryable

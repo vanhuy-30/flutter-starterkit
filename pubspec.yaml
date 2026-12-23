@@ -40,13 +40,6 @@ dependencies:
   # automatic text resizing
   auto_size_text: ^3.0.0
 
-  # date time picker
-  calendar_date_picker2: ^4.0.0
-  # refer: flutter_datetime_picker_plus, syncfusion_flutter_datepicker
-
-  # splash:
-  flutter_native_splash: ^2.4.2
-
   # env
   flutter_dotenv: ^6.0.2
 
@@ -79,10 +72,6 @@ dependencies:
   firebase_analytics: ^13.2.0
   firebase_performance: ^0.12.3
 
-  # performance monitoring
-  device_info_plus: ^13.3.0
-  package_info_plus: ^10.2.2
-
   # local notification
   flutter_local_notifications: ^23.2.0
 
@@ -92,14 +81,7 @@ dependencies:
 
   # security
   flutter_secure_storage: ^11.2.0
-  jwt_decoder: ^2.0.1
   local_auth: ^3.0.4
-
-  # documentation
-  markdown: ^7.3.0
-
-  # deep linking
-  app_links: ^7.2.2
 
   # background tasks
   workmanager: ^0.10.10
@@ -107,10 +89,7 @@ dependencies:
   # app update
   upgrader: ^14.0.0
 
-  cupertino_icons: ^2.0.0
-
   # file handling
-  permission_handler: ^13.1.1
   path: ^1.9.0
 
 dev_dependencies:
@@ -122,16 +101,12 @@ dev_dependencies:
   build_runner: ^2.3.3
   retrofit_generator: ^10.3.4
   json_serializable: ^6.9.0
-  riverpod_generator: ^4.0.10
   freezed: ^4.0.3
+  flutter_native_splash: ^2.4.2
 
   # Testing
   local_auth_platform_interface: ^1.1.0
   mocktail: ^1.0.4
-  bloc_test: ^10.0.0
-  integration_test:
-    sdk: flutter
-  coverage: ^1.11.1
 
 flutter:
   uses-material-design: true
@@ -145,7 +120,9 @@ flutter:
   generate: true
 
 flutter_native_splash:
+  # Same as AppColors.lightBackground and AppColors.darkBackground
   color: "#ffffff"
+  color_dark: "#121212"
   image: assets/images/splash_logo.png
   branding: assets/images/branding.png
   branding_mode: bottom
@@ -154,4 +131,7 @@ flutter_native_splash:
   web: false
   android_gravity: center
   ios_content_mode: center
-  fullscreen: true
+  android_12:
+    color: "#ffffff"
+    color_dark: "#121212"
+  fullscreen: false

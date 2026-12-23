@@ -41,34 +41,9 @@ abstract class InterestsSaveError extends OnboardingError
       _InterestsSaveError;
 }
 
-/// Validation error
-@freezed
-abstract class OnboardingValidationError extends OnboardingError
-    with _$OnboardingValidationError {
-  const OnboardingValidationError._();
-
-  const factory OnboardingValidationError({
-    required String message,
-    String? field,
-  }) = _OnboardingValidationError;
-}
-
-/// Extension to convert error to string
 extension OnboardingErrorExtension on OnboardingError {
-  String get displayMessage {
-    if (this is OnboardingSaveError) {
-      final error = this as OnboardingSaveError;
-      return 'Unable to save state: ${error.message}';
-    } else if (this is OnboardingLoadError) {
-      final error = this as OnboardingLoadError;
-      return 'Unable to load state: ${error.message}';
-    } else if (this is InterestsSaveError) {
-      final error = this as InterestsSaveError;
-      return 'Unable to save preferences: ${error.message}';
-    } else if (this is OnboardingValidationError) {
-      final error = this as OnboardingValidationError;
-      return 'Authentication error: ${error.message}';
-    }
-    return 'Unknown error';
-  }
+  /// Translation key of the message for the user.
+  String get messageKey => this is OnboardingLoadError
+      ? 'onboarding_load_error'
+      : 'onboarding_save_error';
 }

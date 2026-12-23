@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/buttons/app_button.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
@@ -13,7 +14,7 @@ class FilterPanel extends StatefulWidget {
   final VoidCallback? onApply;
   final VoidCallback? onReset;
   final VoidCallback? onClose;
-  final String title;
+  final String? title;
   final bool showResetButton;
   final bool showApplyButton;
 
@@ -25,7 +26,7 @@ class FilterPanel extends StatefulWidget {
     this.onApply,
     this.onReset,
     this.onClose,
-    this.title = 'Filter',
+    this.title,
     this.showResetButton = true,
     this.showApplyButton = true,
   });
@@ -45,11 +46,9 @@ class _FilterPanelState extends State<FilterPanel> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
+    return Material(
+      color: context.colors.surface,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [_buildHeader(), _buildContent(), _buildActions()],
@@ -60,14 +59,16 @@ class _FilterPanelState extends State<FilterPanel> {
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.borderColor)),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: context.colors.outlineVariant),
+        ),
       ),
       child: Row(
         children: [
           Expanded(
             child: AppAutoSizeText(
-              widget.title,
+              widget.title ?? context.tr('filter'),
               fontWeight: FontWeight.bold,
               maxFontSize: 18,
             ),
@@ -75,9 +76,10 @@ class _FilterPanelState extends State<FilterPanel> {
           if (widget.onClose != null)
             IconButton(
               onPressed: widget.onClose,
-              icon: const AppIcon(
+              tooltip: context.tr('close'),
+              icon: AppIcon(
                 icon: AppIcons.close,
-                color: AppColors.textSecondaryColor,
+                color: context.colors.onSurfaceVariant,
               ),
             ),
         ],
@@ -100,11 +102,7 @@ class _FilterPanelState extends State<FilterPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppText(
-          group.title,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryColor,
-        ),
+        AppText(group.title, fontWeight: FontWeight.w600),
         const SizedBox(height: 12),
         ...group.filters.map(_buildFilterItem),
         const SizedBox(height: 24),
@@ -244,17 +242,18 @@ class _FilterPanelState extends State<FilterPanel> {
   Widget _buildActions() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.borderColor)),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: context.colors.outlineVariant)),
       ),
       child: Row(
         children: [
           if (widget.showResetButton) ...[
             Expanded(
               child: AppButton(
-                text: 'Reset',
+                text: context.tr('reset'),
                 onPressed: _resetFilters,
-                color: AppColors.textSecondaryColor,
+                color: context.colors.surfaceContainerHighest,
+                textColor: context.colors.onSurface,
               ),
             ),
             const SizedBox(width: 16),
@@ -262,7 +261,7 @@ class _FilterPanelState extends State<FilterPanel> {
           if (widget.showApplyButton)
             Expanded(
               child: AppButton(
-                text: 'Apply',
+                text: context.tr('apply'),
                 onPressed: widget.onApply ?? () {},
               ),
             ),

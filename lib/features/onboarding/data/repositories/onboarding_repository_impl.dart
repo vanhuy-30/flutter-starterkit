@@ -36,22 +36,6 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   }
 
   @override
-  Future<List<String>> getAvailableInterests() async {
-    // Return static list of interests
-    // Can load from API or config in the future
-    return [
-      'User Interface',
-      'User Experience',
-      'User Research',
-      'UX Writing',
-      'User Testing',
-      'Service Design',
-      'Strategy',
-      'Design Systems',
-    ];
-  }
-
-  @override
   Future<void> saveSelectedInterests(Set<String> interests) async {
     try {
       // Save interests to SharedPreferences in JSON format
@@ -66,7 +50,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
     }
   }
 
-  /// Save goals
+  @override
   Future<void> saveSelectedGoals(Set<String> goals) async {
     try {
       final goalsList = goals.toList();
@@ -80,7 +64,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
     }
   }
 
-  /// Get saved interests
+  @override
   Future<Set<String>> getSavedInterests() async {
     try {
       final interestsJson = _preferencesService.getString(_interestsKey);
@@ -97,7 +81,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
     }
   }
 
-  /// Get saved goals
+  @override
   Future<Set<String>> getSavedGoals() async {
     try {
       final goalsJson = _preferencesService.getString(_goalsKey);

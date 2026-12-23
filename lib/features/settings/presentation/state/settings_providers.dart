@@ -1,8 +1,3 @@
-// Settings feature providers
-// Export all settings-related providers for easy access
-
-// Language providers
-export 'package:flutter_starter_kit/features/settings/presentation/state/language_provider.dart';
-
-// Settings notifier
-export 'package:flutter_starter_kit/features/settings/presentation/state/settings_notifier.dart';
+export 'package:flutter_starter_kit/app/providers/feature_providers.dart'
+    show settingsNotifierProvider;
+export 'package:flutter_starter_kit/features/settings/presentation/state/theme_notifier.dart';

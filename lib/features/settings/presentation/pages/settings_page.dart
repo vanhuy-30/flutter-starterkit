@@ -1,102 +1,81 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_starter_kit/features/settings/presentation/widgets/settings_card.dart';
-import 'package:flutter_starter_kit/features/settings/presentation/widgets/settings_divider.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
-import 'package:flutter_starter_kit/features/settings/presentation/widgets/settings_avatar.dart';
+import 'package:flutter_starter_kit/core/configs/app_languages.dart';
+import 'package:flutter_starter_kit/core/utils/extensions.dart';
+import 'package:flutter_starter_kit/features/auth/presentation/state/auth_providers.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/state/settings_providers.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/widgets/language_dialog.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/widgets/settings_avatar.dart';
+import 'package:flutter_starter_kit/features/settings/presentation/widgets/settings_card.dart';
 import 'package:flutter_starter_kit/features/settings/presentation/widgets/theme_dialog.dart';
-import 'package:flutter_starter_kit/app/providers/app_providers.dart';
 import 'package:flutter_starter_kit/shared/design_system/molecules/app_dialog.dart';
-import 'package:flutter_starter_kit/app/routes/route_paths.dart';
-import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
+  Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
+    final confirmed = await AppDialog.showConfirmation(
+      context: context,
+      title: context.tr('logout'),
+      message: context.tr('logout_confirmation'),
+      confirmText: context.tr('logout'),
+      isDestructive: true,
+    );
+    if (confirmed) {
+      await ref.read(settingsNotifierProvider.notifier).logout();
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final currentUser = ref.watch(currentUserProvider);
-    final themeState = ref.watch(themeNotifierProvider);
-    final currentTheme = themeState.isDarkMode ? 'dark_mode' : 'light_mode';
+    final user = ref.watch(currentUserProvider);
+    final settings = ref.watch(settingsNotifierProvider);
+    ref.listen(settingsNotifierProvider.select((state) => state.error), (
+      _,
+      error,
+    ) {
+      if (error != null) context.showSnackBar(error);
+    });
 
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        title: AppText(
-          'settings'.tr(),
-          style: Theme.of(context).textTheme.headlineSmall
-              ?.copyWith(fontWeight: FontWeight.bold),
-        ),
-      ),
-      backgroundColor: Colors.white,
+      appBar: AppBar(title: Text(context.tr('settings'))),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(vertical: 16),
         children: [
-          // User Profile Section
-          SettingsAvatar(
-            name: currentUser?.name ?? 'Guest User',
-            username: currentUser?.email ?? 'guest@example.com',
-            avatarUrl: currentUser?.avatarUrl,
-            onEditPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('edit_avatar_pressed'.tr())),
-              );
-            },
-            onTap: () {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text('profile_tapped'.tr())));
-            },
-          ),
-
-          const SizedBox(height: 30),
-
-          // Language Card
+          if (user != null)
+            SettingsAvatar(
+              name: user.name,
+              email: user.email,
+              avatarUrl: user.avatarUrl,
+              onEditPressed: () =>
+                  context.showSnackBar(context.tr('feature_coming_soon')),
+            ),
+          const SizedBox(height: 24),
           SettingsCard(
-            title: 'language'.tr(),
-            onTap: () => showDialog(
+            title: context.tr('language'),
+            subtitle: appLanguages
+                .firstWhere((language) => language.locale == context.locale)
+                .name,
+            onTap: () => showDialog<void>(
               context: context,
-              builder: (context) => const LanguageDialog(),
+              builder: (_) => const LanguageDialog(),
             ),
           ),
-
-          const SizedBox(height: 12),
-          const SettingsDivider(),
-          const SizedBox(height: 12),
-
-          // Theme Card
+          const Divider(height: 1, indent: 16, endIndent: 16),
           SettingsCard(
-            title: 'theme'.tr(),
-            subtitle: themeState.isLoading
-                ? 'loading...'.tr()
-                : currentTheme.tr(),
-            onTap: () => showDialog(
+            title: context.tr('theme'),
+            subtitle: context.tr(ref.watch(themeNotifierProvider).labelKey),
+            onTap: () => showDialog<void>(
               context: context,
-              builder: (context) => const ThemeDialog(),
+              builder: (_) => const ThemeDialog(),
             ),
           ),
-
-          const SizedBox(height: 12),
-          const SettingsDivider(),
-          const SizedBox(height: 12),
-
-          // Logout Card
+          const Divider(height: 1, indent: 16, endIndent: 16),
           SettingsCard(
-            title: 'logout'.tr(),
-            onTap: () => AppDialog.showConfirmation(
-              context: context,
-              title: 'logout'.tr(),
-              message: 'logout_confirmation'.tr(),
-              confirmText: 'logout'.tr(),
-              cancelText: 'cancel'.tr(),
-              onConfirm: () async {
-                await ref.read(settingsNotifierProvider.notifier).logout();
-                if (context.mounted) {
-                  context.go(Routes.login);
-                }
-              },
-            ),
+            title: context.tr('logout'),
+            enabled: !settings.isLoading,
+            onTap: () => _confirmLogout(context, ref),
           ),
         ],
       ),

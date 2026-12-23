@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/routes/route_paths.dart';
@@ -31,7 +30,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     navigatorKey: navigatorKey,
     initialLocation: Routes.splash,
     refreshListenable: sessionChanges,
-    redirect: RouteGuard.instance.redirect,
+    redirect: (_, state) => RouteGuard(ref).redirect(state),
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -67,7 +66,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.home,
                 name: 'home',
-                builder: (context, state) => HomePage(title: 'app_name'.tr()),
+                builder: (context, state) => const HomePage(),
               ),
             ],
           ),

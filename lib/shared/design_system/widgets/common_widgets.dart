@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_starter_kit/shared/design_system/atoms/app_icon.dart';
+import 'package:flutter_starter_kit/shared/design_system/atoms/app_text.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/sizes.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Common reusable widgets for better performance
-/// These widgets are extracted from organisms to avoid rebuilds
-
-/// Empty state widget
+/// Shown instead of a list or page that has nothing to display.
 class AppEmptyState extends StatelessWidget {
   final String message;
   final String? description;
@@ -25,40 +24,34 @@ class AppEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final secondary = context.colors.onSurfaceVariant;
+
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: AppSizes.paddingXl,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              AppIcon(
-                icon: icon,
-                size: 64,
-                color: AppColors.textSecondaryColor,
-              ),
+              AppIcon(icon: icon, size: 64, color: secondary),
               const SizedBox(height: 24),
             ],
-            AppAutoSizeText(
+            Text(
               message,
-              maxFontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimaryColor,
               textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             if (description != null) ...[
               const SizedBox(height: 8),
-              AppAutoSizeText(
+              Text(
                 description!,
-                maxFontSize: 14,
-                color: AppColors.textSecondaryColor,
                 textAlign: TextAlign.center,
-                maxLines: 3,
+                style: TextStyle(color: secondary),
               ),
             ],
             if (onAction != null && actionText != null) ...[
               const SizedBox(height: 24),
-              ElevatedButton(onPressed: onAction, child: AppText(actionText!)),
+              ElevatedButton(onPressed: onAction, child: Text(actionText!)),
             ],
           ],
         ),
@@ -67,173 +60,122 @@ class AppEmptyState extends StatelessWidget {
   }
 }
 
-/// Section header widget
+/// Title above a group of content, with an optional "See all" button.
 class AppSectionHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
-  final Widget? trailing;
   final VoidCallback? onSeeAllPressed;
-  final String? seeAllText;
-  final bool showDivider;
 
   const AppSectionHeader({
     super.key,
     required this.title,
     this.subtitle,
-    this.trailing,
     this.onSeeAllPressed,
-    this.seeAllText = 'See all',
-    this.showDivider = true,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppAutoSizeText(
-                    title,
-                    maxFontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimaryColor,
-                  ),
-                  if (subtitle != null) ...[
-                    const SizedBox(height: 4),
-                    AppAutoSizeText(
-                      subtitle!,
-                      maxFontSize: 14,
-                      color: AppColors.textSecondaryColor,
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            ?trailing,
-            if (onSeeAllPressed != null) ...[
-              const SizedBox(width: 8),
-              TextButton(
-                onPressed: onSeeAllPressed,
-                child: AppText(
-                  seeAllText!,
-                  color: AppColors.primaryColor,
-                  fontWeight: FontWeight.w500,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
+              if (subtitle != null) ...[
+                const SizedBox(height: 4),
+                AppText(subtitle!, color: context.colors.onSurfaceVariant),
+              ],
             ],
-          ],
+          ),
         ),
-        if (showDivider) ...[
-          const SizedBox(height: 8),
-          const Divider(height: 1),
-        ],
+        if (onSeeAllPressed != null)
+          TextButton(
+            onPressed: onSeeAllPressed,
+            child: Text(context.tr('see_all')),
+          ),
       ],
     );
   }
 }
 
-/// Page indicator widget
+/// Dots that show the current page of a [PageView].
 class AppPageIndicator extends StatelessWidget {
   final int currentPage;
   final int totalPages;
-  final Color? activeColor;
-  final Color? inactiveColor;
   final double size;
 
   const AppPageIndicator({
     super.key,
     required this.currentPage,
     required this.totalPages,
-    this.activeColor,
-    this.inactiveColor,
-    this.size = 8.0,
+    this.size = 8,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: List.generate(
-        totalPages,
-        (index) => Container(
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: index == currentPage
-                ? (activeColor ?? AppColors.primaryColor)
-                : (inactiveColor ??
-                      AppColors.textSecondaryColor.withValues(alpha: 0.3)),
+      spacing: size,
+      children: [
+        for (var page = 0; page < totalPages; page++)
+          Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: page == currentPage
+                  ? context.colors.primary
+                  : context.colors.outline,
+            ),
           ),
-        ),
-      ),
+      ],
     );
   }
 }
 
-/// Error message widget
+/// Error box with an optional retry button.
 class AppErrorMessage extends StatelessWidget {
   final String message;
   final VoidCallback? onRetry;
-  final String? retryText;
 
-  const AppErrorMessage({
-    super.key,
-    required this.message,
-    this.onRetry,
-    this.retryText = 'Retry',
-  });
+  const AppErrorMessage({super.key, required this.message, this.onRetry});
 
   @override
   Widget build(BuildContext context) {
+    final error = context.colors.error;
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      margin: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.errorColor.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.errorColor.withValues(alpha: 0.3)),
+        color: error.withValues(alpha: 0.08),
+        borderRadius: AppSizes.radiusSm,
+        border: Border.all(color: error.withValues(alpha: 0.3)),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Row(
             children: [
-              const AppIcon(
-                icon: AppIcons.errorOutlined,
-                color: AppColors.errorColor,
-                size: 20,
-              ),
+              AppIcon(icon: AppIcons.errorOutlined, color: error, size: 20),
               const SizedBox(width: 8),
               Expanded(
-                child: AppAutoSizeText(
-                  message,
-                  color: AppColors.errorColor,
-                  maxFontSize: 14,
-                ),
+                child: Text(message, style: TextStyle(color: error)),
               ),
             ],
           ),
-          if (onRetry != null) ...[
-            const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: onRetry,
-                child: AppText(
-                  retryText!,
-                  color: AppColors.errorColor,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+          if (onRetry != null)
+            TextButton(
+              onPressed: onRetry,
+              child: Text(context.tr('try_again')),
             ),
-          ],
         ],
       ),
     );

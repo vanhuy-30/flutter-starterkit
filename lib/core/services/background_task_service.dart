@@ -1,7 +1,5 @@
 import 'package:workmanager/workmanager.dart';
 
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 
 class BackgroundTaskService {
@@ -128,24 +126,15 @@ void callbackDispatcher() {
   });
 }
 
-// Task handlers
+// Task handlers. They run in their own isolate, without the state of the app.
 Future<void> _handleSyncDataTask(Map<String, dynamic>? inputData) async {
-  // Implement sync data logic
-  debugPrint('Syncing data...');
-  await Future.delayed(const Duration(seconds: 5));
-  debugPrint('Data sync completed');
+  // TODO: Send local changes to your server
 }
 
 Future<void> _handleCleanupTask(Map<String, dynamic>? inputData) async {
-  // Implement cleanup logic
-  debugPrint('Cleaning up...');
-  await Future.delayed(const Duration(seconds: 5));
-  debugPrint('Cleanup completed');
+  // TODO: Delete old files or cache entries
 }
 
 Future<void> _handleNotificationTask(Map<String, dynamic>? inputData) async {
-  // Implement notification logic
-  debugPrint('Sending notification...');
-  await Future.delayed(const Duration(seconds: 5));
-  debugPrint('Notification sent');
+  // TODO: Show a local notification
 }

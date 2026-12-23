@@ -9,8 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter_kit/app/app.dart';
 import 'package:flutter_starter_kit/app/providers/app_providers.dart';
 import 'package:flutter_starter_kit/core/configs/app_config.dart';
+import 'package:flutter_starter_kit/core/configs/app_languages.dart';
 import 'package:flutter_starter_kit/core/configs/constants.dart';
-import 'package:flutter_starter_kit/core/services/biometric_service.dart';
 import 'package:flutter_starter_kit/core/services/code_quality_service.dart';
 import 'package:flutter_starter_kit/core/services/hive_service.dart';
 import 'package:flutter_starter_kit/core/services/preferences_service.dart';
@@ -79,18 +79,14 @@ class AppBootstrap {
     final preferencesService = PreferencesService();
     await preferencesService.init();
 
-    final biometricService = BiometricService();
-    await biometricService.initialize();
-
     // Store services in providers for dependency injection
     _hiveService = hiveService;
     _preferencesService = preferencesService;
-    _biometricService = biometricService;
   }
 
   static Widget _buildApp() {
     return EasyLocalization(
-      supportedLocales: AppConstants.supportedLocales,
+      supportedLocales: [for (final language in appLanguages) language.locale],
       path: AppConstants.translationsPath,
       fallbackLocale: AppConstants.fallbackLocale,
       useOnlyLangCode: true,
@@ -99,7 +95,6 @@ class AppBootstrap {
         overrides: [
           hiveServiceProvider.overrideWithValue(_hiveService!),
           preferencesServiceProvider.overrideWithValue(_preferencesService!),
-          biometricServiceProvider.overrideWithValue(_biometricService!),
         ],
         child: const MyApp(),
       ),
@@ -135,5 +130,4 @@ class AppBootstrap {
   // Private static variables to store initialized services
   static HiveService? _hiveService;
   static PreferencesService? _preferencesService;
-  static BiometricService? _biometricService;
 }

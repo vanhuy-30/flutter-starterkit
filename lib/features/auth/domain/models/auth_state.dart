@@ -43,17 +43,6 @@ class AuthState {
     );
   }
 
-  /// Check if user has valid session
-  bool get hasValidSession =>
-      isAuthenticated && user != null && accessToken != null;
-
-  /// Check if tokens are expired (basic check)
-  bool get isTokenExpired {
-    if (accessToken == null) return true;
-    // TODO: Implement actual token expiration check
-    return false;
-  }
-
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;

@@ -1,5 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/app_colors.dart';
+import 'package:flutter_starter_kit/shared/design_system/theme/sizes.dart';
 import 'package:flutter_starter_kit/shared/design_system/theme/text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 class InterestSelectionCard extends StatelessWidget {
   final String title;
@@ -15,43 +17,42 @@ class InterestSelectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 4),
+    final colors = context.colors;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Material(
-        color: isSelected ? Colors.blue.withValues(alpha: 0.3) : Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        elevation: isSelected ? 2 : 1,
+        color: isSelected
+            ? colors.primary.withValues(alpha: 0.15)
+            : colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppSizes.radiusMd,
+          side: BorderSide(
+            color: isSelected ? colors.primary : colors.outlineVariant,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: isSelected
-                    ? Colors.blue.withValues(alpha: 0.5)
-                    : Colors.blue.withValues(alpha: 0.2),
-                width: 1,
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: AppTextStyles.customTextStyle(
-                      baseStyle: AppTextStyles.normal(),
-                      color: Colors.black,
-                      fontWeight: isSelected
-                          ? FontWeight.w600
-                          : FontWeight.normal,
+          child: Semantics(
+            selected: isSelected,
+            button: true,
+            child: Padding(
+              padding: AppSizes.paddingMd,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: AppTextStyles.normal().copyWith(
+                        fontWeight: isSelected ? FontWeight.w600 : null,
+                      ),
                     ),
                   ),
-                ),
-                if (isSelected)
-                  const Icon(Icons.check, color: Colors.blue, size: 20),
-              ],
+                  if (isSelected)
+                    Icon(Icons.check, color: colors.primary, size: 20),
+                ],
+              ),
             ),
           ),
         ),
