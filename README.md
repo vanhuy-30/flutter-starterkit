@@ -63,8 +63,7 @@ Without `make`, run `./scripts/setup_env.sh` and `flutter pub get`. On Windows, 
 
 **Identity**
 
-- [ ] **App ID**: replace `com.example.flutter_starter_kit` in `android/app/build.gradle` and the Kotlin package, and `com.example.flutterStarterKit` in the Xcode project.
-- [ ] **Name**: change `app_name` in `assets/translations` and in `android/app/build.gradle`, and `DISPLAY_NAME` in the `.xcconfig` files in `ios`.
+- [ ] **Name and app ID**: run `make rename NAME="Acme Wallet" ID=com.acme.wallet`. It changes the Android and iOS projects and the translations. The ID takes lowercase letters, digits and dots. You can run it again. Without `make`, run `dart tool/rename_app.dart "Acme Wallet" com.acme.wallet`.
 - [ ] **Deep links**: change the scheme and domain in `AndroidManifest.xml` and `Info.plist`. Universal links on iOS also need the Associated Domains capability, which requires a paid Apple Developer account.
 
 **Data**
@@ -312,6 +311,7 @@ Push notifications, remote config, rate limiting and request retries are in the 
 | Command | What it does |
 |---|---|
 | `make setup` | Creates the env files and installs the dependencies |
+| `make rename NAME="My App" ID=com.company.app` | Sets the app name and ID |
 | `make gen-code` | Generates the Retrofit, Freezed and Hive code. Run it after changing an annotated class |
 | `make gen-code-watch` | Does the same after every change |
 | `make build-apk FLAVOR=dev` | Builds an Android APK (`dev`, `stg` or `prod`) |

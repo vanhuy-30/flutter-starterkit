@@ -1,10 +1,11 @@
 SHELL := /bin/bash
 
-.PHONY: help setup hooks gen-code gen-code-watch build-apk build-ipa
+.PHONY: help setup rename hooks gen-code gen-code-watch build-apk build-ipa
 
 help:
 	@echo "Available commands:"
 	@echo "  make setup                 # Create env files and install dependencies"
+	@echo "  make rename NAME=\"My App\" ID=com.company.app  # Set the app name and ID"
 	@echo "  make hooks                 # Enable the shared git hooks (optional)"
 	@echo "  make gen-code              # Generate code once"
 	@echo "  make gen-code-watch        # Watch and regenerate code"
@@ -14,6 +15,9 @@ help:
 setup:
 	@./scripts/setup_env.sh
 	@if command -v fvm >/dev/null 2>&1; then fvm install && fvm flutter pub get; else flutter pub get; fi
+
+rename:
+	@if command -v fvm >/dev/null 2>&1; then fvm dart tool/rename_app.dart "$(NAME)" "$(ID)"; else dart tool/rename_app.dart "$(NAME)" "$(ID)"; fi
 
 hooks:
 	@git config core.hooksPath .githooks
